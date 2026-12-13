@@ -53,6 +53,10 @@
     </script>
 
     <style>
+        html, body {
+            max-width: 100vw;
+            overflow-x: hidden;
+        }
         body {
             background-color: #07090f;
             background-image: 
@@ -161,56 +165,59 @@
     <!-- Top Navigation Bar & 4 Main Tabs -->
     <header class="border-b border-orange-500/40 korpasgat-header-bg backdrop-blur-md sticky top-0 z-40">
         <div class="h-1 w-full korpasgat-jingga-gradient"></div>
-        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+        <div class="max-w-7xl mx-auto px-2.5 sm:px-4 py-2 sm:py-3 flex flex-col xl:flex-row xl:items-center justify-between gap-2 sm:gap-3">
             <!-- Brand -->
-            <div class="flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                    <div id="brandIconBox" class="w-10 h-10 rounded-lg korpasgat-jingga-gradient border border-orange-300/60 flex items-center justify-center shadow-[0_0_18px_rgba(255,106,0,0.55)] transition-all">
-                        <i id="brandIcon" class="fa-solid fa-plane-departure text-white text-lg"></i>
+            <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+                    <div id="brandIconBox" class="w-8 h-8 sm:w-10 sm:h-10 shrink-0 rounded-lg korpasgat-jingga-gradient border border-orange-300/60 flex items-center justify-center shadow-[0_0_18px_rgba(255,106,0,0.55)] transition-all">
+                        <i id="brandIcon" class="fa-solid fa-plane-departure text-white text-sm sm:text-lg"></i>
                     </div>
-                    <div>
-                        <div class="flex items-center gap-2">
-                            <h1 class="font-orbitron font-black text-base sm:text-xl tracking-wider text-white neon-text-jingga">
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <h1 class="font-orbitron font-black text-xs sm:text-xl tracking-wider text-white neon-text-jingga truncate">
                                 LOGISTIC <span class="bg-gradient-to-r from-orange-400 via-amber-300 to-yellow-200 bg-clip-text text-transparent">GUPUS KORPASGAT</span>
                             </h1>
-                            <span id="cloudStatusBadge" class="px-2 py-0.5 text-[10px] font-mono font-bold bg-amber-500/20 text-amber-400 border border-amber-500/50 rounded flex items-center gap-1.5">
-                                <span class="w-1.5 h-1.5 rounded-full bg-amber-400 live-dot"></span> CONNECTING...
+                            <span id="cloudStatusBadge" class="px-1.5 py-0.5 text-[9px] sm:text-[10px] font-mono font-bold bg-amber-500/20 text-amber-400 border border-amber-500/50 rounded flex items-center gap-1 shrink-0">
+                                <span class="w-1.5 h-1.5 rounded-full bg-amber-400 live-dot"></span> CLOUD
                             </span>
                         </div>
-                        <p class="text-[11px] text-orange-200/80 font-mono tracking-wide">KOMANDO PASUKAN GERAK CEPAT • REAL-TIME DISPATCH</p>
+                        <p class="text-[9px] sm:text-[11px] text-orange-200/80 font-mono tracking-wide truncate">KOMANDO PASUKAN GERAK CEPAT • LIVE DISPATCH</p>
+                    </div>
+                </div>
+
                 <!-- Quick Backup & Install on Mobile -->
-                <div class="flex xl:hidden items-center gap-1.5">
-                    <button type="button" onclick="triggerInstallApp()" title="Instal Aplikasi di HP" class="px-2.5 py-1.5 rounded-lg korpasgat-jingga-gradient border border-orange-300/60 text-white text-[11px] font-orbitron font-bold shadow-[0_0_12px_rgba(255,106,0,0.45)] flex items-center gap-1.5">
-                        <i class="fa-solid fa-mobile-screen-button"></i> Instal App
+                <div class="flex xl:hidden items-center gap-1 shrink-0">
+                    <button type="button" onclick="triggerInstallApp()" title="Instal Aplikasi di HP" class="px-2 py-1.5 rounded-lg korpasgat-jingga-gradient border border-orange-300/60 text-white text-[10px] font-orbitron font-bold shadow-[0_0_12px_rgba(255,106,0,0.45)] flex items-center gap-1">
+                        <i class="fa-solid fa-mobile-screen-button"></i> Instal
                     </button>
-                    <button type="button" onclick="exportDatabaseJSON()" title="Backup JSON" class="p-2 rounded-lg bg-slate-900 border border-orange-500/40 text-orange-300 text-xs">
+                    <button type="button" onclick="exportDatabaseJSON()" title="Backup JSON" class="p-1.5 rounded-lg bg-slate-900 border border-orange-500/40 text-orange-300 text-xs">
                         <i class="fa-solid fa-database"></i>
                     </button>
                 </div>
             </div>
 
-            <!-- 4 Main Navigation Tabs -->
-            <nav class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-1 xl:pb-0">
-                <button type="button" id="tabBtn-input" onclick="switchMainTab('input')" class="nav-tab-active px-3 sm:px-3.5 py-2 rounded-xl border border-slate-700/80 text-xs font-orbitron font-bold transition flex items-center gap-2 whitespace-nowrap">
+            <!-- 4 Main Navigation Tabs (Grid 2x2 di HP agar muat 1 layar penuh tanpa terpotong) -->
+            <nav class="grid grid-cols-2 sm:flex sm:items-center gap-1.5 sm:gap-2">
+                <button type="button" id="tabBtn-input" onclick="switchMainTab('input')" class="nav-tab-active px-2 sm:px-3.5 py-1.5 sm:py-2 rounded-xl border border-slate-700/80 text-[10px] sm:text-xs font-orbitron font-bold transition flex items-center justify-center sm:justify-start gap-1.5">
                     <i class="fa-solid fa-file-pen text-orange-400"></i>
-                    <span>1. Input Laporan</span>
+                    <span class="truncate">1. Input</span>
                 </button>
 
-                <button type="button" id="tabBtn-sent" onclick="switchMainTab('sent')" class="px-3 sm:px-3.5 py-2 rounded-xl border border-slate-700/80 bg-slate-900/60 hover:bg-slate-800 text-slate-300 text-xs font-orbitron font-bold transition flex items-center gap-2 whitespace-nowrap">
+                <button type="button" id="tabBtn-sent" onclick="switchMainTab('sent')" class="px-2 sm:px-3.5 py-1.5 sm:py-2 rounded-xl border border-slate-700/80 bg-slate-900/60 hover:bg-slate-800 text-slate-300 text-[10px] sm:text-xs font-orbitron font-bold transition flex items-center justify-center sm:justify-start gap-1.5">
                     <i class="fa-solid fa-circle-check text-cyber-lime"></i>
-                    <span>2. Rekap Terkirim</span>
-                    <span id="badgeSentCount" class="px-1.5 py-0.2 rounded-md bg-emerald-500/20 text-cyber-lime font-mono text-[11px] border border-emerald-500/40">0</span>
+                    <span class="truncate">2. Terkirim</span>
+                    <span id="badgeSentCount" class="px-1.5 py-0.2 rounded-md bg-emerald-500/20 text-cyber-lime font-mono text-[10px] border border-emerald-500/40">0</span>
                 </button>
 
-                <button type="button" id="tabBtn-pending" onclick="switchMainTab('pending')" class="px-3 sm:px-3.5 py-2 rounded-xl border border-slate-700/80 bg-slate-900/60 hover:bg-slate-800 text-slate-300 text-xs font-orbitron font-bold transition flex items-center gap-2 whitespace-nowrap">
+                <button type="button" id="tabBtn-pending" onclick="switchMainTab('pending')" class="px-2 sm:px-3.5 py-1.5 sm:py-2 rounded-xl border border-slate-700/80 bg-slate-900/60 hover:bg-slate-800 text-slate-300 text-[10px] sm:text-xs font-orbitron font-bold transition flex items-center justify-center sm:justify-start gap-1.5">
                     <i class="fa-solid fa-clock text-cyber-danger"></i>
-                    <span>3. Belum Terkirim</span>
-                    <span id="badgePendingCount" class="px-1.5 py-0.2 rounded-md bg-rose-500/20 text-cyber-danger font-mono text-[11px] border border-rose-500/40">0</span>
+                    <span class="truncate">3. Belum</span>
+                    <span id="badgePendingCount" class="px-1.5 py-0.2 rounded-md bg-rose-500/20 text-cyber-danger font-mono text-[10px] border border-rose-500/40">0</span>
                 </button>
 
-                <button type="button" id="tabBtn-recap-unit" onclick="switchMainTab('recap-unit')" class="px-3 sm:px-3.5 py-2 rounded-xl border border-slate-700/80 bg-slate-900/60 hover:bg-slate-800 text-slate-300 text-xs font-orbitron font-bold transition flex items-center gap-2 whitespace-nowrap">
+                <button type="button" id="tabBtn-recap-unit" onclick="switchMainTab('recap-unit')" class="px-2 sm:px-3.5 py-1.5 sm:py-2 rounded-xl border border-slate-700/80 bg-slate-900/60 hover:bg-slate-800 text-slate-300 text-[10px] sm:text-xs font-orbitron font-bold transition flex items-center justify-center sm:justify-start gap-1.5">
                     <i class="fa-solid fa-sitemap text-orange-400"></i>
-                    <span>4. Rekap Tujuan & Satuan</span>
+                    <span class="truncate">4. Satuan</span>
                 </button>
             </nav>
 
@@ -233,45 +240,45 @@
     <!-- ===================================================================== -->
     <!-- TAB 1: INPUT LAPORAN & PREVIEW LIVE                                   -->
     <!-- ===================================================================== -->
-    <main id="view-input" class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <main id="view-input" class="flex-1 max-w-7xl w-full mx-auto px-2.5 sm:px-4 py-3 sm:py-6 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
         
         <!-- LEFT COLUMN: INPUT FORM & MULTI-ITEM BARANG -->
-        <div class="lg:col-span-7 space-y-6">
+        <div class="lg:col-span-7 space-y-4 sm:space-y-6 min-w-0">
             
             <!-- Section 1: Moda Transportasi & Info Rute -->
-            <section class="bg-cyber-card/90 backdrop-blur-md rounded-2xl p-5 neon-border-cyan">
-                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-orange-500/25 pb-3 mb-4">
-                    <h2 class="font-orbitron font-bold text-base sm:text-lg text-orange-400 flex items-center gap-2">
+            <section class="bg-cyber-card/90 backdrop-blur-md rounded-2xl p-3.5 sm:p-5 neon-border-cyan">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-orange-500/25 pb-2.5 sm:pb-3 mb-3 sm:mb-4">
+                    <h2 class="font-orbitron font-bold text-xs sm:text-lg text-orange-400 flex items-center gap-1.5 sm:gap-2">
                         <i class="fa-solid fa-route"></i> 01. MODA & RUTE PENGIRIMAN
                     </h2>
-                    <button type="button" onclick="resetForm()" class="text-xs font-mono text-slate-400 hover:text-orange-400 flex items-center gap-1">
-                        <i class="fa-solid fa-rotate-right"></i> Reset Form
+                    <button type="button" onclick="resetForm()" class="text-[11px] sm:text-xs font-mono text-slate-400 hover:text-orange-400 flex items-center gap-1">
+                        <i class="fa-solid fa-rotate-right"></i> Reset
                     </button>
                 </div>
 
                 <!-- Pilihan Moda: Udara atau Darat -->
-                <div class="mb-4">
-                    <label class="block text-xs font-mono uppercase text-orange-300 mb-2">Pilih Jalur Pengiriman *</label>
-                    <div class="grid grid-cols-2 gap-3">
-                        <button type="button" id="btnModaUdara" onclick="setTransportMode('UDARA')" class="py-3 px-4 rounded-xl bg-orange-500/20 border-2 border-orange-400 text-white font-orbitron font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(255,106,0,0.3)] transition">
+                <div class="mb-3 sm:mb-4">
+                    <label class="block text-[10px] sm:text-xs font-mono uppercase text-orange-300 mb-1.5">Pilih Jalur Pengiriman *</label>
+                    <div class="grid grid-cols-2 gap-2 sm:gap-3">
+                        <button type="button" id="btnModaUdara" onclick="setTransportMode('UDARA')" class="py-2 sm:py-3 px-2 sm:px-4 rounded-xl bg-orange-500/20 border-2 border-orange-400 text-white font-orbitron font-bold text-[11px] sm:text-sm flex items-center justify-center gap-1.5 sm:gap-2 shadow-[0_0_15px_rgba(255,106,0,0.3)] transition">
                             <i class="fa-solid fa-plane-up text-orange-400"></i> JALUR UDARA
                         </button>
-                        <button type="button" id="btnModaDarat" onclick="setTransportMode('DARAT')" class="py-3 px-4 rounded-xl bg-slate-900/70 border border-slate-700 text-slate-400 hover:text-white font-orbitron font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+                        <button type="button" id="btnModaDarat" onclick="setTransportMode('DARAT')" class="py-2 sm:py-3 px-2 sm:px-4 rounded-xl bg-slate-900/70 border border-slate-700 text-slate-400 hover:text-white font-orbitron font-bold text-[11px] sm:text-sm flex items-center justify-center gap-1.5 sm:gap-2 transition">
                             <i class="fa-solid fa-truck-fast text-amber-400"></i> JALUR DARAT
                         </button>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mb-3 sm:mb-4">
                     <!-- Tanggal Kirim -->
                     <div>
-                        <label class="block text-xs font-mono uppercase text-orange-300 mb-1">Tanggal Kirim *</label>
-                        <input type="date" id="tglKirim" class="cyber-input w-full rounded-xl px-3 py-2.5 text-sm font-mono">
+                        <label class="block text-[10px] sm:text-xs font-mono uppercase text-orange-300 mb-1">Tanggal Kirim *</label>
+                        <input type="date" id="tglKirim" class="cyber-input w-full rounded-xl px-3 py-2 text-xs sm:text-sm font-mono">
                     </div>
 
                     <!-- Nomor Penerbangan / Pesawat TNI AU / Armada -->
                     <div class="combo-wrapper relative">
-                        <label id="lblNomorArmada" class="block text-xs font-mono uppercase text-orange-300 mb-1">Pesawat TNI AU / No. Flight *</label>
+                        <label id="lblNomorArmada" class="block text-[10px] sm:text-xs font-mono uppercase text-orange-300 mb-1">Pesawat TNI AU / No. Flight *</label>
                         <div class="relative">
                             <span id="iconNomorArmada" class="absolute left-3 top-2.5 text-orange-400"><i class="fa-solid fa-plane text-xs"></i></span>
                             <input type="text"
@@ -281,8 +288,8 @@
                                 oninput="filterArmadaComboList(this.value, false); updateLivePreview();"
                                 placeholder="Pilih Pesawat TNI AU atau ketik..."
                                 value="C-130 HERCULES (A-1335)"
-                                class="cyber-input w-full rounded-xl pl-8 pr-9 py-2.5 text-sm font-mono font-bold uppercase">
-                            <button type="button" id="btnToggleArmadaList" onclick="showArmadaComboDropdown()" class="absolute right-3 top-2.5 text-orange-400 hover:text-white">
+                                class="cyber-input w-full rounded-xl pl-8 pr-8 py-2 text-xs sm:text-sm font-mono font-bold uppercase">
+                            <button type="button" id="btnToggleArmadaList" onclick="showArmadaComboDropdown()" class="absolute right-2.5 top-2.5 text-orange-400 hover:text-white">
                                 <i class="fa-solid fa-chevron-down text-xs"></i>
                             </button>
                         </div>
@@ -290,10 +297,10 @@
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mb-3 sm:mb-4">
                     <!-- Rute Dari (Origin) -->
                     <div class="combo-wrapper relative">
-                        <label id="lblRuteDari" class="block text-xs font-mono uppercase text-orange-300 mb-1">Lanud / Bandara Asal (Dari) *</label>
+                        <label id="lblRuteDari" class="block text-[10px] sm:text-xs font-mono uppercase text-orange-300 mb-1">Lanud / Bandara Asal (Dari) *</label>
                         <div class="relative">
                             <span class="absolute left-3 top-2.5 text-orange-400"><i class="fa-solid fa-location-dot text-xs"></i></span>
                             <input type="text"
@@ -301,10 +308,10 @@
                                 autocomplete="off"
                                 onfocus="showLanudComboDropdown('Dari')"
                                 oninput="filterLanudComboList('Dari', this.value, false); updateLivePreview();"
-                                placeholder="Klik untuk pilih Lanud TNI AU atau ketik..."
+                                placeholder="Pilih Lanud TNI AU atau ketik..."
                                 value="LANUD HUSEIN SASTRANEGARA (BDO - Bandung)"
-                                class="cyber-input w-full rounded-xl pl-8 pr-9 py-2.5 text-xs sm:text-sm font-semibold uppercase">
-                            <button type="button" id="btnToggleLanudDari" onclick="showLanudComboDropdown('Dari')" class="absolute right-3 top-2.5 text-orange-400 hover:text-white">
+                                class="cyber-input w-full rounded-xl pl-8 pr-8 py-2 text-xs sm:text-sm font-semibold uppercase">
+                            <button type="button" id="btnToggleLanudDari" onclick="showLanudComboDropdown('Dari')" class="absolute right-2.5 top-2.5 text-orange-400 hover:text-white">
                                 <i class="fa-solid fa-chevron-down text-xs"></i>
                             </button>
                         </div>
@@ -313,7 +320,7 @@
 
                     <!-- Rute Ke (Destination) -->
                     <div class="combo-wrapper relative">
-                        <label id="lblRuteKe" class="block text-xs font-mono uppercase text-orange-300 mb-1">Lanud / Bandara Tujuan (Ke) *</label>
+                        <label id="lblRuteKe" class="block text-[10px] sm:text-xs font-mono uppercase text-orange-300 mb-1">Lanud / Bandara Tujuan (Ke) *</label>
                         <div class="relative">
                             <span class="absolute left-3 top-2.5 text-cyan-400"><i class="fa-solid fa-flag-checkered text-xs"></i></span>
                             <input type="text"
@@ -321,10 +328,10 @@
                                 autocomplete="off"
                                 onfocus="showLanudComboDropdown('Ke')"
                                 oninput="filterLanudComboList('Ke', this.value, false); updateLivePreview();"
-                                placeholder="Klik untuk pilih Lanud TNI AU atau ketik..."
+                                placeholder="Pilih Lanud TNI AU atau ketik..."
                                 value="LANUD ABDULRACHMAN SALEH (MLG - Malang)"
-                                class="cyber-input w-full rounded-xl pl-8 pr-9 py-2.5 text-xs sm:text-sm font-semibold uppercase">
-                            <button type="button" id="btnToggleLanudKe" onclick="showLanudComboDropdown('Ke')" class="absolute right-3 top-2.5 text-cyan-400 hover:text-white">
+                                class="cyber-input w-full rounded-xl pl-8 pr-8 py-2 text-xs sm:text-sm font-semibold uppercase">
+                            <button type="button" id="btnToggleLanudKe" onclick="showLanudComboDropdown('Ke')" class="absolute right-2.5 top-2.5 text-cyan-400 hover:text-white">
                                 <i class="fa-solid fa-chevron-down text-xs"></i>
                             </button>
                         </div>
@@ -334,94 +341,94 @@
 
                 <!-- Keterangan Umum -->
                 <div>
-                    <label class="block text-xs font-mono uppercase text-orange-300 mb-1">Keterangan / Catatan Pengiriman</label>
-                    <textarea id="keterangan" rows="2" placeholder="Catatan kondisi fisik kargo/alpalsus, segel armada, atau alasan barang tertinggal..." class="cyber-input w-full rounded-xl px-3 py-2 text-sm">Kargo alpalsus diproses sesuai manifest keberangkatan. Kondisi kemasan & segel terverifikasi aman.</textarea>
+                    <label class="block text-[10px] sm:text-xs font-mono uppercase text-orange-300 mb-1">Keterangan / Catatan Pengiriman</label>
+                    <textarea id="keterangan" rows="2" oninput="updateLivePreview()" placeholder="Catatan kondisi fisik kargo/alpalsus, segel armada..." class="cyber-input w-full rounded-xl px-3 py-2 text-xs sm:text-sm">Kargo alpalsus diproses sesuai manifest keberangkatan. Kondisi kemasan & segel terverifikasi aman.</textarea>
                 </div>
             </section>
 
             <!-- Section 2: Daftar Item Barang & Konfirmasi Loading -->
-            <section class="bg-cyber-card/90 backdrop-blur-md rounded-2xl p-5 neon-border-magenta">
-                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-fuchsia-500/25 pb-3 mb-4">
+            <section class="bg-cyber-card/90 backdrop-blur-md rounded-2xl p-3.5 sm:p-5 neon-border-magenta">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-fuchsia-500/25 pb-2.5 sm:pb-3 mb-3 sm:mb-4">
                     <div>
-                        <h2 class="font-orbitron font-bold text-base sm:text-lg text-cyber-magenta neon-text-magenta flex items-center gap-2">
-                            <i class="fa-solid fa-boxes-stacked"></i> 02. DAFTAR BARANG, TUJUAN & STATUS
+                        <h2 class="font-orbitron font-bold text-xs sm:text-lg text-cyber-magenta neon-text-magenta flex items-center gap-1.5 sm:gap-2">
+                            <i class="fa-solid fa-boxes-stacked"></i> 02. DAFTAR BARANG & TUJUAN
                         </h2>
-                        <p class="text-[11px] font-mono text-slate-400">Pilih Satuan Penerima Korpasgat & konfirmasi jumlah terangkut vs tertinggal</p>
+                        <p class="text-[10px] sm:text-[11px] font-mono text-slate-400">Pilih Satuan Penerima & jumlah terangkut vs tertinggal</p>
                     </div>
-                    <div class="flex items-center gap-2">
-                        <button type="button" onclick="openSatuanManagerModal()" class="px-2.5 py-1.5 rounded-xl bg-orange-500/15 hover:bg-orange-500/30 border border-orange-400/60 text-orange-300 font-orbitron font-bold text-[11px] transition flex items-center gap-1.5">
-                            <i class="fa-solid fa-shield-halved"></i> + Kelola Satuan
+                    <div class="grid grid-cols-2 sm:flex items-center gap-1.5 sm:gap-2">
+                        <button type="button" onclick="openSatuanManagerModal()" class="px-2.5 py-1.5 rounded-xl bg-orange-500/15 hover:bg-orange-500/30 border border-orange-400/60 text-orange-300 font-orbitron font-bold text-[10px] sm:text-[11px] transition flex items-center justify-center gap-1">
+                            <i class="fa-solid fa-shield-halved"></i> + Satuan
                         </button>
-                        <button type="button" onclick="addCargoItem()" class="px-3 py-1.5 rounded-xl bg-fuchsia-500/20 hover:bg-fuchsia-500/35 border border-fuchsia-400 text-cyber-magenta font-orbitron font-bold text-xs transition flex items-center gap-1.5">
-                            <i class="fa-solid fa-plus"></i> Tambah Barang
+                        <button type="button" onclick="addCargoItem()" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-fuchsia-500/20 hover:bg-fuchsia-500/35 border border-fuchsia-400 text-cyber-magenta font-orbitron font-bold text-[10px] sm:text-xs transition flex items-center justify-center gap-1">
+                            <i class="fa-solid fa-plus"></i> + Barang
                         </button>
                     </div>
                 </div>
 
                 <!-- Container Item Barang -->
-                <div id="cargoItemsContainer" class="space-y-4"></div>
+                <div id="cargoItemsContainer" class="space-y-3 sm:space-y-4"></div>
 
                 <!-- Ringkasan Kalkulasi Total Semua Barang -->
-                <div class="mt-4 grid grid-cols-3 gap-2.5 p-3.5 rounded-xl bg-slate-950/90 border border-slate-800">
+                <div class="mt-3 sm:mt-4 grid grid-cols-3 gap-1.5 sm:gap-2.5 p-2.5 sm:p-3.5 rounded-xl bg-slate-950/90 border border-slate-800 text-center sm:text-left">
                     <div>
-                        <span class="block text-[10px] font-mono text-slate-400 uppercase">TOTAL BERAT MANIFEST</span>
-                        <span id="calcTotalBerat" class="font-orbitron font-black text-base sm:text-lg text-white">0 Kg</span>
+                        <span class="block text-[9px] sm:text-[10px] font-mono text-slate-400 uppercase">BERAT TOTAL</span>
+                        <span id="calcTotalBerat" class="font-orbitron font-black text-xs sm:text-lg text-white">0 Kg</span>
                     </div>
                     <div>
-                        <span class="block text-[10px] font-mono text-emerald-400 uppercase">TOTAL TERANGKUT</span>
-                        <span id="calcTotalTerangkut" class="font-orbitron font-black text-base sm:text-lg text-cyber-lime">0 Koli</span>
+                        <span class="block text-[9px] sm:text-[10px] font-mono text-emerald-400 uppercase">TERANGKUT</span>
+                        <span id="calcTotalTerangkut" class="font-orbitron font-black text-xs sm:text-lg text-cyber-lime">0 Koli</span>
                     </div>
                     <div>
-                        <span class="block text-[10px] font-mono text-rose-400 uppercase">BELUM TERKIRIM</span>
-                        <span id="calcTotalTidakTerangkut" class="font-orbitron font-black text-base sm:text-lg text-cyber-danger">0 Koli</span>
+                        <span class="block text-[9px] sm:text-[10px] font-mono text-rose-400 uppercase">SISA / BELUM</span>
+                        <span id="calcTotalTidakTerangkut" class="font-orbitron font-black text-xs sm:text-lg text-cyber-danger">0 Koli</span>
                     </div>
                 </div>
             </section>
         </div>
 
         <!-- RIGHT COLUMN: LIVE REPORT PREVIEW CARD & EXPORT ACTIONS -->
-        <div class="lg:col-span-5 space-y-4 lg:sticky lg:top-20">
+        <div class="lg:col-span-5 space-y-3 sm:space-y-4 lg:sticky lg:top-20 min-w-0">
             
             <!-- Action Bar Export & Simpan Rekap -->
-            <div class="bg-cyber-card/95 backdrop-blur-md rounded-2xl p-3.5 border border-orange-500/40 space-y-2.5 shadow-lg">
-                <button type="button" id="btnSaveReport" onclick="saveReportToDatabase(false)" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-orange-600 via-amber-500 to-emerald-500 hover:brightness-110 text-slate-950 font-orbitron font-black text-xs sm:text-sm tracking-wide shadow-[0_0_22px_rgba(255,106,0,0.45)] transition flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-floppy-disk text-base"></i> SIMPAN LAPORAN KE REKAP
+            <div class="bg-cyber-card/95 backdrop-blur-md rounded-2xl p-3 sm:p-3.5 border border-orange-500/40 space-y-2 shadow-lg">
+                <button type="button" id="btnSaveReport" onclick="saveReportToDatabase(false)" class="w-full py-2.5 sm:py-3 px-3 sm:px-4 rounded-xl bg-gradient-to-r from-orange-600 via-amber-500 to-emerald-500 hover:brightness-110 text-slate-950 font-orbitron font-black text-xs sm:text-sm tracking-wide shadow-[0_0_22px_rgba(255,106,0,0.45)] transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-floppy-disk text-sm sm:text-base"></i> SIMPAN LAPORAN KE REKAP
                 </button>
 
                 <div class="grid grid-cols-2 gap-2">
-                    <button type="button" onclick="downloadReportPNG()" id="btnDownloadPNG" class="py-2.5 px-3 rounded-xl bg-orange-500/20 hover:bg-orange-500/30 border border-orange-400/60 text-orange-300 font-orbitron font-bold text-xs transition flex items-center justify-center gap-1.5">
+                    <button type="button" onclick="downloadReportPNG()" id="btnDownloadPNG" class="py-2 px-2.5 rounded-xl bg-orange-500/20 hover:bg-orange-500/30 border border-orange-400/60 text-orange-300 font-orbitron font-bold text-[11px] sm:text-xs transition flex items-center justify-center gap-1.5">
                         <i class="fa-solid fa-download"></i> Unduh PNG
                     </button>
                     
-                    <button type="button" onclick="copyWhatsAppText()" class="py-2.5 px-3 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/60 text-cyan-300 font-orbitron font-bold text-xs transition flex items-center justify-center gap-1.5">
-                        <i class="fa-brands fa-whatsapp text-sm"></i> Salin Teks WA
+                    <button type="button" onclick="copyWhatsAppText()" class="py-2 px-2.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/60 text-cyan-300 font-orbitron font-bold text-[11px] sm:text-xs transition flex items-center justify-center gap-1.5">
+                        <i class="fa-brands fa-whatsapp text-sm"></i> Salin WA
                     </button>
                 </div>
             </div>
 
             <!-- LIVE REPORT PREVIEW CARD -->
             <div id="reportCaptureArea" class="rounded-2xl overflow-hidden text-white">
-                <div class="h-2 w-full bg-gradient-to-r from-orange-600 via-amber-400 to-cyan-400"></div>
+                <div class="h-1.5 sm:h-2 w-full bg-gradient-to-r from-orange-600 via-amber-400 to-cyan-400"></div>
 
-                <div class="p-4 sm:p-5 space-y-3.5">
+                <div class="p-3.5 sm:p-5 space-y-3">
                     <!-- Header Kartu Laporan -->
-                    <div class="flex items-start justify-between border-b border-orange-500/30 pb-3">
-                        <div>
-                            <div class="flex items-center gap-2 mb-1">
-                                <span id="prevModaBadge" class="px-2 py-0.5 text-[10px] font-orbitron font-bold bg-orange-500/20 text-orange-300 border border-orange-400/50 rounded tracking-widest flex items-center gap-1">
+                    <div class="flex items-start justify-between gap-2 border-b border-orange-500/30 pb-2.5">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5 mb-1 flex-wrap">
+                                <span id="prevModaBadge" class="px-1.5 py-0.5 text-[9px] sm:text-[10px] font-orbitron font-bold bg-orange-500/20 text-orange-300 border border-orange-400/50 rounded tracking-wider flex items-center gap-1">
                                     <i class="fa-solid fa-plane"></i> JALUR UDARA
                                 </span>
-                                <span id="prevReportId" class="text-[10px] font-mono text-slate-400">#CRG-2026</span>
+                                <span id="prevReportId" class="text-[9px] sm:text-[10px] font-mono text-slate-400">#CRG-2026</span>
                             </div>
-                            <h3 class="font-orbitron font-black text-base sm:text-lg tracking-wide text-white neon-text-jingga uppercase">
+                            <h3 class="font-orbitron font-black text-sm sm:text-lg tracking-wide text-white neon-text-jingga uppercase">
                                 GUPUS KORPASGAT REPORT
                             </h3>
-                            <div id="prevNomorArmada" class="text-[11px] font-mono text-amber-300 font-bold mt-0.5">
+                            <div id="prevNomorArmada" class="text-[10px] sm:text-[11px] font-mono text-amber-300 font-bold mt-0.5 break-words">
                                 C-130 HERCULES (A-1335)
                             </div>
                         </div>
-                        <div class="text-right">
-                            <div class="text-[10px] font-mono text-slate-400 uppercase">TANGGAL KIRIM</div>
+                        <div class="text-right shrink-0">
+                            <div class="text-[9px] font-mono text-slate-400 uppercase">TGL KIRIM</div>
                             <div id="prevTanggal" class="font-mono font-bold text-xs sm:text-sm text-orange-300">
                                 13 DES 2026
                             </div>
@@ -429,54 +436,54 @@
                     </div>
 
                     <!-- Rute Pengiriman Box -->
-                    <div class="bg-slate-900/90 border border-orange-500/25 rounded-xl p-3 flex items-center justify-between gap-2">
+                    <div class="bg-slate-900/90 border border-orange-500/25 rounded-xl p-2.5 flex items-center justify-between gap-1.5">
                         <div class="flex-1 min-w-0">
-                            <div class="text-[9px] font-mono text-slate-400 uppercase">DARI (ASAL)</div>
-                            <div id="prevDari" class="font-orbitron font-bold text-xs text-white truncate">LANUD HUSEIN SASTRANEGARA</div>
+                            <div class="text-[8px] sm:text-[9px] font-mono text-slate-400 uppercase">DARI (ASAL)</div>
+                            <div id="prevDari" class="font-orbitron font-bold text-[10px] sm:text-xs text-white truncate">LANUD HUSEIN SASTRANEGARA</div>
                         </div>
-                        <div class="flex flex-col items-center px-2">
-                            <i id="prevRouteIcon" class="fa-solid fa-plane text-orange-400 text-sm"></i>
-                            <div class="w-12 h-[1px] bg-gradient-to-r from-orange-400 to-cyan-400 mt-1"></div>
+                        <div class="flex flex-col items-center px-1 shrink-0">
+                            <i id="prevRouteIcon" class="fa-solid fa-plane text-orange-400 text-xs sm:text-sm"></i>
+                            <div class="w-8 sm:w-12 h-[1px] bg-gradient-to-r from-orange-400 to-cyan-400 mt-1"></div>
                         </div>
                         <div class="flex-1 min-w-0 text-right">
-                            <div class="text-[9px] font-mono text-slate-400 uppercase">KE (TUJUAN)</div>
-                            <div id="prevKe" class="font-orbitron font-bold text-xs text-white truncate">LANUD ABDULRACHMAN SALEH</div>
+                            <div class="text-[8px] sm:text-[9px] font-mono text-slate-400 uppercase">KE (TUJUAN)</div>
+                            <div id="prevKe" class="font-orbitron font-bold text-[10px] sm:text-xs text-white truncate">LANUD ABDULRACHMAN SALEH</div>
                         </div>
                     </div>
 
                     <!-- Daftar Rincian Barang Preview -->
-                    <div class="bg-slate-900/75 border border-slate-800 rounded-xl p-3 space-y-2">
-                        <div class="flex items-center justify-between border-b border-slate-800 pb-1.5">
-                            <span class="text-[10px] font-mono text-slate-400 uppercase">RINCIAN BARANG & SATUAN PENERIMA</span>
-                            <span id="prevItemCount" class="text-[10px] font-mono text-orange-300">1 Item</span>
+                    <div class="bg-slate-900/75 border border-slate-800 rounded-xl p-2.5 sm:p-3 space-y-2">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-1">
+                            <span class="text-[9px] sm:text-[10px] font-mono text-slate-400 uppercase">RINCIAN BARANG & SATUAN</span>
+                            <span id="prevItemCount" class="text-[9px] sm:text-[10px] font-mono text-orange-300">1 Item</span>
                         </div>
                         <div id="prevItemsList" class="space-y-2 text-xs"></div>
                     </div>
 
                     <!-- Status Loading Keseluruhan -->
-                    <div class="grid grid-cols-3 gap-2">
-                        <div class="bg-slate-900/90 border border-slate-700/70 rounded-xl p-2 text-center">
-                            <div class="text-[9px] font-mono text-slate-400 uppercase">TOTAL BERAT</div>
-                            <div id="prevBeratTotal" class="font-orbitron font-black text-xs sm:text-sm text-white mt-0.5">0 Kg</div>
+                    <div class="grid grid-cols-3 gap-1.5 sm:gap-2">
+                        <div class="bg-slate-900/90 border border-slate-700/70 rounded-xl p-1.5 sm:p-2 text-center">
+                            <div class="text-[8px] sm:text-[9px] font-mono text-slate-400 uppercase">TOTAL BERAT</div>
+                            <div id="prevBeratTotal" class="font-orbitron font-black text-[11px] sm:text-sm text-white mt-0.5">0 Kg</div>
                         </div>
-                        <div class="bg-emerald-950/40 border border-emerald-500/40 rounded-xl p-2 text-center">
-                            <div class="text-[9px] font-mono text-emerald-300 uppercase">TERANGKUT</div>
-                            <div id="prevTerangkut" class="font-orbitron font-black text-xs sm:text-sm text-cyber-lime mt-0.5">0 Koli</div>
+                        <div class="bg-emerald-950/40 border border-emerald-500/40 rounded-xl p-1.5 sm:p-2 text-center">
+                            <div class="text-[8px] sm:text-[9px] font-mono text-emerald-300 uppercase">TERANGKUT</div>
+                            <div id="prevTerangkut" class="font-orbitron font-black text-[11px] sm:text-sm text-cyber-lime mt-0.5">0 Koli</div>
                         </div>
-                        <div id="prevOffloadBox" class="bg-rose-950/40 border border-rose-500/40 rounded-xl p-2 text-center">
-                            <div class="text-[9px] font-mono text-rose-300 uppercase">TIDAK TERANGKUT</div>
-                            <div id="prevTidakTerangkut" class="font-orbitron font-black text-xs sm:text-sm text-cyber-danger mt-0.5">0 Koli</div>
+                        <div id="prevOffloadBox" class="bg-rose-950/40 border border-rose-500/40 rounded-xl p-1.5 sm:p-2 text-center">
+                            <div class="text-[8px] sm:text-[9px] font-mono text-rose-300 uppercase">TIDAK TERANGKUT</div>
+                            <div id="prevTidakTerangkut" class="font-orbitron font-black text-[11px] sm:text-sm text-cyber-danger mt-0.5">0 Koli</div>
                         </div>
                     </div>
 
                     <!-- Keterangan Box -->
-                    <div class="bg-slate-950/90 border-l-2 border-orange-500 rounded-r-xl p-2.5">
-                        <div class="text-[9px] font-mono text-orange-400 uppercase mb-0.5">KETERANGAN / CATATAN:</div>
-                        <p id="prevKeterangan" class="text-xs text-slate-300 leading-snug">-</p>
+                    <div class="bg-slate-950/90 border-l-2 border-orange-500 rounded-r-xl p-2">
+                        <div class="text-[8px] sm:text-[9px] font-mono text-orange-400 uppercase mb-0.5">KETERANGAN / CATATAN:</div>
+                        <p id="prevKeterangan" class="text-[11px] sm:text-xs text-slate-300 leading-snug break-words">-</p>
                     </div>
 
                     <!-- Footer Kartu -->
-                    <div class="flex items-center justify-between pt-1 text-[9px] font-mono text-slate-500">
+                    <div class="flex items-center justify-between pt-0.5 text-[8px] sm:text-[9px] font-mono text-slate-500">
                         <span>GUPUS KORPASGAT DISPATCH</span>
                         <span id="prevTimestamp">GENERATED LIVE</span>
                     </div>
@@ -487,57 +494,62 @@
     </main>
 
     <!-- ===================================================================== -->
-    <!-- TAB 2: REKAP BARANG TERKIRIM & TUJUAN                                 -->
+    <!-- TAB 2: REKAP BARANG TERKIRIM & TUJUAN (COMPACT 1-SCREEN MOBILE FIT)   -->
     <!-- ===================================================================== -->
-    <section id="view-sent" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 py-6 space-y-6">
-        <!-- Ringkasan Statistik Terkirim -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div class="bg-cyber-card/90 border border-emerald-500/40 rounded-2xl p-4">
-                <span class="text-xs font-mono text-emerald-400 uppercase">TOTAL KOLI TERKIRIM</span>
-                <div id="statSentKoli" class="font-orbitron font-black text-2xl text-cyber-lime neon-text-lime mt-1">0 Koli</div>
+    <section id="view-sent" class="hidden flex-1 max-w-7xl w-full mx-auto px-2.5 sm:px-4 py-3 sm:py-6 space-y-4 sm:space-y-6">
+        <!-- Ringkasan Statistik Terkirim (Grid 3 kolom compact di HP) -->
+        <div class="grid grid-cols-3 gap-2 sm:gap-4">
+            <div class="bg-cyber-card/90 border border-emerald-500/40 rounded-xl sm:rounded-2xl p-2.5 sm:p-4 text-center sm:text-left">
+                <span class="block text-[9px] sm:text-xs font-mono text-emerald-400 uppercase truncate">TERKIRIM</span>
+                <div id="statSentKoli" class="font-orbitron font-black text-sm sm:text-2xl text-cyber-lime neon-text-lime mt-0.5">0 Koli</div>
             </div>
-            <div class="bg-cyber-card/90 border border-orange-500/40 rounded-2xl p-4">
-                <span class="text-xs font-mono text-orange-300 uppercase">TOTAL TONASE TERKIRIM</span>
-                <div id="statSentWeight" class="font-orbitron font-black text-2xl text-white mt-1">0 Kg</div>
+            <div class="bg-cyber-card/90 border border-orange-500/40 rounded-xl sm:rounded-2xl p-2.5 sm:p-4 text-center sm:text-left">
+                <span class="block text-[9px] sm:text-xs font-mono text-orange-300 uppercase truncate">TONASE</span>
+                <div id="statSentWeight" class="font-orbitron font-black text-sm sm:text-2xl text-white mt-0.5">0 Kg</div>
             </div>
-            <div class="bg-cyber-card/90 border border-fuchsia-500/40 rounded-2xl p-4">
-                <span class="text-xs font-mono text-fuchsia-300 uppercase">SATUAN / TUJUAN TERLAYANI</span>
-                <div id="statSentDestinations" class="font-orbitron font-black text-2xl text-cyber-magenta mt-1">0 Satuan</div>
+            <div class="bg-cyber-card/90 border border-fuchsia-500/40 rounded-xl sm:rounded-2xl p-2.5 sm:p-4 text-center sm:text-left">
+                <span class="block text-[9px] sm:text-xs font-mono text-fuchsia-300 uppercase truncate">SATUAN</span>
+                <div id="statSentDestinations" class="font-orbitron font-black text-sm sm:text-2xl text-cyber-magenta mt-0.5">0 Unit</div>
             </div>
         </div>
 
         <!-- Ringkasan Per Satuan Tujuan -->
-        <div class="bg-cyber-card/90 border border-slate-800 rounded-2xl p-5">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                <h3 class="font-orbitron font-bold text-sm sm:text-base text-orange-400 flex items-center gap-2">
-                    <i class="fa-solid fa-map-location-dot"></i> RINGKASAN PENGIRIMAN PER SATUAN TUJUAN
+        <div class="bg-cyber-card/90 border border-slate-800 rounded-2xl p-3.5 sm:p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3 sm:mb-4">
+                <h3 class="font-orbitron font-bold text-xs sm:text-base text-orange-400 flex items-center gap-1.5">
+                    <i class="fa-solid fa-map-location-dot"></i> RINGKASAN PER SATUAN TUJUAN
                 </h3>
-                <div class="flex items-center gap-2">
-                    <button type="button" onclick="exportSentCSV()" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-500/50 text-cyber-lime font-mono text-xs hover:bg-emerald-500/30">
-                        <i class="fa-solid fa-file-csv"></i> Ekspor CSV
+                <div class="flex items-center gap-1.5">
+                    <button type="button" onclick="exportSentCSV()" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-500/50 text-cyber-lime font-mono text-[11px] hover:bg-emerald-500/30">
+                        <i class="fa-solid fa-file-csv"></i> CSV
                     </button>
-                    <button type="button" onclick="resetToSampleData()" class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 font-mono text-xs hover:text-white">
-                        <i class="fa-solid fa-rotate"></i> Muat Data Contoh
+                    <button type="button" onclick="resetToSampleData()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 font-mono text-[11px] hover:text-white">
+                        <i class="fa-solid fa-rotate"></i> Contoh
                     </button>
                 </div>
             </div>
-            <div id="sentDestinationCards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+            <div id="sentDestinationCards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3"></div>
         </div>
 
-        <!-- Filter & Tabel Log Terkirim -->
+        <!-- Filter & Daftar Log Terkirim (Kartu di HP, Tabel di Desktop) -->
         <div class="bg-cyber-card/90 border border-slate-800 rounded-2xl overflow-hidden">
-            <div class="p-4 bg-slate-950/90 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <h3 class="font-orbitron font-bold text-sm text-white">LOG MANIFEST BARANG TERKIRIM</h3>
-                <div class="flex flex-wrap items-center gap-2">
-                    <select id="filterSentModa" onchange="renderSentRecapTab()" class="cyber-input rounded-lg px-3 py-1.5 text-xs font-mono">
+            <div class="p-3 sm:p-4 bg-slate-950/90 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <h3 class="font-orbitron font-bold text-xs sm:text-sm text-white">LOG MANIFEST BARANG TERKIRIM</h3>
+                <div class="grid grid-cols-1 sm:flex items-center gap-2">
+                    <select id="filterSentModa" onchange="renderSentRecapTab()" class="cyber-input rounded-lg px-2.5 py-1.5 text-xs font-mono w-full sm:w-auto">
                         <option value="ALL">Semua Moda (Udara & Darat)</option>
                         <option value="UDARA">Jalur Udara</option>
                         <option value="DARAT">Jalur Darat</option>
                     </select>
-                    <input type="text" id="filterSentSearch" oninput="renderSentRecapTab()" placeholder="Cari satuan, barang, pesawat..." class="cyber-input rounded-lg px-3 py-1.5 text-xs w-56">
+                    <input type="text" id="filterSentSearch" oninput="renderSentRecapTab()" placeholder="Cari satuan, barang, pesawat..." class="cyber-input rounded-lg px-2.5 py-1.5 text-xs w-full sm:w-56">
                 </div>
             </div>
-            <div class="overflow-x-auto">
+
+            <!-- Mobile Card List (Tampil di HP agar 1 layar penuh tanpa horizontal scroll) -->
+            <div id="sentMobileCardsList" class="md:hidden divide-y divide-slate-800/80"></div>
+
+            <!-- Desktop Table (Tampil di layar sedang/besar) -->
+            <div class="hidden md:block overflow-x-auto">
                 <table class="w-full text-left border-collapse">
                     <thead>
                         <tr class="bg-slate-950 text-[11px] font-mono text-orange-300 uppercase border-b border-slate-800">
@@ -557,35 +569,40 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- TAB 3: REKAP BARANG BELUM TERKIRIM / PENDING                          -->
+    <!-- TAB 3: REKAP BARANG BELUM TERKIRIM / PENDING (COMPACT 1-SCREEN HP)    -->
     <!-- ===================================================================== -->
-    <section id="view-pending" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 py-6 space-y-6">
-        <div class="bg-rose-950/30 border border-rose-500/40 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <section id="view-pending" class="hidden flex-1 max-w-7xl w-full mx-auto px-2.5 sm:px-4 py-3 sm:py-6 space-y-4 sm:space-y-6">
+        <div class="bg-rose-950/30 border border-rose-500/40 rounded-2xl p-3.5 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
             <div>
-                <h2 class="font-orbitron font-black text-base sm:text-lg text-cyber-danger neon-text-danger flex items-center gap-2">
-                    <i class="fa-solid fa-triangle-exclamation"></i> DAFTAR BARANG BELUM TERKIRIM / OFFLOAD
+                <h2 class="font-orbitron font-black text-xs sm:text-lg text-cyber-danger neon-text-danger flex items-center gap-1.5">
+                    <i class="fa-solid fa-triangle-exclamation"></i> BARANG BELUM TERKIRIM / OFFLOAD
                 </h2>
-                <p class="text-xs font-mono text-slate-300 mt-0.5">Klik tombol "Edit" untuk menyesuaikan jumlah terangkut/sisa, atau "Lunas" untuk melunasi seluruhnya.</p>
+                <p class="text-[11px] sm:text-xs font-mono text-slate-300 mt-0.5">Ketuk "Edit" untuk ubah jumlah terangkut/sisa, atau "Lunas" untuk selesaikan.</p>
             </div>
-            <div class="bg-slate-950/90 border border-rose-500/50 rounded-xl px-4 py-2.5 text-right">
-                <span class="block text-[10px] font-mono text-rose-300 uppercase">TOTAL SISA TERTINGGAL</span>
-                <span id="statPendingSummary" class="font-orbitron font-black text-base sm:text-lg text-cyber-danger">0 Koli / 0 Kg</span>
+            <div class="bg-slate-950/90 border border-rose-500/50 rounded-xl px-3 py-2 flex sm:block items-center justify-between sm:text-right">
+                <span class="text-[10px] font-mono text-rose-300 uppercase">SISA TERTINGGAL:</span>
+                <span id="statPendingSummary" class="font-orbitron font-black text-xs sm:text-lg text-cyber-danger">0 Koli / 0 Kg</span>
             </div>
         </div>
 
         <div class="bg-cyber-card/90 border border-slate-800 rounded-2xl overflow-hidden">
-            <div class="p-4 bg-slate-950/90 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <h3 class="font-orbitron font-bold text-sm text-white">ANTRIAN MUATAN BELUM TERANGKUT</h3>
-                <div class="flex flex-wrap items-center gap-2">
-                    <select id="filterPendingModa" onchange="renderPendingRecapTab()" class="cyber-input rounded-lg px-3 py-1.5 text-xs font-mono">
+            <div class="p-3 sm:p-4 bg-slate-950/90 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <h3 class="font-orbitron font-bold text-xs sm:text-sm text-white">ANTRIAN MUATAN BELUM TERANGKUT</h3>
+                <div class="grid grid-cols-1 sm:flex items-center gap-2">
+                    <select id="filterPendingModa" onchange="renderPendingRecapTab()" class="cyber-input rounded-lg px-2.5 py-1.5 text-xs font-mono w-full sm:w-auto">
                         <option value="ALL">Semua Moda (Udara & Darat)</option>
                         <option value="UDARA">Jalur Udara</option>
                         <option value="DARAT">Jalur Darat</option>
                     </select>
-                    <input type="text" id="filterPendingSearch" oninput="renderPendingRecapTab()" placeholder="Cari satuan, barang..." class="cyber-input rounded-lg px-3 py-1.5 text-xs w-56">
+                    <input type="text" id="filterPendingSearch" oninput="renderPendingRecapTab()" placeholder="Cari satuan, barang..." class="cyber-input rounded-lg px-2.5 py-1.5 text-xs w-full sm:w-56">
                 </div>
             </div>
-            <div class="overflow-x-auto">
+
+            <!-- Mobile Card List (Tampil di HP agar 1 layar penuh tanpa horizontal scroll) -->
+            <div id="pendingMobileCardsList" class="md:hidden divide-y divide-slate-800/80"></div>
+
+            <!-- Desktop Table -->
+            <div class="hidden md:block overflow-x-auto">
                 <table class="w-full text-left border-collapse">
                     <thead>
                         <tr class="bg-slate-950 text-[11px] font-mono text-rose-300 uppercase border-b border-slate-800">
@@ -1736,6 +1753,7 @@
             let totalKg = 0;
             const destMap = {};
             const rowsHTML = [];
+            const mobileCardsHTML = [];
 
             reports.forEach(rep => {
                 if (modaFilter !== 'ALL' && rep.moda !== modaFilter) return;
@@ -1759,8 +1777,33 @@
                     destMap[tujuan].kg += weightSent;
 
                     const modaBadge = rep.moda === 'UDARA'
-                        ? '<span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyber-cyan border border-cyan-500/40 font-mono text-[10px]">UDARA</span>'
-                        : '<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/40 font-mono text-[10px]">DARAT</span>';
+                        ? '<span class="px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyber-cyan border border-cyan-500/40 font-mono text-[9px] sm:text-[10px]">UDARA</span>'
+                        : '<span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/40 font-mono text-[9px] sm:text-[10px]">DARAT</span>';
+
+                    mobileCardsHTML.push(`
+                    <div class="p-3 space-y-2 hover:bg-slate-900/60 transition">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-1.5 min-w-0">
+                                ${modaBadge}
+                                <span class="font-mono text-[11px] font-bold text-white">${formatTanggalIndo(rep.tglKirim)}</span>
+                                <span class="font-mono text-[10px] text-slate-400">#${rep.code}</span>
+                            </div>
+                            <span class="font-mono text-xs font-bold text-cyber-lime shrink-0">${terk}/${it.jumlahSatuan} Koli (${Math.round(weightSent * 10) / 10} Kg)</span>
+                        </div>
+                        <div>
+                            <div class="font-bold text-sm text-white leading-snug">${it.namaBarang}</div>
+                            <div class="text-xs font-semibold text-orange-300 mt-0.5"><i class="fa-solid fa-shield-halved text-[10px] mr-1"></i>${tujuan}</div>
+                            <div class="text-[11px] font-mono text-slate-400 mt-0.5 break-words">${rep.nomorArmada} • ${rep.ruteDari} ➔ ${rep.ruteKe}</div>
+                        </div>
+                        <div class="flex items-center justify-end gap-2 pt-1">
+                            <button type="button" onclick="openEditLoadingModal(${rep.id}, ${itemIdx})" class="px-2.5 py-1 rounded-lg bg-orange-500/20 border border-orange-400/60 text-orange-300 font-orbitron font-bold text-[10px] flex items-center gap-1">
+                                <i class="fa-solid fa-pen-to-square"></i> Edit Jumlah
+                            </button>
+                            <button type="button" onclick="deleteReportById(${rep.id})" class="px-2 py-1 rounded-lg bg-slate-800 text-slate-400 hover:text-rose-300 text-[10px]">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>`);
 
                     rowsHTML.push(`
                     <tr class="hover:bg-slate-900/70 transition">
@@ -1824,6 +1867,13 @@
                     ? rowsHTML.join('')
                     : `<tr><td colspan="7" class="p-6 text-center font-mono text-xs text-slate-500">Tidak ada log barang terkirim yang cocok.</td></tr>`;
             }
+
+            const mobileList = document.getElementById('sentMobileCardsList');
+            if (mobileList) {
+                mobileList.innerHTML = mobileCardsHTML.length > 0
+                    ? mobileCardsHTML.join('')
+                    : `<div class="p-5 text-center font-mono text-xs text-slate-500">Tidak ada log barang terkirim yang cocok.</div>`;
+            }
         }
 
         function renderPendingRecapTab() {
@@ -1834,6 +1884,7 @@
             let totalSisaKoli = 0;
             let totalSisaKg = 0;
             const rowsHTML = [];
+            const mobileCardsHTML = [];
 
             reports.forEach(rep => {
                 if (modaFilter !== 'ALL' && rep.moda !== modaFilter) return;
@@ -1853,8 +1904,34 @@
                     totalSisaKg += weightPending;
 
                     const modaBadge = rep.moda === 'UDARA'
-                        ? '<span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyber-cyan border border-cyan-500/40 font-mono text-[10px]">UDARA</span>'
-                        : '<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/40 font-mono text-[10px]">DARAT</span>';
+                        ? '<span class="px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyber-cyan border border-cyan-500/40 font-mono text-[9px] sm:text-[10px]">UDARA</span>'
+                        : '<span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/40 font-mono text-[9px] sm:text-[10px]">DARAT</span>';
+
+                    mobileCardsHTML.push(`
+                    <div class="p-3 space-y-2 hover:bg-slate-900/60 transition">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-1.5 min-w-0">
+                                ${modaBadge}
+                                <span class="font-mono text-[11px] font-bold text-white">${formatTanggalIndo(rep.tglKirim)}</span>
+                                <span class="font-mono text-[10px] text-slate-400">#${rep.code}</span>
+                            </div>
+                            <span class="font-mono text-xs font-bold text-cyber-danger shrink-0">Sisa ${sisa}/${it.jumlahSatuan} (${Math.round(weightPending * 10) / 10} Kg)</span>
+                        </div>
+                        <div>
+                            <div class="font-bold text-sm text-white leading-snug">${it.namaBarang}</div>
+                            <div class="text-xs font-semibold text-orange-300 mt-0.5"><i class="fa-solid fa-shield-halved text-[10px] mr-1"></i>${tujuan}</div>
+                            <div class="text-[11px] font-mono text-slate-400 mt-0.5 break-words">${rep.nomorArmada} • ${rep.ruteDari} ➔ ${rep.ruteKe}</div>
+                            ${rep.keterangan ? `<div class="text-[11px] text-slate-400 italic mt-0.5">"${rep.keterangan}"</div>` : ''}
+                        </div>
+                        <div class="flex items-center justify-end gap-2 pt-1">
+                            <button type="button" onclick="openEditLoadingModal(${rep.id}, ${itemIdx})" class="px-2.5 py-1 rounded-lg bg-orange-500/20 border border-orange-400/60 text-orange-300 font-orbitron font-bold text-[10px] flex items-center gap-1">
+                                <i class="fa-solid fa-pen-to-square"></i> Edit
+                            </button>
+                            <button type="button" onclick="markPendingItemAsSent(${rep.id}, ${itemIdx})" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400 text-cyber-lime font-orbitron font-bold text-[10px] flex items-center gap-1">
+                                <i class="fa-solid fa-check"></i> Lunas
+                            </button>
+                        </div>
+                    </div>`);
 
                     rowsHTML.push(`
                     <tr class="hover:bg-slate-900/70 transition">
@@ -1893,6 +1970,13 @@
                 tbody.innerHTML = rowsHTML.length > 0
                     ? rowsHTML.join('')
                     : `<tr><td colspan="8" class="p-6 text-center font-mono text-xs text-cyber-lime">NIHIL! Seluruh muatan telah terangkut dan terkirim 100%.</td></tr>`;
+            }
+
+            const mobileList = document.getElementById('pendingMobileCardsList');
+            if (mobileList) {
+                mobileList.innerHTML = mobileCardsHTML.length > 0
+                    ? mobileCardsHTML.join('')
+                    : `<div class="p-5 text-center font-mono text-xs text-cyber-lime">NIHIL! Seluruh muatan telah terangkut dan terkirim 100%.</div>`;
             }
         }
 
