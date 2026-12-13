@@ -1,1 +1,2451 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOGISTIC GUPUS KORPASGAT — Live Dispatch & Rekap</title>
 
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Orbitron, Rajdhani, Share Tech Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- html2canvas untuk Unduh Kartu Laporan PNG -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        orbitron: ['Orbitron', 'sans-serif'],
+                        rajdhani: ['Rajdhani', 'sans-serif'],
+                        mono: ['"Share Tech Mono"', 'monospace'],
+                    },
+                    colors: {
+                        cyber: {
+                            bg: '#05070e',
+                            card: '#0b0f1d',
+                            panel: '#11172b',
+                            cyan: '#00f3ff',
+                            magenta: '#ff00ea',
+                            lime: '#39ff14',
+                            amber: '#ffae00',
+                            danger: '#ff2a55',
+                            jingga: '#ff6a00',
+                            jinggaLight: '#ff9e00'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #07090f;
+            background-image: 
+                radial-gradient(circle at 12% 12%, rgba(255, 106, 0, 0.14) 0%, transparent 42%),
+                radial-gradient(circle at 88% 18%, rgba(0, 243, 255, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 82% 88%, rgba(255, 158, 0, 0.09) 0%, transparent 42%),
+                linear-gradient(rgba(255, 106, 0, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 243, 255, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 30px 30px, 30px 30px;
+            color: #e2e8f0;
+            font-family: 'Rajdhani', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .neon-text-cyan {
+            text-shadow: 0 0 8px rgba(0, 243, 255, 0.7), 0 0 20px rgba(0, 243, 255, 0.4);
+        }
+        .neon-text-jingga {
+            text-shadow: 0 0 10px rgba(255, 106, 0, 0.8), 0 0 22px rgba(255, 158, 0, 0.45);
+        }
+        .neon-text-magenta {
+            text-shadow: 0 0 8px rgba(255, 0, 234, 0.7), 0 0 20px rgba(255, 0, 234, 0.4);
+        }
+        .neon-text-lime {
+            text-shadow: 0 0 8px rgba(57, 255, 20, 0.7), 0 0 18px rgba(57, 255, 20, 0.4);
+        }
+        .neon-text-danger {
+            text-shadow: 0 0 8px rgba(255, 42, 85, 0.7), 0 0 18px rgba(255, 42, 85, 0.4);
+        }
+
+        .korpasgat-jingga-gradient {
+            background: linear-gradient(135deg, #ff5500 0%, #ff7b00 50%, #ffaa00 100%);
+        }
+        .korpasgat-header-bg {
+            background: linear-gradient(90deg, rgba(255, 94, 0, 0.22) 0%, rgba(11, 15, 29, 0.96) 45%, rgba(0, 243, 255, 0.12) 100%);
+        }
+
+        .neon-border-cyan {
+            border: 1px solid rgba(255, 123, 0, 0.5);
+            box-shadow: 0 0 18px rgba(255, 106, 0, 0.15), inset 0 0 10px rgba(0, 243, 255, 0.04);
+        }
+        .neon-border-magenta {
+            border: 1px solid rgba(255, 0, 234, 0.5);
+            box-shadow: 0 0 15px rgba(255, 0, 234, 0.15), inset 0 0 10px rgba(255, 0, 234, 0.05);
+        }
+
+        .cyber-input {
+            background: rgba(11, 15, 29, 0.85);
+            border: 1px solid rgba(255, 123, 0, 0.35);
+            color: #ffffff;
+            transition: all 0.25s ease;
+        }
+        .cyber-input:focus {
+            outline: none;
+            border-color: #ff7b00;
+            box-shadow: 0 0 12px rgba(255, 106, 0, 0.4);
+            background: rgba(17, 23, 43, 0.95);
+        }
+        .cyber-input::placeholder {
+            color: #64748b;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #05070e;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #332014;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ff6a00;
+        }
+
+        #reportCaptureArea {
+            background: linear-gradient(145deg, #120c08 0%, #0f1629 48%, #080b14 100%);
+            border: 2px solid #ff7b00;
+            box-shadow: 0 0 30px rgba(255, 106, 0, 0.25);
+            position: relative;
+        }
+
+        @keyframes pulse-live {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(1.2); }
+        }
+        .live-dot {
+            animation: pulse-live 1.5s infinite ease-in-out;
+        }
+
+        .nav-tab-active {
+            background: linear-gradient(90deg, rgba(255, 106, 0, 0.32), rgba(255, 170, 0, 0.18));
+            border-color: #ff7b00;
+            color: #ffffff;
+            box-shadow: 0 0 16px rgba(255, 106, 0, 0.4);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-cyber-jingga selection:text-white">
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Top Navigation Bar & 4 Main Tabs -->
+    <header class="border-b border-orange-500/40 korpasgat-header-bg backdrop-blur-md sticky top-0 z-40">
+        <div class="h-1 w-full korpasgat-jingga-gradient"></div>
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+            <!-- Brand -->
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div id="brandIconBox" class="w-10 h-10 rounded-lg korpasgat-jingga-gradient border border-orange-300/60 flex items-center justify-center shadow-[0_0_18px_rgba(255,106,0,0.55)] transition-all">
+                        <i id="brandIcon" class="fa-solid fa-plane-departure text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h1 class="font-orbitron font-black text-base sm:text-xl tracking-wider text-white neon-text-jingga">
+                                LOGISTIC <span class="bg-gradient-to-r from-orange-400 via-amber-300 to-yellow-200 bg-clip-text text-transparent">GUPUS KORPASGAT</span>
+                            </h1>
+                            <span id="cloudStatusBadge" class="px-2 py-0.5 text-[10px] font-mono font-bold bg-amber-500/20 text-amber-400 border border-amber-500/50 rounded flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-amber-400 live-dot"></span> CONNECTING...
+                            </span>
+                        </div>
+                        <p class="text-[11px] text-orange-200/80 font-mono tracking-wide">KOMANDO PASUKAN GERAK CEPAT • REAL-TIME DISPATCH</p>
+                    </div>
+                </div>
+
+                <!-- Quick Backup on Mobile -->
+                <div class="flex xl:hidden items-center gap-1.5">
+                    <button type="button" onclick="exportDatabaseJSON()" title="Backup JSON" class="p-2 rounded-lg bg-slate-900 border border-orange-500/40 text-orange-300 text-xs">
+                        <i class="fa-solid fa-database"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 4 Main Navigation Tabs -->
+            <nav class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-1 xl:pb-0">
+                <button type="button" id="tabBtn-input" onclick="switchMainTab('input')" class="nav-tab-active px-3 sm:px-3.5 py-2 rounded-xl border border-slate-700/80 text-xs font-orbitron font-bold transition flex items-center gap-2 whitespace-nowrap">
+                    <i class="fa-solid fa-file-pen text-orange-400"></i>
+                    <span>1. Input Laporan</span>
+                </button>
+
+                <button type="button" id="tabBtn-sent" onclick="switchMainTab('sent')" class="px-3 sm:px-3.5 py-2 rounded-xl border border-slate-700/80 bg-slate-900/60 hover:bg-slate-800 text-slate-300 text-xs font-orbitron font-bold transition flex items-center gap-2 whitespace-nowrap">
+                    <i class="fa-solid fa-circle-check text-cyber-lime"></i>
+                    <span>2. Rekap Terkirim</span>
+                    <span id="badgeSentCount" class="px-1.5 py-0.2 rounded-md bg-emerald-500/20 text-cyber-lime font-mono text-[11px] border border-emerald-500/40">0</span>
+                </button>
+
+                <button type="button" id="tabBtn-pending" onclick="switchMainTab('pending')" class="px-3 sm:px-3.5 py-2 rounded-xl border border-slate-700/80 bg-slate-900/60 hover:bg-slate-800 text-slate-300 text-xs font-orbitron font-bold transition flex items-center gap-2 whitespace-nowrap">
+                    <i class="fa-solid fa-clock text-cyber-danger"></i>
+                    <span>3. Belum Terkirim</span>
+                    <span id="badgePendingCount" class="px-1.5 py-0.2 rounded-md bg-rose-500/20 text-cyber-danger font-mono text-[11px] border border-rose-500/40">0</span>
+                </button>
+
+                <button type="button" id="tabBtn-recap-unit" onclick="switchMainTab('recap-unit')" class="px-3 sm:px-3.5 py-2 rounded-xl border border-slate-700/80 bg-slate-900/60 hover:bg-slate-800 text-slate-300 text-xs font-orbitron font-bold transition flex items-center gap-2 whitespace-nowrap">
+                    <i class="fa-solid fa-sitemap text-orange-400"></i>
+                    <span>4. Rekap Tujuan & Satuan</span>
+                </button>
+            </nav>
+
+            <!-- Desktop Utility Actions -->
+            <div class="hidden xl:flex items-center gap-2">
+                <button type="button" onclick="exportDatabaseJSON()" title="Ekspor Backup JSON" class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-orange-500/40 text-orange-300 text-xs font-mono transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-file-export"></i> Backup
+                </button>
+                <label title="Impor Backup JSON" class="cursor-pointer px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-cyan-500/40 text-cyan-300 text-xs font-mono transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-file-import"></i> Restore
+                    <input type="file" accept=".json" class="hidden" onchange="importDatabaseJSON(event)">
+                </label>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: INPUT LAPORAN & PREVIEW LIVE                                   -->
+    <!-- ===================================================================== -->
+    <main id="view-input" class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        
+        <!-- LEFT COLUMN: INPUT FORM & MULTI-ITEM BARANG -->
+        <div class="lg:col-span-7 space-y-6">
+            
+            <!-- Section 1: Moda Transportasi & Info Rute -->
+            <section class="bg-cyber-card/90 backdrop-blur-md rounded-2xl p-5 neon-border-cyan">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-orange-500/25 pb-3 mb-4">
+                    <h2 class="font-orbitron font-bold text-base sm:text-lg text-orange-400 flex items-center gap-2">
+                        <i class="fa-solid fa-route"></i> 01. MODA & RUTE PENGIRIMAN
+                    </h2>
+                    <button type="button" onclick="resetForm()" class="text-xs font-mono text-slate-400 hover:text-orange-400 flex items-center gap-1">
+                        <i class="fa-solid fa-rotate-right"></i> Reset Form
+                    </button>
+                </div>
+
+                <!-- Pilihan Moda: Udara atau Darat -->
+                <div class="mb-4">
+                    <label class="block text-xs font-mono uppercase text-orange-300 mb-2">Pilih Jalur Pengiriman *</label>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button type="button" id="btnModaUdara" onclick="setTransportMode('UDARA')" class="py-3 px-4 rounded-xl bg-orange-500/20 border-2 border-orange-400 text-white font-orbitron font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(255,106,0,0.3)] transition">
+                            <i class="fa-solid fa-plane-up text-orange-400"></i> JALUR UDARA
+                        </button>
+                        <button type="button" id="btnModaDarat" onclick="setTransportMode('DARAT')" class="py-3 px-4 rounded-xl bg-slate-900/70 border border-slate-700 text-slate-400 hover:text-white font-orbitron font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+                            <i class="fa-solid fa-truck-fast text-amber-400"></i> JALUR DARAT
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                    <!-- Tanggal Kirim -->
+                    <div>
+                        <label class="block text-xs font-mono uppercase text-orange-300 mb-1">Tanggal Kirim *</label>
+                        <input type="date" id="tglKirim" class="cyber-input w-full rounded-xl px-3 py-2.5 text-sm font-mono">
+                    </div>
+
+                    <!-- Nomor Penerbangan / Pesawat TNI AU / Armada -->
+                    <div class="combo-wrapper relative">
+                        <label id="lblNomorArmada" class="block text-xs font-mono uppercase text-orange-300 mb-1">Pesawat TNI AU / No. Flight *</label>
+                        <div class="relative">
+                            <span id="iconNomorArmada" class="absolute left-3 top-2.5 text-orange-400"><i class="fa-solid fa-plane text-xs"></i></span>
+                            <input type="text"
+                                id="nomorArmada"
+                                autocomplete="off"
+                                onfocus="showArmadaComboDropdown()"
+                                oninput="filterArmadaComboList(this.value, false); updateLivePreview();"
+                                placeholder="Pilih Pesawat TNI AU atau ketik..."
+                                value="C-130 HERCULES (A-1335)"
+                                class="cyber-input w-full rounded-xl pl-8 pr-9 py-2.5 text-sm font-mono font-bold uppercase">
+                            <button type="button" id="btnToggleArmadaList" onclick="showArmadaComboDropdown()" class="absolute right-3 top-2.5 text-orange-400 hover:text-white">
+                                <i class="fa-solid fa-chevron-down text-xs"></i>
+                            </button>
+                        </div>
+                        <div id="armada-combo-list" class="combo-dropdown-list hidden absolute left-0 right-0 z-30 mt-1 max-h-56 overflow-y-auto rounded-xl bg-slate-900 border border-orange-400/60 shadow-[0_10px_30px_rgba(0,0,0,0.9)]"></div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                    <!-- Rute Dari (Origin) -->
+                    <div class="combo-wrapper relative">
+                        <label id="lblRuteDari" class="block text-xs font-mono uppercase text-orange-300 mb-1">Lanud / Bandara Asal (Dari) *</label>
+                        <div class="relative">
+                            <span class="absolute left-3 top-2.5 text-orange-400"><i class="fa-solid fa-location-dot text-xs"></i></span>
+                            <input type="text"
+                                id="ruteDari"
+                                autocomplete="off"
+                                onfocus="showLanudComboDropdown('Dari')"
+                                oninput="filterLanudComboList('Dari', this.value, false); updateLivePreview();"
+                                placeholder="Klik untuk pilih Lanud TNI AU atau ketik..."
+                                value="LANUD HUSEIN SASTRANEGARA (BDO - Bandung)"
+                                class="cyber-input w-full rounded-xl pl-8 pr-9 py-2.5 text-xs sm:text-sm font-semibold uppercase">
+                            <button type="button" id="btnToggleLanudDari" onclick="showLanudComboDropdown('Dari')" class="absolute right-3 top-2.5 text-orange-400 hover:text-white">
+                                <i class="fa-solid fa-chevron-down text-xs"></i>
+                            </button>
+                        </div>
+                        <div id="lanud-combo-Dari" class="combo-dropdown-list hidden absolute left-0 right-0 z-30 mt-1 max-h-56 overflow-y-auto rounded-xl bg-slate-900 border border-orange-400/60 shadow-[0_10px_30px_rgba(0,0,0,0.9)]"></div>
+                    </div>
+
+                    <!-- Rute Ke (Destination) -->
+                    <div class="combo-wrapper relative">
+                        <label id="lblRuteKe" class="block text-xs font-mono uppercase text-orange-300 mb-1">Lanud / Bandara Tujuan (Ke) *</label>
+                        <div class="relative">
+                            <span class="absolute left-3 top-2.5 text-cyan-400"><i class="fa-solid fa-flag-checkered text-xs"></i></span>
+                            <input type="text"
+                                id="ruteKe"
+                                autocomplete="off"
+                                onfocus="showLanudComboDropdown('Ke')"
+                                oninput="filterLanudComboList('Ke', this.value, false); updateLivePreview();"
+                                placeholder="Klik untuk pilih Lanud TNI AU atau ketik..."
+                                value="LANUD ABDULRACHMAN SALEH (MLG - Malang)"
+                                class="cyber-input w-full rounded-xl pl-8 pr-9 py-2.5 text-xs sm:text-sm font-semibold uppercase">
+                            <button type="button" id="btnToggleLanudKe" onclick="showLanudComboDropdown('Ke')" class="absolute right-3 top-2.5 text-cyan-400 hover:text-white">
+                                <i class="fa-solid fa-chevron-down text-xs"></i>
+                            </button>
+                        </div>
+                        <div id="lanud-combo-Ke" class="combo-dropdown-list hidden absolute left-0 right-0 z-30 mt-1 max-h-56 overflow-y-auto rounded-xl bg-slate-900 border border-cyan-400/60 shadow-[0_10px_30px_rgba(0,0,0,0.9)]"></div>
+                    </div>
+                </div>
+
+                <!-- Keterangan Umum -->
+                <div>
+                    <label class="block text-xs font-mono uppercase text-orange-300 mb-1">Keterangan / Catatan Pengiriman</label>
+                    <textarea id="keterangan" rows="2" placeholder="Catatan kondisi fisik kargo/alpalsus, segel armada, atau alasan barang tertinggal..." class="cyber-input w-full rounded-xl px-3 py-2 text-sm">Kargo alpalsus diproses sesuai manifest keberangkatan. Kondisi kemasan & segel terverifikasi aman.</textarea>
+                </div>
+            </section>
+
+            <!-- Section 2: Daftar Item Barang & Konfirmasi Loading -->
+            <section class="bg-cyber-card/90 backdrop-blur-md rounded-2xl p-5 neon-border-magenta">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-fuchsia-500/25 pb-3 mb-4">
+                    <div>
+                        <h2 class="font-orbitron font-bold text-base sm:text-lg text-cyber-magenta neon-text-magenta flex items-center gap-2">
+                            <i class="fa-solid fa-boxes-stacked"></i> 02. DAFTAR BARANG, TUJUAN & STATUS
+                        </h2>
+                        <p class="text-[11px] font-mono text-slate-400">Pilih Satuan Penerima Korpasgat & konfirmasi jumlah terangkut vs tertinggal</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="openSatuanManagerModal()" class="px-2.5 py-1.5 rounded-xl bg-orange-500/15 hover:bg-orange-500/30 border border-orange-400/60 text-orange-300 font-orbitron font-bold text-[11px] transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-shield-halved"></i> + Kelola Satuan
+                        </button>
+                        <button type="button" onclick="addCargoItem()" class="px-3 py-1.5 rounded-xl bg-fuchsia-500/20 hover:bg-fuchsia-500/35 border border-fuchsia-400 text-cyber-magenta font-orbitron font-bold text-xs transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-plus"></i> Tambah Barang
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Container Item Barang -->
+                <div id="cargoItemsContainer" class="space-y-4"></div>
+
+                <!-- Ringkasan Kalkulasi Total Semua Barang -->
+                <div class="mt-4 grid grid-cols-3 gap-2.5 p-3.5 rounded-xl bg-slate-950/90 border border-slate-800">
+                    <div>
+                        <span class="block text-[10px] font-mono text-slate-400 uppercase">TOTAL BERAT MANIFEST</span>
+                        <span id="calcTotalBerat" class="font-orbitron font-black text-base sm:text-lg text-white">0 Kg</span>
+                    </div>
+                    <div>
+                        <span class="block text-[10px] font-mono text-emerald-400 uppercase">TOTAL TERANGKUT</span>
+                        <span id="calcTotalTerangkut" class="font-orbitron font-black text-base sm:text-lg text-cyber-lime">0 Koli</span>
+                    </div>
+                    <div>
+                        <span class="block text-[10px] font-mono text-rose-400 uppercase">BELUM TERKIRIM</span>
+                        <span id="calcTotalTidakTerangkut" class="font-orbitron font-black text-base sm:text-lg text-cyber-danger">0 Koli</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- RIGHT COLUMN: LIVE REPORT PREVIEW CARD & EXPORT ACTIONS -->
+        <div class="lg:col-span-5 space-y-4 lg:sticky lg:top-20">
+            
+            <!-- Action Bar Export & Simpan Rekap -->
+            <div class="bg-cyber-card/95 backdrop-blur-md rounded-2xl p-3.5 border border-orange-500/40 space-y-2.5 shadow-lg">
+                <button type="button" id="btnSaveReport" onclick="saveReportToDatabase(false)" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-orange-600 via-amber-500 to-emerald-500 hover:brightness-110 text-slate-950 font-orbitron font-black text-xs sm:text-sm tracking-wide shadow-[0_0_22px_rgba(255,106,0,0.45)] transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-floppy-disk text-base"></i> SIMPAN LAPORAN KE REKAP
+                </button>
+
+                <div class="grid grid-cols-2 gap-2">
+                    <button type="button" onclick="downloadReportPNG()" id="btnDownloadPNG" class="py-2.5 px-3 rounded-xl bg-orange-500/20 hover:bg-orange-500/30 border border-orange-400/60 text-orange-300 font-orbitron font-bold text-xs transition flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-download"></i> Unduh PNG
+                    </button>
+                    
+                    <button type="button" onclick="copyWhatsAppText()" class="py-2.5 px-3 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/60 text-cyan-300 font-orbitron font-bold text-xs transition flex items-center justify-center gap-1.5">
+                        <i class="fa-brands fa-whatsapp text-sm"></i> Salin Teks WA
+                    </button>
+                </div>
+            </div>
+
+            <!-- LIVE REPORT PREVIEW CARD -->
+            <div id="reportCaptureArea" class="rounded-2xl overflow-hidden text-white">
+                <div class="h-2 w-full bg-gradient-to-r from-orange-600 via-amber-400 to-cyan-400"></div>
+
+                <div class="p-4 sm:p-5 space-y-3.5">
+                    <!-- Header Kartu Laporan -->
+                    <div class="flex items-start justify-between border-b border-orange-500/30 pb-3">
+                        <div>
+                            <div class="flex items-center gap-2 mb-1">
+                                <span id="prevModaBadge" class="px-2 py-0.5 text-[10px] font-orbitron font-bold bg-orange-500/20 text-orange-300 border border-orange-400/50 rounded tracking-widest flex items-center gap-1">
+                                    <i class="fa-solid fa-plane"></i> JALUR UDARA
+                                </span>
+                                <span id="prevReportId" class="text-[10px] font-mono text-slate-400">#CRG-2026</span>
+                            </div>
+                            <h3 class="font-orbitron font-black text-base sm:text-lg tracking-wide text-white neon-text-jingga uppercase">
+                                GUPUS KORPASGAT REPORT
+                            </h3>
+                            <div id="prevNomorArmada" class="text-[11px] font-mono text-amber-300 font-bold mt-0.5">
+                                C-130 HERCULES (A-1335)
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">TANGGAL KIRIM</div>
+                            <div id="prevTanggal" class="font-mono font-bold text-xs sm:text-sm text-orange-300">
+                                13 DES 2026
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Rute Pengiriman Box -->
+                    <div class="bg-slate-900/90 border border-orange-500/25 rounded-xl p-3 flex items-center justify-between gap-2">
+                        <div class="flex-1 min-w-0">
+                            <div class="text-[9px] font-mono text-slate-400 uppercase">DARI (ASAL)</div>
+                            <div id="prevDari" class="font-orbitron font-bold text-xs text-white truncate">LANUD HUSEIN SASTRANEGARA</div>
+                        </div>
+                        <div class="flex flex-col items-center px-2">
+                            <i id="prevRouteIcon" class="fa-solid fa-plane text-orange-400 text-sm"></i>
+                            <div class="w-12 h-[1px] bg-gradient-to-r from-orange-400 to-cyan-400 mt-1"></div>
+                        </div>
+                        <div class="flex-1 min-w-0 text-right">
+                            <div class="text-[9px] font-mono text-slate-400 uppercase">KE (TUJUAN)</div>
+                            <div id="prevKe" class="font-orbitron font-bold text-xs text-white truncate">LANUD ABDULRACHMAN SALEH</div>
+                        </div>
+                    </div>
+
+                    <!-- Daftar Rincian Barang Preview -->
+                    <div class="bg-slate-900/75 border border-slate-800 rounded-xl p-3 space-y-2">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-1.5">
+                            <span class="text-[10px] font-mono text-slate-400 uppercase">RINCIAN BARANG & SATUAN PENERIMA</span>
+                            <span id="prevItemCount" class="text-[10px] font-mono text-orange-300">1 Item</span>
+                        </div>
+                        <div id="prevItemsList" class="space-y-2 text-xs"></div>
+                    </div>
+
+                    <!-- Status Loading Keseluruhan -->
+                    <div class="grid grid-cols-3 gap-2">
+                        <div class="bg-slate-900/90 border border-slate-700/70 rounded-xl p-2 text-center">
+                            <div class="text-[9px] font-mono text-slate-400 uppercase">TOTAL BERAT</div>
+                            <div id="prevBeratTotal" class="font-orbitron font-black text-xs sm:text-sm text-white mt-0.5">0 Kg</div>
+                        </div>
+                        <div class="bg-emerald-950/40 border border-emerald-500/40 rounded-xl p-2 text-center">
+                            <div class="text-[9px] font-mono text-emerald-300 uppercase">TERANGKUT</div>
+                            <div id="prevTerangkut" class="font-orbitron font-black text-xs sm:text-sm text-cyber-lime mt-0.5">0 Koli</div>
+                        </div>
+                        <div id="prevOffloadBox" class="bg-rose-950/40 border border-rose-500/40 rounded-xl p-2 text-center">
+                            <div class="text-[9px] font-mono text-rose-300 uppercase">TIDAK TERANGKUT</div>
+                            <div id="prevTidakTerangkut" class="font-orbitron font-black text-xs sm:text-sm text-cyber-danger mt-0.5">0 Koli</div>
+                        </div>
+                    </div>
+
+                    <!-- Keterangan Box -->
+                    <div class="bg-slate-950/90 border-l-2 border-orange-500 rounded-r-xl p-2.5">
+                        <div class="text-[9px] font-mono text-orange-400 uppercase mb-0.5">KETERANGAN / CATATAN:</div>
+                        <p id="prevKeterangan" class="text-xs text-slate-300 leading-snug">-</p>
+                    </div>
+
+                    <!-- Footer Kartu -->
+                    <div class="flex items-center justify-between pt-1 text-[9px] font-mono text-slate-500">
+                        <span>GUPUS KORPASGAT DISPATCH</span>
+                        <span id="prevTimestamp">GENERATED LIVE</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: REKAP BARANG TERKIRIM & TUJUAN                                 -->
+    <!-- ===================================================================== -->
+    <section id="view-sent" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 py-6 space-y-6">
+        <!-- Ringkasan Statistik Terkirim -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-cyber-card/90 border border-emerald-500/40 rounded-2xl p-4">
+                <span class="text-xs font-mono text-emerald-400 uppercase">TOTAL KOLI TERKIRIM</span>
+                <div id="statSentKoli" class="font-orbitron font-black text-2xl text-cyber-lime neon-text-lime mt-1">0 Koli</div>
+            </div>
+            <div class="bg-cyber-card/90 border border-orange-500/40 rounded-2xl p-4">
+                <span class="text-xs font-mono text-orange-300 uppercase">TOTAL TONASE TERKIRIM</span>
+                <div id="statSentWeight" class="font-orbitron font-black text-2xl text-white mt-1">0 Kg</div>
+            </div>
+            <div class="bg-cyber-card/90 border border-fuchsia-500/40 rounded-2xl p-4">
+                <span class="text-xs font-mono text-fuchsia-300 uppercase">SATUAN / TUJUAN TERLAYANI</span>
+                <div id="statSentDestinations" class="font-orbitron font-black text-2xl text-cyber-magenta mt-1">0 Satuan</div>
+            </div>
+        </div>
+
+        <!-- Ringkasan Per Satuan Tujuan -->
+        <div class="bg-cyber-card/90 border border-slate-800 rounded-2xl p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <h3 class="font-orbitron font-bold text-sm sm:text-base text-orange-400 flex items-center gap-2">
+                    <i class="fa-solid fa-map-location-dot"></i> RINGKASAN PENGIRIMAN PER SATUAN TUJUAN
+                </h3>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="exportSentCSV()" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-500/50 text-cyber-lime font-mono text-xs hover:bg-emerald-500/30">
+                        <i class="fa-solid fa-file-csv"></i> Ekspor CSV
+                    </button>
+                    <button type="button" onclick="resetToSampleData()" class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 font-mono text-xs hover:text-white">
+                        <i class="fa-solid fa-rotate"></i> Muat Data Contoh
+                    </button>
+                </div>
+            </div>
+            <div id="sentDestinationCards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+        </div>
+
+        <!-- Filter & Tabel Log Terkirim -->
+        <div class="bg-cyber-card/90 border border-slate-800 rounded-2xl overflow-hidden">
+            <div class="p-4 bg-slate-950/90 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <h3 class="font-orbitron font-bold text-sm text-white">LOG MANIFEST BARANG TERKIRIM</h3>
+                <div class="flex flex-wrap items-center gap-2">
+                    <select id="filterSentModa" onchange="renderSentRecapTab()" class="cyber-input rounded-lg px-3 py-1.5 text-xs font-mono">
+                        <option value="ALL">Semua Moda (Udara & Darat)</option>
+                        <option value="UDARA">Jalur Udara</option>
+                        <option value="DARAT">Jalur Darat</option>
+                    </select>
+                    <input type="text" id="filterSentSearch" oninput="renderSentRecapTab()" placeholder="Cari satuan, barang, pesawat..." class="cyber-input rounded-lg px-3 py-1.5 text-xs w-56">
+                </div>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-950 text-[11px] font-mono text-orange-300 uppercase border-b border-slate-800">
+                            <th class="p-3.5">Tanggal / ID</th>
+                            <th class="p-3.5">Moda & Rute</th>
+                            <th class="p-3.5">Nama Barang</th>
+                            <th class="p-3.5">Satuan Penerima</th>
+                            <th class="p-3.5 text-right">Terangkut</th>
+                            <th class="p-3.5 text-right">Berat Terkirim</th>
+                            <th class="p-3.5 text-center">Aksi / Edit</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sentTableBody" class="divide-y divide-slate-800/70 text-xs sm:text-sm"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: REKAP BARANG BELUM TERKIRIM / PENDING                          -->
+    <!-- ===================================================================== -->
+    <section id="view-pending" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 py-6 space-y-6">
+        <div class="bg-rose-950/30 border border-rose-500/40 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+                <h2 class="font-orbitron font-black text-base sm:text-lg text-cyber-danger neon-text-danger flex items-center gap-2">
+                    <i class="fa-solid fa-triangle-exclamation"></i> DAFTAR BARANG BELUM TERKIRIM / OFFLOAD
+                </h2>
+                <p class="text-xs font-mono text-slate-300 mt-0.5">Klik tombol "Edit" untuk menyesuaikan jumlah terangkut/sisa, atau "Lunas" untuk melunasi seluruhnya.</p>
+            </div>
+            <div class="bg-slate-950/90 border border-rose-500/50 rounded-xl px-4 py-2.5 text-right">
+                <span class="block text-[10px] font-mono text-rose-300 uppercase">TOTAL SISA TERTINGGAL</span>
+                <span id="statPendingSummary" class="font-orbitron font-black text-base sm:text-lg text-cyber-danger">0 Koli / 0 Kg</span>
+            </div>
+        </div>
+
+        <div class="bg-cyber-card/90 border border-slate-800 rounded-2xl overflow-hidden">
+            <div class="p-4 bg-slate-950/90 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <h3 class="font-orbitron font-bold text-sm text-white">ANTRIAN MUATAN BELUM TERANGKUT</h3>
+                <div class="flex flex-wrap items-center gap-2">
+                    <select id="filterPendingModa" onchange="renderPendingRecapTab()" class="cyber-input rounded-lg px-3 py-1.5 text-xs font-mono">
+                        <option value="ALL">Semua Moda (Udara & Darat)</option>
+                        <option value="UDARA">Jalur Udara</option>
+                        <option value="DARAT">Jalur Darat</option>
+                    </select>
+                    <input type="text" id="filterPendingSearch" oninput="renderPendingRecapTab()" placeholder="Cari satuan, barang..." class="cyber-input rounded-lg px-3 py-1.5 text-xs w-56">
+                </div>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-950 text-[11px] font-mono text-rose-300 uppercase border-b border-slate-800">
+                            <th class="p-3.5">Tanggal / ID</th>
+                            <th class="p-3.5">Moda & Rute</th>
+                            <th class="p-3.5">Nama Barang</th>
+                            <th class="p-3.5">Satuan Penerima</th>
+                            <th class="p-3.5 text-right">Sisa Koli</th>
+                            <th class="p-3.5 text-right">Sisa Berat</th>
+                            <th class="p-3.5">Keterangan</th>
+                            <th class="p-3.5 text-center">Aksi / Edit</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pendingTableBody" class="divide-y divide-slate-800/70 text-xs sm:text-sm"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 4: REKAP DATA PER TUJUAN & PER SATUAN                             -->
+    <!-- ===================================================================== -->
+    <section id="view-recap-unit" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 py-6 space-y-6">
+        <div class="rounded-2xl p-5 border border-orange-500/50 bg-gradient-to-r from-orange-950/60 via-slate-900/90 to-slate-950/90 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-[0_0_25px_rgba(255,106,0,0.2)]">
+            <div>
+                <h2 class="font-orbitron font-black text-base sm:text-xl text-white neon-text-jingga flex items-center gap-2">
+                    <i class="fa-solid fa-sitemap text-orange-400"></i> REKAPITULASI DATA PER TUJUAN & PER SATUAN
+                </h2>
+                <p class="text-xs font-mono text-orange-200/80 mt-1">Akumulasi volume pengiriman (Terkirim vs Belum Terkirim) berdasarkan Satuan Jajaran Korpasgat dan Lanud/Hub Tujuan.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="exportRecapUnitCSV()" class="px-3.5 py-2 rounded-xl korpasgat-jingga-gradient text-white font-orbitron font-bold text-xs shadow-[0_0_15px_rgba(255,106,0,0.4)] hover:brightness-110 transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-file-excel"></i> Ekspor Rekap Satuan (CSV)
+                </button>
+            </div>
+        </div>
+
+        <div class="bg-cyber-card/90 border border-orange-500/30 rounded-2xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+                <button type="button" id="btnGroupBySatuan" onclick="setRecapGroupingMode('SATUAN')" class="px-3.5 py-2 rounded-xl korpasgat-jingga-gradient text-white font-orbitron font-bold text-xs shadow">
+                    <i class="fa-solid fa-shield-halved mr-1"></i> Kelompok Per Satuan Penerima
+                </button>
+                <button type="button" id="btnGroupByLanud" onclick="setRecapGroupingMode('LANUD')" class="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 hover:text-white font-orbitron font-bold text-xs">
+                    <i class="fa-solid fa-plane-arrival mr-1"></i> Kelompok Per Lanud / Hub Tujuan
+                </button>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                <select id="filterUnitModa" onchange="renderUnitAndDestRecapTab()" class="cyber-input rounded-xl px-3 py-2 text-xs font-mono">
+                    <option value="ALL">Semua Moda (Udara & Darat)</option>
+                    <option value="UDARA">Jalur Udara</option>
+                    <option value="DARAT">Jalur Darat</option>
+                </select>
+                <input type="text" id="filterUnitSearch" oninput="renderUnitAndDestRecapTab()" placeholder="Cari satuan / lanud / barang..." class="cyber-input rounded-xl px-3 py-2 text-xs w-60">
+            </div>
+        </div>
+
+        <div class="bg-cyber-card/90 border border-orange-500/30 rounded-2xl overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-950 text-[11px] font-mono text-orange-300 uppercase border-b border-orange-500/30">
+                            <th class="p-3.5">No</th>
+                            <th id="thRecapEntityTitle" class="p-3.5">Satuan Penerima Korpasgat</th>
+                            <th class="p-3.5">Rincian Item Barang</th>
+                            <th class="p-3.5 text-right">Total Manifest</th>
+                            <th class="p-3.5 text-right text-cyber-lime">Terkirim</th>
+                            <th class="p-3.5 text-right text-cyber-danger">Belum Terkirim</th>
+                            <th class="p-3.5 text-center">Progres</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recapUnitTableBody" class="divide-y divide-slate-800/70 text-xs sm:text-sm"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL EDIT STATUS TERANGKUT / BELUM TERKIRIM (SETELAH DISIMPAN)       -->
+    <!-- ===================================================================== -->
+    <div id="editLoadingStatusModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-cyber-card border-2 border-orange-500 rounded-2xl max-w-md w-full p-5 shadow-[0_0_40px_rgba(255,106,0,0.4)] space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <div>
+                    <h3 class="font-orbitron font-black text-base text-orange-400 flex items-center gap-2">
+                        <i class="fa-solid fa-pen-to-square"></i> EDIT STATUS LOADING BARANG
+                    </h3>
+                    <p id="editModalSubtitle" class="text-[11px] font-mono text-slate-400 mt-0.5">#CRG-0000</p>
+                </div>
+                <button type="button" onclick="closeEditLoadingModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-rose-600 text-slate-300 hover:text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-3 rounded-xl bg-slate-950/90 border border-slate-800 space-y-1 text-xs">
+                <div class="text-slate-400 font-mono text-[10px]">NAMA BARANG & SATUAN PENERIMA:</div>
+                <div id="editModalItemName" class="font-bold text-white text-sm">-</div>
+                <div id="editModalItemTujuan" class="text-orange-300 font-mono text-xs">-</div>
+                <div class="pt-1 text-slate-300 font-mono">
+                    Total Manifest: <span id="editModalTotalQty" class="font-bold text-cyan-300">0 Koli</span> (<span id="editModalUnitWeight">0</span> Kg/Koli)
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-[11px] font-mono uppercase text-cyber-lime font-bold mb-1">Terangkut / Terkirim (Koli)</label>
+                    <input type="number" id="editInpTerangkut" min="0" oninput="syncEditLoadingInputs('terangkut')" class="cyber-input w-full rounded-xl px-3 py-2 text-base font-mono font-bold text-cyber-lime border-emerald-500/50">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-mono uppercase text-cyber-danger font-bold mb-1">Belum Terkirim / Sisa (Koli)</label>
+                    <input type="number" id="editInpTidakTerangkut" min="0" oninput="syncEditLoadingInputs('tidakTerangkut')" class="cyber-input w-full rounded-xl px-3 py-2 text-base font-mono font-bold text-cyber-danger border-rose-500/50">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-[11px] font-mono uppercase text-orange-300 mb-1">Update Keterangan Laporan</label>
+                <textarea id="editInpKeterangan" rows="2" class="cyber-input w-full rounded-xl px-3 py-2 text-xs"></textarea>
+            </div>
+
+            <div class="flex items-center justify-end gap-2.5 pt-2">
+                <button type="button" onclick="closeEditLoadingModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-orbitron font-bold text-xs">
+                    Batal
+                </button>
+                <button type="button" onclick="saveEditedLoadingStatus()" class="px-4 py-2 rounded-xl korpasgat-jingga-gradient text-white font-orbitron font-black text-xs shadow-[0_0_15px_rgba(255,106,0,0.45)] hover:brightness-110">
+                    <i class="fa-solid fa-check mr-1"></i> Simpan Perubahan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL KONFIRMASI DUPLIKASI DATA SAAT SIMPAN REKAP                      -->
+    <!-- ===================================================================== -->
+    <div id="duplicateConfirmModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-cyber-card border-2 border-amber-400 rounded-2xl max-w-md w-full p-5 shadow-[0_0_35px_rgba(255,174,0,0.4)] space-y-4">
+            <div class="flex items-center gap-3 text-amber-400">
+                <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-triangle-exclamation text-lg"></i>
+                </div>
+                <div>
+                    <h3 class="font-orbitron font-black text-sm sm:text-base text-amber-300">KONFIRMASI DATA SAMA</h3>
+                    <p class="text-[11px] font-mono text-slate-400">Peringatan Pencegahan Duplikasi Laporan</p>
+                </div>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed bg-slate-950/90 border border-amber-500/30 rounded-xl p-3">
+                Anda yakin ingin menyimpan? Terdeteksi ada <span class="text-amber-300 font-bold">input data yang sama</span> (tanggal, pesawat/armada, rute, dan daftar barang) yang sudah tersimpan sebelumnya.
+            </p>
+            <div class="flex items-center justify-end gap-2.5 pt-1">
+                <button type="button" onclick="closeDuplicateConfirmModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-orbitron font-bold text-xs">
+                    Batal
+                </button>
+                <button type="button" onclick="confirmSaveDuplicateReport()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-orbitron font-black text-xs shadow-lg">
+                    Ya, Tetap Simpan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL KELOLA DATABASE SATUAN JAJARAN KORPASGAT                        -->
+    <!-- ===================================================================== -->
+    <div id="satuanManagerModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-cyber-card border border-orange-500/60 rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-[0_0_40px_rgba(255,106,0,0.3)]">
+            <div class="p-4 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
+                <div>
+                    <h3 class="font-orbitron font-bold text-base text-orange-400 flex items-center gap-2">
+                        <i class="fa-solid fa-shield-halved"></i> DATABASE SATUAN PENERIMA KORPASGAT
+                    </h3>
+                    <p class="text-[11px] font-mono text-slate-400">Tersinkronisasi otomatis untuk seluruh pengguna online</p>
+                </div>
+                <button type="button" onclick="closeSatuanManagerModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-rose-600 text-slate-300 hover:text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-4 space-y-4 overflow-y-auto flex-1">
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                    <select id="newSatuanWilayah" class="sm:col-span-4 cyber-input rounded-xl px-3 py-2 text-xs font-mono">
+                        <option value="JABODETABEK & BANDUNG">Jabodetabek & Bandung</option>
+                        <option value="JATENG & JATIM">Jateng & Jatim</option>
+                        <option value="LUAR JAWA">Luar Jawa</option>
+                    </select>
+                    <input type="text" id="newSatuanNama" placeholder="Nama Satuan Baru (cth: Yonko 470 Kopasgat)..." class="sm:col-span-5 cyber-input rounded-xl px-3 py-2 text-xs">
+                    <button type="button" onclick="addNewSatuanToList()" class="sm:col-span-3 py-2 px-3 rounded-xl korpasgat-jingga-gradient text-white font-orbitron font-bold text-xs">
+                        <i class="fa-solid fa-plus"></i> Tambah
+                    </button>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-950/90 p-2.5 rounded-xl border border-slate-800">
+                    <input type="text" id="searchModalSatuan" oninput="renderSatuanModalList()" placeholder="Filter satuan..." class="cyber-input rounded-lg px-3 py-1.5 text-xs w-52">
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="syncSatuanFromRemote()" class="px-2.5 py-1.5 rounded-lg bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 font-mono text-[11px]">
+                            <i class="fa-solid fa-cloud-arrow-down"></i> Sync Online
+                        </button>
+                        <button type="button" onclick="resetDefaultSatuanList()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 font-mono text-[11px]">
+                            Reset Standar
+                        </button>
+                    </div>
+                </div>
+
+                <div id="satuanModalListContainer" class="space-y-1.5 max-h-72 overflow-y-auto pr-1"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT APPLICATION LOGIC + CLOUD FIRESTORE REAL-TIME              -->
+    <!-- ===================================================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, deleteDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const DEFAULT_KORPASGAT_UNITS = [
+            { wilayah: 'JABODETABEK & BANDUNG', nama: 'Mako Korpasgat (Margahayu, Bandung)' },
+            { wilayah: 'JABODETABEK & BANDUNG', nama: 'Pusdiklat Pasgat (Lanud Sulaiman, Bandung)' },
+            { wilayah: 'JABODETABEK & BANDUNG', nama: 'Wing Komando I Kopasgat (Halim, Jakarta)' },
+            { wilayah: 'JABODETABEK & BANDUNG', nama: 'Satbravo 90 Kopasgat (Rumpin, Bogor)' },
+            { wilayah: 'JABODETABEK & BANDUNG', nama: 'Yonko 461 Kopasgat (Halim, Jakarta)' },
+            { wilayah: 'JABODETABEK & BANDUNG', nama: 'Yonko 467 Kopasgat (Halim, Jakarta)' },
+            { wilayah: 'JABODETABEK & BANDUNG', nama: 'Denhanaud 471 Kopasgat (Halim, Jakarta)' },
+            { wilayah: 'JABODETABEK & BANDUNG', nama: 'Denmatra 1 Kopasgat (Halim, Jakarta)' },
+            { wilayah: 'JABODETABEK & BANDUNG', nama: 'Yonko 464 Kopasgat / Grup Bandung' },
+            { wilayah: 'JABODETABEK & BANDUNG', nama: 'Satwalkol / Denma Mako Korpasgat' },
+            { wilayah: 'JABODETABEK & BANDUNG', nama: 'Gupus Bekang / Logistik Korpasgat (Sulaiman)' },
+            { wilayah: 'JABODETABEK & BANDUNG', nama: 'Satkomlek / Satintel Korpasgat' },
+            { wilayah: 'JABODETABEK & BANDUNG', nama: 'Kipansus / Detasemen Khusus Bandung' },
+            { wilayah: 'JABODETABEK & BANDUNG', nama: 'Poskotis Kopasgat IKN / Jakarta' },
+
+            { wilayah: 'JATENG & JATIM', nama: 'Wing Komando II Kopasgat (Abdulrachman Saleh, Malang)' },
+            { wilayah: 'JATENG & JATIM', nama: 'Yonko 464 Kopasgat (Malang)' },
+            { wilayah: 'JATENG & JATIM', nama: 'Denmatra 2 Kopasgat (Malang)' },
+            { wilayah: 'JATENG & JATIM', nama: 'Denhanaud 472 Kopasgat (Makassar / Jatim)' },
+            { wilayah: 'JATENG & JATIM', nama: 'Denhanaud 474 Kopasgat (Adisutjipto, Yogyakarta)' },
+            { wilayah: 'JATENG & JATIM', nama: 'Denhanaud 476 Kopasgat (Iswahjudi, Madiun)' },
+            { wilayah: 'JATENG & JATIM', nama: 'Detasemen Kopasgat Adi Soemarmo (Solo)' },
+            { wilayah: 'JATENG & JATIM', nama: 'Detasemen Kopasgat Juanda (Surabaya)' },
+            { wilayah: 'JATENG & JATIM', nama: 'Detasemen Kopasgat Semarang (Ahmad Yani)' },
+            { wilayah: 'JATENG & JATIM', nama: 'Satrad / Pos Kopasgat Ngliyep & Ploso' },
+
+            { wilayah: 'LUAR JAWA', nama: 'Wing Komando III Kopasgat (Medan)' },
+            { wilayah: 'LUAR JAWA', nama: 'Yonko 462 Kopasgat (Roesmin Nurjadin, Pekanbaru)' },
+            { wilayah: 'LUAR JAWA', nama: 'Yonko 463 Kopasgat (Iswahjudi / BKO Luar Jawa)' },
+            { wilayah: 'LUAR JAWA', nama: 'Yonko 465 Kopasgat (Supadio, Pontianak)' },
+            { wilayah: 'LUAR JAWA', nama: 'Yonko 466 Kopasgat (Sultan Hasanuddin, Makassar)' },
+            { wilayah: 'LUAR JAWA', nama: 'Yonko 468 Kopasgat (Manuhua, Biak)' },
+            { wilayah: 'LUAR JAWA', nama: 'Yonko 469 Kopasgat (Soewondo, Medan)' },
+            { wilayah: 'LUAR JAWA', nama: 'Denmatra 3 Kopasgat (Biak / Papua)' },
+            { wilayah: 'LUAR JAWA', nama: 'Denhanaud 473 Kopasgat (Supadio, Pontianak)' },
+            { wilayah: 'LUAR JAWA', nama: 'Denhanaud 475 Kopasgat (Roesmin Nurjadin, Pekanbaru)' },
+            { wilayah: 'LUAR JAWA', nama: 'Denhanaud 477 Kopasgat (Raden Sadjad, Natuna)' },
+            { wilayah: 'LUAR JAWA', nama: 'Detasemen Kopasgat Sultan Iskandar Muda (Aceh)' },
+            { wilayah: 'LUAR JAWA', nama: 'Detasemen Kopasgat Hang Nadim (Batam)' },
+            { wilayah: 'LUAR JAWA', nama: 'Detasemen Kopasgat Raja Haji Fisabilillah (Tanjungpinang)' },
+            { wilayah: 'LUAR JAWA', nama: 'Detasemen Kopasgat Sri Mulyono Herlambang (Palembang)' },
+            { wilayah: 'LUAR JAWA', nama: 'Detasemen Kopasgat Syamsudin Noor (Banjarmasin)' },
+            { wilayah: 'LUAR JAWA', nama: 'Detasemen Kopasgat Dhomber (Balikpapan)' },
+            { wilayah: 'LUAR JAWA', nama: 'Detasemen Kopasgat Sam Ratulangi (Manado)' },
+            { wilayah: 'LUAR JAWA', nama: 'Detasemen Kopasgat El Tari (Kupang)' },
+            { wilayah: 'LUAR JAWA', nama: 'Detasemen Kopasgat Pattimura (Ambon)' },
+            { wilayah: 'LUAR JAWA', nama: 'Detasemen Kopasgat Silas Papare (Jayapura)' },
+            { wilayah: 'LUAR JAWA', nama: 'Detasemen Kopasgat Johannes Abraham Dimara (Merauke)' },
+            { wilayah: 'LUAR JAWA', nama: 'Detasemen Kopasgat Yohanis Kapiyau (Timika)' }
+        ];
+
+        const TNI_AU_LANUD_LIST = [
+            { koops: 'KODIKLATAU & BANDUNG', nama: 'LANUD SULAIMAN (Bandung)' },
+            { koops: 'KODIKLATAU & BANDUNG', nama: 'LANUD HUSEIN SASTRANEGARA (BDO - Bandung)' },
+            { koops: 'KODIKLATAU & BANDUNG', nama: 'LANUD SURYADARMA (Kalijati, Subang)' },
+            { koops: 'KODIKLATAU & BANDUNG', nama: 'LANUD ADISUTJIPTO (JOG - Yogyakarta)' },
+            { koops: 'KODIKLATAU & BANDUNG', nama: 'LANUD ADI SOEMARMO (SOC - Solo)' },
+            { koops: 'KODIKLATAU & BANDUNG', nama: 'LANUD WIRIADINATA (Tasikmalaya)' },
+            { koops: 'KODIKLATAU & BANDUNG', nama: 'LANUD SUGIRI SUKANI (Majalengka)' },
+
+            { koops: 'KOOPSUD I (SUMATERA, KALBAR, JABODETABEK)', nama: 'LANUD HALIM PERDANAKUSUMA (HLP - Jakarta)' },
+            { koops: 'KOOPSUD I (SUMATERA, KALBAR, JABODETABEK)', nama: 'LANUD ATANG SENDJAJA (ATS - Bogor)' },
+            { koops: 'KOOPSUD I (SUMATERA, KALBAR, JABODETABEK)', nama: 'LANUD SOEWONDO (MES - Medan)' },
+            { koops: 'KOOPSUD I (SUMATERA, KALBAR, JABODETABEK)', nama: 'LANUD ROESMIN NURJADIN (PKU - Pekanbaru)' },
+            { koops: 'KOOPSUD I (SUMATERA, KALBAR, JABODETABEK)', nama: 'LANUD SUPADIO (PNK - Pontianak)' },
+            { koops: 'KOOPSUD I (SUMATERA, KALBAR, JABODETABEK)', nama: 'LANUD RADEN SADJAD (NTX - Ranai, Natuna)' },
+            { koops: 'KOOPSUD I (SUMATERA, KALBAR, JABODETABEK)', nama: 'LANUD SULTAN ISKANDAR MUDA (BTJ - Banda Aceh)' },
+            { koops: 'KOOPSUD I (SUMATERA, KALBAR, JABODETABEK)', nama: 'LANUD SUTAN SJAHRIR (PDG - Padang)' },
+            { koops: 'KOOPSUD I (SUMATERA, KALBAR, JABODETABEK)', nama: 'LANUD SRI MULYONO HERLAMBANG (PLM - Palembang)' },
+            { koops: 'KOOPSUD I (SUMATERA, KALBAR, JABODETABEK)', nama: 'LANUD HANG NADIM (BTH - Batam)' },
+            { koops: 'KOOPSUD I (SUMATERA, KALBAR, JABODETABEK)', nama: 'LANUD RAJA HAJI FISABILILLAH (TNJ - Tanjungpinang)' },
+            { koops: 'KOOPSUD I (SUMATERA, KALBAR, JABODETABEK)', nama: 'LANUD H.AS. HANANDJOEDDIN (TJQ - Belitung)' },
+            { koops: 'KOOPSUD I (SUMATERA, KALBAR, JABODETABEK)', nama: 'LANUD PANGERAN M. BUN YAMIN (Lampung)' },
+            { koops: 'KOOPSUD I (SUMATERA, KALBAR, JABODETABEK)', nama: 'LANUD HARRY HADISOEMANTRI (Singkawang / Bengkayang)' },
+            { koops: 'KOOPSUD I (SUMATERA, KALBAR, JABODETABEK)', nama: 'LANUD MAIMUN SALEH (Sabang)' },
+
+            { koops: 'KOOPSUD II (JATIM, BALI, NUSRA, KALTIM/SEL, SULAWESI)', nama: 'LANUD ISWAHJUDI (Madiun)' },
+            { koops: 'KOOPSUD II (JATIM, BALI, NUSRA, KALTIM/SEL, SULAWESI)', nama: 'LANUD ABDULRACHMAN SALEH (MLG - Malang)' },
+            { koops: 'KOOPSUD II (JATIM, BALI, NUSRA, KALTIM/SEL, SULAWESI)', nama: 'LANUD MULJONO (SUB - Surabaya)' },
+            { koops: 'KOOPSUD II (JATIM, BALI, NUSRA, KALTIM/SEL, SULAWESI)', nama: 'LANUD SULTAN HASANUDDIN (UPG - Makassar)' },
+            { koops: 'KOOPSUD II (JATIM, BALI, NUSRA, KALTIM/SEL, SULAWESI)', nama: 'LANUD I GUSTI NGURAH RAI (DPS - Denpasar)' },
+            { koops: 'KOOPSUD II (JATIM, BALI, NUSRA, KALTIM/SEL, SULAWESI)', nama: 'LANUD ZAM (LOP - Lombok)' },
+            { koops: 'KOOPSUD II (JATIM, BALI, NUSRA, KALTIM/SEL, SULAWESI)', nama: 'LANUD EL TARI (KOE - Kupang)' },
+            { koops: 'KOOPSUD II (JATIM, BALI, NUSRA, KALTIM/SEL, SULAWESI)', nama: 'LANUD SYAMSUDIN NOOR (BDJ - Banjarmasin)' },
+            { koops: 'KOOPSUD II (JATIM, BALI, NUSRA, KALTIM/SEL, SULAWESI)', nama: 'LANUD DHOMBER (BPN - Balikpapan)' },
+            { koops: 'KOOPSUD II (JATIM, BALI, NUSRA, KALTIM/SEL, SULAWESI)', nama: 'LANUD ANANG BUSRA (TRK - Tarakan)' },
+            { koops: 'KOOPSUD II (JATIM, BALI, NUSRA, KALTIM/SEL, SULAWESI)', nama: 'LANUD SAM RATULANGI (MDC - Manado)' },
+            { koops: 'KOOPSUD II (JATIM, BALI, NUSRA, KALTIM/SEL, SULAWESI)', nama: 'LANUD HALUOLEO (KDI - Kendari)' },
+            { koops: 'KOOPSUD II (JATIM, BALI, NUSRA, KALTIM/SEL, SULAWESI)', nama: 'LANUD ISKANDAR (PKN - Pangkalan Bun)' },
+            { koops: 'KOOPSUD II (JATIM, BALI, NUSRA, KALTIM/SEL, SULAWESI)', nama: 'LANUD JENDERAL BESAR SOEDIRMAN (Purbalingga)' },
+
+            { koops: 'KOOPSUD III (MALUKU & PAPUA)', nama: 'LANUD MANUHUA (BIK - Biak)' },
+            { koops: 'KOOPSUD III (MALUKU & PAPUA)', nama: 'LANUD SILAS PAPARE (DJJ - Sentani, Jayapura)' },
+            { koops: 'KOOPSUD III (MALUKU & PAPUA)', nama: 'LANUD JOHANNES ABRAHAM DIMARA (MKQ - Merauke)' },
+            { koops: 'KOOPSUD III (MALUKU & PAPUA)', nama: 'LANUD YOHANIS KAPIYAU (TIM - Timika)' },
+            { koops: 'KOOPSUD III (MALUKU & PAPUA)', nama: 'LANUD PATTIMURA (AMQ - Ambon)' },
+            { koops: 'KOOPSUD III (MALUKU & PAPUA)', nama: 'LANUD LEO WATTIMENA (OTI - Morotai)' },
+            { koops: 'KOOPSUD III (MALUKU & PAPUA)', nama: 'LANUD DOMINICUS DUMATUBUN (LUV - Tual)' },
+            { koops: 'KOOPSUD III (MALUKU & PAPUA)', nama: 'LANUD IGNAZIUS DEWANTO (Saumlaki)' },
+            { koops: 'KOOPSUD III (MALUKU & PAPUA)', nama: 'LANUD WAMENA (WMX - Wamena)' }
+        ];
+
+        const TNI_AU_AIRCRAFT_LIST = [
+            { kategori: 'ANGKUT BERAT (SKADRON 31 & 32)', nama: 'C-130J-30 SUPER HERCULES (A-1339 / A-1340 / A-1341 / A-1342 / A-1343)' },
+            { kategori: 'ANGKUT BERAT (SKADRON 31 & 32)', nama: 'C-130H HERCULES (A-1315 / A-1316 / A-1317 / A-1318 / A-1319 / A-1320 / A-1321)' },
+            { kategori: 'ANGKUT BERAT (SKADRON 31 & 32)', nama: 'C-130B HERCULES (A-1301 / A-1303 / A-1312 / A-1313 / A-1335 / A-1336 / A-1337)' },
+            { kategori: 'ANGKUT BERAT (SKADRON 31 & 32)', nama: 'KC-130B HERCULES TANKER (A-1309 / A-1310)' },
+            { kategori: 'ANGKUT BERAT (SKADRON 31 & 32)', nama: 'L-100-30 HERCULES (A-1314 / A-1325 / A-1326 / A-1327 / A-1328)' },
+
+            { kategori: 'ANGKUT SEDANG & RINGAN (SKADRON 2, 4 & 27)', nama: 'CN-295M (A-2901 / A-2902 / A-2903 / A-2904 / A-2905 / A-2906 / A-2907 / A-2908 / A-2909)' },
+            { kategori: 'ANGKUT SEDANG & RINGAN (SKADRON 2, 4 & 27)', nama: 'CN-235-110 / 220M (A-2301 / A-2303 / A-2304 / A-2305 / A-2306 / A-2307)' },
+            { kategori: 'ANGKUT SEDANG & RINGAN (SKADRON 2, 4 & 27)', nama: 'NC-212i AVIOCAR (A-2101 / A-2104 / A-2108 / A-2111 / A-2112 / A-2113)' },
+            { kategori: 'ANGKUT SEDANG & RINGAN (SKADRON 2, 4 & 27)', nama: 'C-212-200 CASA (A-2102 / A-2105 / A-2107 / A-2109)' },
+
+            { kategori: 'ANGKUT VIP / VVIP (SKADRON 17)', nama: 'BOEING 737-400 (A-7305 / A-7306 / A-7307 / A-7308)' },
+            { kategori: 'ANGKUT VIP / VVIP (SKADRON 17)', nama: 'BOEING 737-200 (A-7301 / A-7302 / A-7303 / A-7304)' },
+            { kategori: 'ANGKUT VIP / VVIP (SKADRON 17)', nama: 'BOEING 737-500 (A-7309)' },
+            { kategori: 'ANGKUT VIP / VVIP (SKADRON 17)', nama: 'BOEING 737-800 NG (A-7310)' },
+            { kategori: 'ANGKUT VIP / VVIP (SKADRON 17)', nama: 'DASSAULT FALCON 7X / 8X (A-0701 / A-0801)' },
+
+            { kategori: 'HELIKOPTER ANGKUT & TAKTIS (SKADRON 6, 8 & 45)', nama: 'H225M / EC-725 CARACAL (HT-7201 s.d. HT-7214)' },
+            { kategori: 'HELIKOPTER ANGKUT & TAKTIS (SKADRON 6, 8 & 45)', nama: 'NAS-332 SUPER PUMA (H-3211 s.d. H-3218)' },
+            { kategori: 'HELIKOPTER ANGKUT & TAKTIS (SKADRON 6, 8 & 45)', nama: 'SA-330 PUMA (HT-3301 s.d. HT-3315)' },
+            { kategori: 'HELIKOPTER ANGKUT & TAKTIS (SKADRON 6, 8 & 45)', nama: 'AGUSTAWESTLAND AW-101 (H-1011)' }
+        ];
+
+        const ARMADA_DARAT_LIST = [
+            { kategori: 'KENDARAAN ANGKUT LOGISTIK KORPASGAT', nama: 'TRUK REO / M35 CARGO KORPASGAT' },
+            { kategori: 'KENDARAAN ANGKUT LOGISTIK KORPASGAT', nama: 'TRUK HINO RANGER WINGBOX LOGISTIK' },
+            { kategori: 'KENDARAAN ANGKUT LOGISTIK KORPASGAT', nama: 'TRUK ISUZU NPS 4X4 ANGKUT PERSONEL & ALPAL' },
+            { kategori: 'KENDARAAN ANGKUT LOGISTIK KORPASGAT', nama: 'TRUK MITSUBISHI FUSO CONTAINER' },
+            { kategori: 'KENDARAAN ANGKUT LOGISTIK KORPASGAT', nama: 'RANTIS ILSV / TURANGGA / KOMODO' },
+            { kategori: 'KENDARAAN ANGKUT LOGISTIK KORPASGAT', nama: 'HILUX / TRITON DOUBLE CABIN PATROLI' }
+        ];
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'logistic-gupus-korpasgat-v1';
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let isCloudReady = false;
+        let cloudReports = [];
+        let satuanList = [...DEFAULT_KORPASGAT_UNITS];
+        let currentModa = 'UDARA';
+        let cargoItems = [];
+        let isSavingReport = false;
+
+        async function initCloudDatabase() {
+            try {
+                if (typeof __firebase_config === 'undefined') {
+                    console.warn('Konfigurasi Cloud tidak ditemukan.');
+                    return;
+                }
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                currentUser = auth.currentUser;
+                isCloudReady = true;
+
+                const badge = document.getElementById('cloudStatusBadge');
+                if (badge) {
+                    badge.className = 'px-2 py-0.5 text-[10px] font-mono font-bold bg-emerald-500/20 text-cyber-lime border border-emerald-500/50 rounded flex items-center gap-1.5';
+                    badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-cyber-lime live-dot"></span> CLOUD ONLINE';
+                }
+
+                const satuanDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'korpasgat_config', 'satuan_master');
+                onSnapshot(satuanDocRef, (snap) => {
+                    if (snap.exists() && Array.isArray(snap.data().units) && snap.data().units.length > 0) {
+                        satuanList = snap.data().units;
+                    } else {
+                        satuanList = [...DEFAULT_KORPASGAT_UNITS];
+                    }
+                    renderCargoItems();
+                    renderSatuanModalList();
+                }, (err) => {
+                    console.error('Error listener satuan:', err);
+                });
+
+                const reportsColRef = collection(db, 'artifacts', appId, 'public', 'data', 'logistics_reports');
+                onSnapshot(reportsColRef, (snapshot) => {
+                    const loaded = [];
+                    snapshot.forEach((docSnap) => {
+                        loaded.push(docSnap.data());
+                    });
+                    loaded.sort((a, b) => (b.id || 0) - (a.id || 0));
+                    cloudReports = loaded;
+
+                    updateTabBadges();
+                    renderSentRecapTab();
+                    renderPendingRecapTab();
+                    renderUnitAndDestRecapTab();
+                }, (err) => {
+                    console.error('Error listener laporan:', err);
+                    showToast('Gagal menyinkronkan laporan online.', 'danger');
+                });
+            } catch (e) {
+                console.error('Gagal menginisialisasi Cloud Firestore:', e);
+                showToast('Gagal terhubung ke Cloud Online.', 'danger');
+            }
+        }
+
+        function getAllReports() {
+            return cloudReports;
+        }
+
+        function switchMainTab(tabName) {
+            const tabs = ['input', 'sent', 'pending', 'recap-unit'];
+            tabs.forEach(t => {
+                const viewEl = document.getElementById('view-' + t);
+                const btnEl = document.getElementById('tabBtn-' + t);
+                if (!viewEl || !btnEl) return;
+                if (t === tabName) {
+                    viewEl.classList.remove('hidden');
+                    btnEl.classList.add('nav-tab-active');
+                    btnEl.classList.remove('bg-slate-900/60', 'text-slate-300');
+                } else {
+                    viewEl.classList.add('hidden');
+                    btnEl.classList.remove('nav-tab-active');
+                    btnEl.classList.add('bg-slate-900/60', 'text-slate-300');
+                }
+            });
+
+            if (tabName === 'sent') renderSentRecapTab();
+            if (tabName === 'pending') renderPendingRecapTab();
+            if (tabName === 'recap-unit') renderUnitAndDestRecapTab();
+        }
+
+        function updateTabBadges() {
+            const reports = getAllReports();
+            let sentItemsCount = 0;
+            let pendingItemsCount = 0;
+
+            reports.forEach(rep => {
+                (rep.items || []).forEach(it => {
+                    if ((parseInt(it.terangkut, 10) || 0) > 0) sentItemsCount++;
+                    if ((parseInt(it.tidakTerangkut, 10) || 0) > 0) pendingItemsCount++;
+                });
+            });
+
+            const sentBadge = document.getElementById('badgeSentCount');
+            const pendingBadge = document.getElementById('badgePendingCount');
+            if (sentBadge) sentBadge.textContent = sentItemsCount;
+            if (pendingBadge) pendingBadge.textContent = pendingItemsCount;
+        }
+
+        function setTransportMode(mode) {
+            currentModa = mode;
+            const btnUdara = document.getElementById('btnModaUdara');
+            const btnDarat = document.getElementById('btnModaDarat');
+            const lblNomor = document.getElementById('lblNomorArmada');
+            const inpNomor = document.getElementById('nomorArmada');
+            const iconNomor = document.getElementById('iconNomorArmada');
+            const lblDari = document.getElementById('lblRuteDari');
+            const inpDari = document.getElementById('ruteDari');
+            const lblKe = document.getElementById('lblRuteKe');
+            const inpKe = document.getElementById('ruteKe');
+            const brandIcon = document.getElementById('brandIcon');
+
+            if (mode === 'UDARA') {
+                btnUdara.className = 'py-3 px-4 rounded-xl bg-orange-500/20 border-2 border-orange-400 text-white font-orbitron font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(255,106,0,0.3)] transition';
+                btnDarat.className = 'py-3 px-4 rounded-xl bg-slate-900/70 border border-slate-700 text-slate-400 hover:text-white font-orbitron font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition';
+
+                lblNomor.textContent = 'Pesawat TNI AU / No. Flight *';
+                inpNomor.placeholder = 'Pilih Pesawat TNI AU atau ketik...';
+                if (inpNomor.value.includes('TRUK')) inpNomor.value = 'C-130 HERCULES (A-1335)';
+                iconNomor.innerHTML = '<i class="fa-solid fa-plane text-xs"></i>';
+
+                lblDari.textContent = 'Lanud / Bandara Asal (Dari) *';
+                inpDari.placeholder = 'Klik untuk pilih Lanud TNI AU atau ketik...';
+                if (inpDari.value.includes('GUDANG')) inpDari.value = 'LANUD HUSEIN SASTRANEGARA (BDO - Bandung)';
+
+                lblKe.textContent = 'Lanud / Bandara Tujuan (Ke) *';
+                inpKe.placeholder = 'Klik untuk pilih Lanud TNI AU atau ketik...';
+                if (inpKe.value.includes('HUB')) inpKe.value = 'LANUD ABDULRACHMAN SALEH (MLG - Malang)';
+
+                if (brandIcon) brandIcon.className = 'fa-solid fa-plane-departure text-white text-lg';
+            } else {
+                btnDarat.className = 'py-3 px-4 rounded-xl bg-amber-500/20 border-2 border-amber-400 text-white font-orbitron font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(245,158,11,0.3)] transition';
+                btnUdara.className = 'py-3 px-4 rounded-xl bg-slate-900/70 border border-slate-700 text-slate-400 hover:text-white font-orbitron font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition';
+
+                lblNomor.textContent = 'Kendaraan / Truk Angkut TNI AU *';
+                inpNomor.placeholder = 'Pilih Kendaraan Angkut atau ketik No. Pol...';
+                if (inpNomor.value.includes('C-130')) inpNomor.value = 'TRUK REO / M35 CARGO KORPASGAT';
+                iconNomor.innerHTML = '<i class="fa-solid fa-truck text-xs"></i>';
+
+                lblDari.textContent = 'Lokasi / Gudang Asal (Dari) *';
+                inpDari.placeholder = 'Klik untuk pilih Lanud / Gudang atau ketik...';
+                if (inpDari.value.includes('HUSEIN')) inpDari.value = 'GUDANG GUPUS KORPASGAT (SULAIMAN, BANDUNG)';
+
+                lblKe.textContent = 'Lokasi / Hub Tujuan (Ke) *';
+                inpKe.placeholder = 'Klik untuk pilih Lanud / Satuan atau ketik...';
+                if (inpKe.value.includes('ABDULRACHMAN')) inpKe.value = 'HUB LOGISTIK WINGKO I KOPASGAT (HALIM)';
+
+                if (brandIcon) brandIcon.className = 'fa-solid fa-truck-fast text-white text-lg';
+            }
+
+            updateLivePreview();
+        }
+
+        function showArmadaComboDropdown() {
+            const listEl = document.getElementById('armada-combo-list');
+            const inputEl = document.getElementById('nomorArmada');
+            if (!listEl || !inputEl) return;
+
+            document.querySelectorAll('.combo-dropdown-list').forEach(el => {
+                if (el !== listEl) el.classList.add('hidden');
+            });
+
+            listEl.classList.remove('hidden');
+            filterArmadaComboList(inputEl.value, true);
+        }
+
+        function filterArmadaComboList(queryText, showAll = false) {
+            const listEl = document.getElementById('armada-combo-list');
+            if (!listEl) return;
+            listEl.classList.remove('hidden');
+
+            const sourceList = currentModa === 'UDARA' ? TNI_AU_AIRCRAFT_LIST : ARMADA_DARAT_LIST;
+            const q = showAll ? '' : (queryText || '').toLowerCase().trim();
+            const filtered = sourceList.filter(item =>
+                item.nama.toLowerCase().includes(q) || item.kategori.toLowerCase().includes(q)
+            );
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `
+                    <div class="px-3 py-2 text-[11px] font-mono text-slate-400">
+                        Menggunakan input kustom: <span class="text-orange-300 font-bold">"${escapeHTML(queryText)}"</span>
+                    </div>`;
+                return;
+            }
+
+            const grouped = {};
+            filtered.forEach(item => {
+                if (!grouped[item.kategori]) grouped[item.kategori] = [];
+                grouped[item.kategori].push(item.nama);
+            });
+
+            listEl.innerHTML = Object.entries(grouped).map(([kat, items]) => `
+                <div class="border-b border-slate-800 last:border-b-0">
+                    <div class="px-3 py-1 bg-slate-950 text-[10px] font-mono font-bold text-orange-400 sticky top-0">
+                        ${kat}
+                    </div>
+                    ${items.map(nama => `
+                        <button type="button"
+                            onclick="selectArmadaCombo('${nama.replace(/'/g, "\\'")}')"
+                            class="w-full text-left px-3 py-2 text-xs text-slate-200 hover:bg-orange-500/20 hover:text-white transition flex items-center justify-between gap-2">
+                            <span>${nama}</span>
+                            <i class="fa-solid fa-plane-up text-[10px] text-orange-400/70"></i>
+                        </button>
+                    `).join('')}
+                </div>
+            `).join('');
+        }
+
+        function selectArmadaCombo(namaArmada) {
+            const inputEl = document.getElementById('nomorArmada');
+            const listEl = document.getElementById('armada-combo-list');
+            if (inputEl) inputEl.value = namaArmada;
+            if (listEl) listEl.classList.add('hidden');
+            updateLivePreview();
+        }
+
+        function showLanudComboDropdown(side) {
+            const listEl = document.getElementById(`lanud-combo-${side}`);
+            const inputEl = document.getElementById(`rute${side}`);
+            if (!listEl || !inputEl) return;
+
+            document.querySelectorAll('.combo-dropdown-list').forEach(el => {
+                if (el !== listEl) el.classList.add('hidden');
+            });
+
+            listEl.classList.remove('hidden');
+            filterLanudComboList(side, inputEl.value, true);
+        }
+
+        function filterLanudComboList(side, queryText, showAll = false) {
+            const listEl = document.getElementById(`lanud-combo-${side}`);
+            if (!listEl) return;
+            listEl.classList.remove('hidden');
+
+            const q = showAll ? '' : (queryText || '').toLowerCase().trim();
+            const filtered = TNI_AU_LANUD_LIST.filter(l =>
+                l.nama.toLowerCase().includes(q) || l.koops.toLowerCase().includes(q)
+            );
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `
+                    <div class="px-3 py-2 text-[11px] font-mono text-slate-400">
+                        Menggunakan lokasi kustom: <span class="text-orange-300 font-bold">"${escapeHTML(queryText)}"</span>
+                    </div>`;
+                return;
+            }
+
+            const grouped = {};
+            filtered.forEach(l => {
+                if (!grouped[l.koops]) grouped[l.koops] = [];
+                grouped[l.koops].push(l.nama);
+            });
+
+            listEl.innerHTML = Object.entries(grouped).map(([koops, items]) => `
+                <div class="border-b border-slate-800 last:border-b-0">
+                    <div class="px-3 py-1 bg-slate-950 text-[10px] font-mono font-bold text-orange-400 sticky top-0">
+                        ${koops}
+                    </div>
+                    ${items.map(nama => `
+                        <button type="button"
+                            onclick="selectLanudCombo('${side}', '${nama.replace(/'/g, "\\'")}')"
+                            class="w-full text-left px-3 py-2 text-xs text-slate-200 hover:bg-orange-500/20 hover:text-white transition flex items-center justify-between gap-2">
+                            <span>${nama}</span>
+                            <i class="fa-solid fa-check text-[10px] text-orange-400/70"></i>
+                        </button>
+                    `).join('')}
+                </div>
+            `).join('');
+        }
+
+        function selectLanudCombo(side, namaLanud) {
+            const inputEl = document.getElementById(`rute${side}`);
+            const listEl = document.getElementById(`lanud-combo-${side}`);
+            if (inputEl) inputEl.value = namaLanud;
+            if (listEl) listEl.classList.add('hidden');
+            updateLivePreview();
+        }
+
+        function initDefaultCargoItems() {
+            cargoItems = [
+                {
+                    id: Date.now(),
+                    namaBarang: 'IPP Set Hitam & Helm Taktis',
+                    tujuan: 'Yonko 464 Kopasgat (Malang)',
+                    jumlahSatuan: 25,
+                    beratSatuan: 14.5,
+                    terangkut: 20,
+                    tidakTerangkut: 5
+                }
+            ];
+            renderCargoItems();
+        }
+
+        function addCargoItem() {
+            const lastItem = cargoItems.length > 0 ? cargoItems[cargoItems.length - 1] : null;
+            const inheritedTujuan = lastItem && lastItem.tujuan
+                ? lastItem.tujuan
+                : (satuanList[0]?.nama || 'Mako Korpasgat (Margahayu, Bandung)');
+
+            cargoItems.push({
+                id: Date.now() + Math.floor(Math.random() * 1000),
+                namaBarang: '',
+                tujuan: inheritedTujuan,
+                jumlahSatuan: 10,
+                beratSatuan: 5,
+                terangkut: 10,
+                tidakTerangkut: 0
+            });
+            renderCargoItems();
+            showToast(`Baris item ditambahkan (Tujuan otomatis mengikuti: ${inheritedTujuan})`, 'cyan');
+        }
+
+        function removeCargoItem(index) {
+            if (cargoItems.length <= 1) {
+                showToast('Minimal harus ada 1 item barang dalam laporan.', 'danger');
+                return;
+            }
+            cargoItems.splice(index, 1);
+            renderCargoItems();
+        }
+
+        function updateCargoItemField(index, field, value) {
+            const item = cargoItems[index];
+            if (!item) return;
+
+            if (field === 'namaBarang' || field === 'tujuan') {
+                item[field] = value;
+                if (field === 'tujuan') {
+                    filterSatuanComboList(index, value);
+                }
+            } else if (field === 'jumlahSatuan') {
+                const jml = Math.max(1, parseInt(value, 10) || 1);
+                item.jumlahSatuan = jml;
+                if (item.terangkut > jml) item.terangkut = jml;
+                item.tidakTerangkut = Math.max(0, jml - item.terangkut);
+                renderCargoItems();
+                return;
+            } else if (field === 'beratSatuan') {
+                item.beratSatuan = Math.max(0, parseFloat(value) || 0);
+            } else if (field === 'terangkut') {
+                let terk = Math.max(0, parseInt(value, 10) || 0);
+                if (terk > item.jumlahSatuan) {
+                    terk = item.jumlahSatuan;
+                    showToast('Jumlah terangkut otomatis disesuaikan dengan jumlah satuan.', 'amber');
+                }
+                item.terangkut = terk;
+                item.tidakTerangkut = Math.max(0, item.jumlahSatuan - terk);
+                renderCargoItems();
+                return;
+            } else if (field === 'tidakTerangkut') {
+                let tdk = Math.max(0, parseInt(value, 10) || 0);
+                if (tdk > item.jumlahSatuan) {
+                    tdk = item.jumlahSatuan;
+                }
+                item.tidakTerangkut = tdk;
+                item.terangkut = Math.max(0, item.jumlahSatuan - tdk);
+                renderCargoItems();
+                return;
+            }
+
+            updateLivePreview();
+        }
+
+        function showSatuanComboDropdown(index) {
+            document.querySelectorAll('.combo-dropdown-list').forEach(el => {
+                if (el.id !== `satuan-combo-${index}`) el.classList.add('hidden');
+            });
+            const listEl = document.getElementById(`satuan-combo-${index}`);
+            if (!listEl) return;
+            listEl.classList.remove('hidden');
+            filterSatuanComboList(index, cargoItems[index]?.tujuan || '', true);
+        }
+
+        function filterSatuanComboList(index, queryText, showAll = false) {
+            const listEl = document.getElementById(`satuan-combo-${index}`);
+            if (!listEl) return;
+            listEl.classList.remove('hidden');
+
+            const q = showAll ? '' : (queryText || '').toLowerCase().trim();
+            const filtered = satuanList.filter(s =>
+                s.nama.toLowerCase().includes(q) || s.wilayah.toLowerCase().includes(q)
+            );
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `
+                    <div class="px-3 py-2 text-[11px] font-mono text-slate-400">
+                        Tidak ada di daftar standar — menggunakan tujuan kustom: <span class="text-orange-300 font-bold">"${escapeHTML(queryText)}"</span>
+                    </div>`;
+                return;
+            }
+
+            const grouped = {};
+            filtered.forEach(s => {
+                if (!grouped[s.wilayah]) grouped[s.wilayah] = [];
+                grouped[s.wilayah].push(s.nama);
+            });
+
+            listEl.innerHTML = Object.entries(grouped).map(([wilayah, items]) => `
+                <div class="border-b border-slate-800 last:border-b-0">
+                    <div class="px-3 py-1 bg-slate-950 text-[10px] font-mono font-bold text-orange-400 sticky top-0">
+                        ${wilayah}
+                    </div>
+                    ${items.map(nama => `
+                        <button type="button"
+                            onclick="selectSatuanCombo(${index}, '${nama.replace(/'/g, "\\'")}')"
+                            class="w-full text-left px-3 py-2 text-xs text-slate-200 hover:bg-orange-500/20 hover:text-white transition flex items-center justify-between gap-2">
+                            <span>${nama}</span>
+                            <i class="fa-solid fa-check text-[10px] text-orange-400/70"></i>
+                        </button>
+                    `).join('')}
+                </div>
+            `).join('');
+        }
+
+        function selectSatuanCombo(index, namaSatuan) {
+            if (!cargoItems[index]) return;
+            cargoItems[index].tujuan = namaSatuan;
+            const inputEl = document.getElementById(`tujuan-input-${index}`);
+            if (inputEl) inputEl.value = namaSatuan;
+            const listEl = document.getElementById(`satuan-combo-${index}`);
+            if (listEl) listEl.classList.add('hidden');
+            updateLivePreview();
+        }
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.combo-wrapper')) {
+                document.querySelectorAll('.combo-dropdown-list').forEach(el => el.classList.add('hidden'));
+            }
+        });
+
+        function renderCargoItems() {
+            const container = document.getElementById('cargoItemsContainer');
+            if (!container) return;
+            container.innerHTML = '';
+
+            cargoItems.forEach((item, idx) => {
+                const subBerat = Math.round((item.jumlahSatuan * item.beratSatuan) * 100) / 100;
+                const card = document.createElement('div');
+                card.className = 'p-4 rounded-xl bg-slate-900/80 border border-slate-700/80 space-y-3 relative';
+                card.innerHTML = `
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                        <span class="font-orbitron font-bold text-xs text-cyber-magenta">ITEM BARANG #${idx + 1}</span>
+                        <div class="flex items-center gap-3">
+                            <span class="text-xs font-mono text-orange-300">Subtotal: <b>${subBerat} Kg</b></span>
+                            ${cargoItems.length > 1 ? `
+                                <button type="button" onclick="removeCargoItem(${idx})" class="text-xs text-rose-400 hover:text-rose-300 font-mono">
+                                    <i class="fa-solid fa-trash"></i> Hapus
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                        <div class="sm:col-span-6">
+                            <label class="block text-[11px] font-mono text-slate-300 mb-1">Nama Barang / Alpal *</label>
+                            <input type="text" value="${escapeHTML(item.namaBarang)}" oninput="updateCargoItemField(${idx}, 'namaBarang', this.value)" placeholder="Contoh: IPP Set Hitam / PHH Set..." class="cyber-input w-full rounded-lg px-3 py-2 text-xs sm:text-sm font-semibold">
+                        </div>
+
+                        <div class="sm:col-span-6 combo-wrapper relative">
+                            <label class="block text-[11px] font-mono text-orange-300 mb-1">Tujuan / Satuan Penerima *</label>
+                            <div class="relative">
+                                <input type="text"
+                                    id="tujuan-input-${idx}"
+                                    value="${escapeHTML(item.tujuan)}"
+                                    autocomplete="off"
+                                    onfocus="showSatuanComboDropdown(${idx})"
+                                    oninput="updateCargoItemField(${idx}, 'tujuan', this.value)"
+                                    placeholder="Klik untuk pilih Satuan Korpasgat atau ketik..."
+                                    class="cyber-input w-full rounded-lg pl-3 pr-8 py-2 text-xs sm:text-sm font-semibold text-orange-200 border-orange-500/40">
+                                <button type="button" onclick="showSatuanComboDropdown(${idx})" class="absolute right-2.5 top-2 text-orange-400 hover:text-white">
+                                    <i class="fa-solid fa-chevron-down text-xs"></i>
+                                </button>
+                            </div>
+                            <div id="satuan-combo-${idx}" class="combo-dropdown-list hidden absolute left-0 right-0 z-30 mt-1 max-h-56 overflow-y-auto rounded-xl bg-slate-900 border border-orange-400/60 shadow-[0_10px_30px_rgba(0,0,0,0.85)]"></div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                        <div>
+                            <label class="block text-[10px] font-mono text-slate-400 mb-1">Jumlah Satuan (Koli)</label>
+                            <input type="number" min="1" value="${item.jumlahSatuan}" onchange="updateCargoItemField(${idx}, 'jumlahSatuan', this.value)" class="cyber-input w-full rounded-lg px-2.5 py-1.5 text-sm font-mono font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-mono text-slate-400 mb-1">Berat Satuan (Kg)</label>
+                            <input type="number" min="0" step="0.1" value="${item.beratSatuan}" oninput="updateCargoItemField(${idx}, 'beratSatuan', this.value)" class="cyber-input w-full rounded-lg px-2.5 py-1.5 text-sm font-mono font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-mono text-emerald-400 mb-1">Terangkut (Koli)</label>
+                            <input type="number" min="0" max="${item.jumlahSatuan}" value="${item.terangkut}" onchange="updateCargoItemField(${idx}, 'terangkut', this.value)" class="cyber-input w-full rounded-lg px-2.5 py-1.5 text-sm font-mono font-bold text-cyber-lime border-emerald-500/40">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-mono text-rose-400 mb-1">Belum Terkirim</label>
+                            <input type="number" min="0" max="${item.jumlahSatuan}" value="${item.tidakTerangkut}" onchange="updateCargoItemField(${idx}, 'tidakTerangkut', this.value)" class="cyber-input w-full rounded-lg px-2.5 py-1.5 text-sm font-mono font-bold text-cyber-danger border-rose-500/40">
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            updateLivePreview();
+        }
+
+        function escapeHTML(str) {
+            return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        function formatTanggalIndo(dateStr) {
+            if (!dateStr) return '-';
+            const months = ['JAN', 'FEB', 'MAR', 'APR', 'MEI', 'JUN', 'JUL', 'AGU', 'SEP', 'OKT', 'NOV', 'DES'];
+            const parts = dateStr.split('-');
+            if (parts.length !== 3) return dateStr;
+            return `${parts[2]} ${months[parseInt(parts[1], 10) - 1]} ${parts[0]}`;
+        }
+
+        function updateLivePreview() {
+            const tgl = document.getElementById('tglKirim')?.value || '';
+            const nomor = (document.getElementById('nomorArmada')?.value || '-').toUpperCase();
+            const dari = (document.getElementById('ruteDari')?.value || '-').toUpperCase();
+            const ke = (document.getElementById('ruteKe')?.value || '-').toUpperCase();
+            const ket = document.getElementById('keterangan')?.value || '-';
+
+            let totalBerat = 0;
+            let totalTerangkut = 0;
+            let totalTidakTerangkut = 0;
+
+            cargoItems.forEach(it => {
+                totalBerat += (it.jumlahSatuan || 0) * (it.beratSatuan || 0);
+                totalTerangkut += (it.terangkut || 0);
+                totalTidakTerangkut += (it.tidakTerangkut || 0);
+            });
+
+            totalBerat = Math.round(totalBerat * 100) / 100;
+
+            const calcBerat = document.getElementById('calcTotalBerat');
+            const calcTerk = document.getElementById('calcTotalTerangkut');
+            const calcTdk = document.getElementById('calcTotalTidakTerangkut');
+            if (calcBerat) calcBerat.textContent = `${totalBerat} Kg`;
+            if (calcTerk) calcTerk.textContent = `${totalTerangkut} Koli`;
+            if (calcTdk) calcTdk.textContent = `${totalTidakTerangkut} Koli`;
+
+            const badge = document.getElementById('prevModaBadge');
+            const rIcon = document.getElementById('prevRouteIcon');
+            if (badge && rIcon) {
+                if (currentModa === 'UDARA') {
+                    badge.innerHTML = '<i class="fa-solid fa-plane"></i> JALUR UDARA';
+                    badge.className = 'px-2 py-0.5 text-[10px] font-orbitron font-bold bg-orange-500/20 text-orange-300 border border-orange-400/50 rounded tracking-widest flex items-center gap-1';
+                    rIcon.className = 'fa-solid fa-plane text-orange-400 text-sm';
+                } else {
+                    badge.innerHTML = '<i class="fa-solid fa-truck"></i> JALUR DARAT';
+                    badge.className = 'px-2 py-0.5 text-[10px] font-orbitron font-bold bg-amber-500/20 text-amber-400 border border-amber-400/50 rounded tracking-widest flex items-center gap-1';
+                    rIcon.className = 'fa-solid fa-truck text-amber-400 text-sm';
+                }
+            }
+
+            const prevNomor = document.getElementById('prevNomorArmada');
+            const prevTgl = document.getElementById('prevTanggal');
+            const prevDari = document.getElementById('prevDari');
+            const prevKe = document.getElementById('prevKe');
+            const prevCount = document.getElementById('prevItemCount');
+            const prevList = document.getElementById('prevItemsList');
+
+            if (prevNomor) prevNomor.textContent = nomor;
+            if (prevTgl) prevTgl.textContent = formatTanggalIndo(tgl);
+            if (prevDari) prevDari.textContent = dari;
+            if (prevKe) prevKe.textContent = ke;
+            if (prevCount) prevCount.textContent = `${cargoItems.length} Item`;
+
+            if (prevList) {
+                prevList.innerHTML = cargoItems.map((it, i) => {
+                    const subW = Math.round((it.jumlahSatuan * it.beratSatuan) * 10) / 10;
+                    const statusBadge = it.tidakTerangkut > 0
+                        ? `<span class="text-cyber-danger font-mono text-[10px]">[${it.terangkut}/${it.jumlahSatuan} Terangkut • ${it.tidakTerangkut} Sisa]</span>`
+                        : `<span class="text-cyber-lime font-mono text-[10px]">[${it.terangkut}/${it.jumlahSatuan} Terangkut • FULL]</span>`;
+
+                    return `
+                        <div class="border-b border-slate-800/80 pb-1.5 last:border-b-0 last:pb-0">
+                            <div class="flex justify-between items-start gap-2">
+                                <span class="font-bold text-white">${i + 1}. ${escapeHTML(it.namaBarang || 'Barang Tanpa Nama')}</span>
+                                <span class="font-mono text-orange-300 text-[11px] shrink-0">${subW} Kg</span>
+                            </div>
+                            <div class="flex flex-wrap justify-between items-center gap-1 mt-0.5">
+                                <span class="text-[11px] text-amber-300 font-semibold"><i class="fa-solid fa-shield-halved text-[9px]"></i> ${escapeHTML(it.tujuan || ke)}</span>
+                                ${statusBadge}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            const prevBerat = document.getElementById('prevBeratTotal');
+            const prevTerk = document.getElementById('prevTerangkut');
+            const prevTdk = document.getElementById('prevTidakTerangkut');
+            const offloadBox = document.getElementById('prevOffloadBox');
+            const prevKet = document.getElementById('prevKeterangan');
+            const prevTs = document.getElementById('prevTimestamp');
+
+            if (prevBerat) prevBerat.textContent = `${totalBerat} Kg`;
+            if (prevTerk) prevTerk.textContent = `${totalTerangkut} Koli`;
+            if (prevTdk) prevTdk.textContent = `${totalTidakTerangkut} Koli`;
+
+            if (offloadBox && prevTdk) {
+                if (totalTidakTerangkut === 0) {
+                    offloadBox.className = 'bg-slate-900/70 border border-slate-700/70 rounded-xl p-2 text-center';
+                    prevTdk.className = 'font-orbitron font-black text-xs sm:text-sm text-slate-400 mt-0.5';
+                } else {
+                    offloadBox.className = 'bg-rose-950/40 border border-rose-500/40 rounded-xl p-2 text-center';
+                    prevTdk.className = 'font-orbitron font-black text-xs sm:text-sm text-cyber-danger mt-0.5';
+                }
+            }
+
+            if (prevKet) prevKet.textContent = ket.trim() || '-';
+            const now = new Date();
+            if (prevTs) prevTs.textContent = `LIVE • ${now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })} WIB`;
+        }
+
+        function buildCurrentReportPayload() {
+            const tglKirim = document.getElementById('tglKirim').value;
+            const nomorArmada = document.getElementById('nomorArmada').value.trim().toUpperCase();
+            const ruteDari = document.getElementById('ruteDari').value.trim().toUpperCase();
+            const ruteKe = document.getElementById('ruteKe').value.trim().toUpperCase();
+            const keterangan = document.getElementById('keterangan').value.trim();
+
+            return {
+                id: Date.now(),
+                code: document.getElementById('prevReportId').textContent.replace('#', ''),
+                moda: currentModa,
+                tglKirim,
+                nomorArmada,
+                ruteDari,
+                ruteKe,
+                keterangan,
+                items: cargoItems.map(it => ({
+                    namaBarang: it.namaBarang.trim(),
+                    tujuan: (it.tujuan || ruteKe).trim(),
+                    jumlahSatuan: parseInt(it.jumlahSatuan, 10) || 0,
+                    beratSatuan: parseFloat(it.beratSatuan) || 0,
+                    terangkut: parseInt(it.terangkut, 10) || 0,
+                    tidakTerangkut: parseInt(it.tidakTerangkut, 10) || 0
+                }))
+            };
+        }
+
+        function isDuplicateReportExists(candidate) {
+            const existing = getAllReports();
+            const candItemsSig = JSON.stringify(candidate.items);
+
+            return existing.some(rep => {
+                const repItemsSig = JSON.stringify((rep.items || []).map(it => ({
+                    namaBarang: (it.namaBarang || '').trim(),
+                    tujuan: (it.tujuan || '').trim(),
+                    jumlahSatuan: parseInt(it.jumlahSatuan, 10) || 0,
+                    beratSatuan: parseFloat(it.beratSatuan) || 0,
+                    terangkut: parseInt(it.terangkut, 10) || 0,
+                    tidakTerangkut: parseInt(it.tidakTerangkut, 10) || 0
+                })));
+
+                return (
+                    rep.moda === candidate.moda &&
+                    rep.tglKirim === candidate.tglKirim &&
+                    (rep.nomorArmada || '').trim().toUpperCase() === candidate.nomorArmada &&
+                    (rep.ruteDari || '').trim().toUpperCase() === candidate.ruteDari &&
+                    (rep.ruteKe || '').trim().toUpperCase() === candidate.ruteKe &&
+                    repItemsSig === candItemsSig
+                );
+            });
+        }
+
+        function closeDuplicateConfirmModal() {
+            document.getElementById('duplicateConfirmModal')?.classList.add('hidden');
+        }
+
+        function confirmSaveDuplicateReport() {
+            closeDuplicateConfirmModal();
+            saveReportToDatabase(true);
+        }
+
+        async function saveReportToDatabase(forceSave = false) {
+            if (isSavingReport) return;
+
+            const validItems = cargoItems.filter(it => it.namaBarang.trim() !== '');
+            if (validItems.length === 0) {
+                showToast('Isi minimal satu nama barang sebelum menyimpan!', 'danger');
+                return;
+            }
+
+            if (!isCloudReady || !currentUser) {
+                showToast('Koneksi Cloud sedang disiapkan, coba sesaat lagi.', 'danger');
+                return;
+            }
+
+            const newReport = buildCurrentReportPayload();
+
+            if (!forceSave && isDuplicateReportExists(newReport)) {
+                document.getElementById('duplicateConfirmModal')?.classList.remove('hidden');
+                return;
+            }
+
+            isSavingReport = true;
+            const saveBtn = document.getElementById('btnSaveReport');
+            const origBtnHTML = saveBtn ? saveBtn.innerHTML : '';
+            if (saveBtn) {
+                saveBtn.disabled = true;
+                saveBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> MENYIMPAN KE CLOUD...';
+            }
+
+            try {
+                const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'logistics_reports', String(newReport.id));
+                await setDoc(docRef, newReport);
+
+                document.getElementById('prevReportId').textContent = `#CRG-${Math.floor(1000 + Math.random() * 9000)}`;
+                showToast('Laporan tersimpan online & tersinkronisasi untuk semua tim!', 'lime');
+            } catch (err) {
+                console.error('Gagal menyimpan laporan ke Cloud:', err);
+                showToast('Gagal menyimpan laporan ke Cloud Online.', 'danger');
+            } finally {
+                isSavingReport = false;
+                if (saveBtn) {
+                    saveBtn.disabled = false;
+                    saveBtn.innerHTML = origBtnHTML;
+                }
+            }
+        }
+
+        function renderSentRecapTab() {
+            const reports = getAllReports();
+            const modaFilter = document.getElementById('filterSentModa')?.value || 'ALL';
+            const search = (document.getElementById('filterSentSearch')?.value || '').toLowerCase().trim();
+
+            let totalKoli = 0;
+            let totalKg = 0;
+            const destMap = {};
+            const rowsHTML = [];
+
+            reports.forEach(rep => {
+                if (modaFilter !== 'ALL' && rep.moda !== modaFilter) return;
+
+                (rep.items || []).forEach((it, itemIdx) => {
+                    const terk = parseInt(it.terangkut, 10) || 0;
+                    if (terk <= 0) return;
+
+                    const brt = parseFloat(it.beratSatuan) || 0;
+                    const weightSent = terk * brt;
+                    const tujuan = it.tujuan || rep.ruteKe || 'TIDAK DITENTUKAN';
+
+                    const matchText = `${tujuan} ${it.namaBarang} ${rep.nomorArmada} ${rep.ruteDari} ${rep.ruteKe}`.toLowerCase();
+                    if (search && !matchText.includes(search)) return;
+
+                    totalKoli += terk;
+                    totalKg += weightSent;
+
+                    if (!destMap[tujuan]) destMap[tujuan] = { koli: 0, kg: 0 };
+                    destMap[tujuan].koli += terk;
+                    destMap[tujuan].kg += weightSent;
+
+                    const modaBadge = rep.moda === 'UDARA'
+                        ? '<span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyber-cyan border border-cyan-500/40 font-mono text-[10px]">UDARA</span>'
+                        : '<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/40 font-mono text-[10px]">DARAT</span>';
+
+                    rowsHTML.push(`
+                    <tr class="hover:bg-slate-900/70 transition">
+                        <td class="p-3.5 font-mono text-xs">
+                            <div class="text-white font-bold">${formatTanggalIndo(rep.tglKirim)}</div>
+                            <div class="text-[10px] text-slate-400">#${rep.code}</div>
+                        </td>
+                        <td class="p-3.5">
+                            <div class="flex items-center gap-1.5 mb-0.5">${modaBadge} <span class="font-mono text-xs text-slate-300 font-bold">${rep.nomorArmada}</span></div>
+                            <div class="text-[11px] text-slate-400">${rep.ruteDari} ➔ ${rep.ruteKe}</div>
+                        </td>
+                        <td class="p-3.5 font-bold text-white">${it.namaBarang}</td>
+                        <td class="p-3.5 font-semibold text-orange-300">${tujuan}</td>
+                        <td class="p-3.5 text-right font-mono font-bold text-cyber-lime">${terk} / ${it.jumlahSatuan} Koli</td>
+                        <td class="p-3.5 text-right font-mono text-cyan-300">${(Math.round(weightSent * 10) / 10)} Kg</td>
+                        <td class="p-3.5 text-center">
+                            <div class="flex items-center justify-center gap-1.5">
+                                <button type="button" onclick="openEditLoadingModal(${rep.id}, ${itemIdx})" title="Edit Jumlah Terangkut / Tidak" class="px-2.5 py-1.5 rounded-lg bg-orange-500/20 hover:bg-orange-500/35 border border-orange-400/60 text-orange-300 font-orbitron font-bold text-[11px] transition flex items-center gap-1">
+                                    <i class="fa-solid fa-pen-to-square"></i> Edit
+                                </button>
+                                <button type="button" onclick="deleteReportById(${rep.id})" title="Hapus Laporan" class="p-1.5 rounded-lg bg-slate-800 hover:bg-rose-900 text-slate-400 hover:text-rose-300 text-xs transition">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>`);
+                });
+            });
+
+            const statSentKoli = document.getElementById('statSentKoli');
+            const statSentWeight = document.getElementById('statSentWeight');
+            const statSentDestinations = document.getElementById('statSentDestinations');
+            if (statSentKoli) statSentKoli.textContent = `${totalKoli} Koli`;
+            if (statSentWeight) statSentWeight.textContent = `${Math.round(totalKg * 10) / 10} Kg`;
+            if (statSentDestinations) statSentDestinations.textContent = `${Object.keys(destMap).length} Satuan`;
+
+            const destCards = document.getElementById('sentDestinationCards');
+            const destEntries = Object.entries(destMap);
+            if (destCards) {
+                if (destEntries.length === 0) {
+                    destCards.innerHTML = `<div class="col-span-full text-center py-6 text-xs font-mono text-slate-500">Belum ada data barang terkirim pada filter ini.</div>`;
+                } else {
+                    destCards.innerHTML = destEntries.map(([destName, stats]) => `
+                        <div class="p-3.5 rounded-xl bg-slate-900/90 border border-orange-500/30 hover:border-orange-400/70 transition">
+                            <div class="text-[10px] font-mono text-orange-400 uppercase mb-1 flex items-center gap-1">
+                                <i class="fa-solid fa-shield-halved"></i> SATUAN PENERIMA
+                            </div>
+                            <div class="font-bold text-xs sm:text-sm text-white line-clamp-2 mb-2" title="${destName}">${destName}</div>
+                            <div class="flex items-center justify-between pt-2 border-t border-slate-800 text-xs font-mono">
+                                <span class="text-cyber-lime font-bold">${stats.koli} Koli</span>
+                                <span class="text-slate-300">${Math.round(stats.kg * 10) / 10} Kg</span>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            }
+
+            const tbody = document.getElementById('sentTableBody');
+            if (tbody) {
+                tbody.innerHTML = rowsHTML.length > 0
+                    ? rowsHTML.join('')
+                    : `<tr><td colspan="7" class="p-6 text-center font-mono text-xs text-slate-500">Tidak ada log barang terkirim yang cocok.</td></tr>`;
+            }
+        }
+
+        function renderPendingRecapTab() {
+            const reports = getAllReports();
+            const modaFilter = document.getElementById('filterPendingModa')?.value || 'ALL';
+            const search = (document.getElementById('filterPendingSearch')?.value || '').toLowerCase().trim();
+
+            let totalSisaKoli = 0;
+            let totalSisaKg = 0;
+            const rowsHTML = [];
+
+            reports.forEach(rep => {
+                if (modaFilter !== 'ALL' && rep.moda !== modaFilter) return;
+
+                (rep.items || []).forEach((it, itemIdx) => {
+                    const sisa = parseInt(it.tidakTerangkut, 10) || 0;
+                    if (sisa <= 0) return;
+
+                    const brt = parseFloat(it.beratSatuan) || 0;
+                    const weightPending = sisa * brt;
+                    const tujuan = it.tujuan || rep.ruteKe || 'TIDAK DITENTUKAN';
+
+                    const matchText = `${tujuan} ${it.namaBarang} ${rep.nomorArmada} ${rep.ruteDari} ${rep.ruteKe}`.toLowerCase();
+                    if (search && !matchText.includes(search)) return;
+
+                    totalSisaKoli += sisa;
+                    totalSisaKg += weightPending;
+
+                    const modaBadge = rep.moda === 'UDARA'
+                        ? '<span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyber-cyan border border-cyan-500/40 font-mono text-[10px]">UDARA</span>'
+                        : '<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/40 font-mono text-[10px]">DARAT</span>';
+
+                    rowsHTML.push(`
+                    <tr class="hover:bg-slate-900/70 transition">
+                        <td class="p-3.5 font-mono text-xs">
+                            <div class="text-white font-bold">${formatTanggalIndo(rep.tglKirim)}</div>
+                            <div class="text-[10px] text-slate-400">#${rep.code}</div>
+                        </td>
+                        <td class="p-3.5">
+                            <div class="flex items-center gap-1.5 mb-0.5">${modaBadge} <span class="font-mono text-xs text-slate-300 font-bold">${rep.nomorArmada}</span></div>
+                            <div class="text-[11px] text-slate-400">${rep.ruteDari} ➔ ${rep.ruteKe}</div>
+                        </td>
+                        <td class="p-3.5 font-bold text-white">${it.namaBarang}</td>
+                        <td class="p-3.5 font-semibold text-orange-300">${tujuan}</td>
+                        <td class="p-3.5 text-right font-mono font-bold text-cyber-danger">${sisa} / ${it.jumlahSatuan} Koli</td>
+                        <td class="p-3.5 text-right font-mono text-rose-300">${Math.round(weightPending * 10) / 10} Kg</td>
+                        <td class="p-3.5 text-xs text-slate-400 max-w-xs">${rep.keterangan || '-'}</td>
+                        <td class="p-3.5 text-center">
+                            <div class="flex items-center justify-center gap-1.5">
+                                <button type="button" onclick="openEditLoadingModal(${rep.id}, ${itemIdx})" title="Edit Jumlah Terangkut / Tidak" class="px-2.5 py-1.5 rounded-lg bg-orange-500/20 hover:bg-orange-500/35 border border-orange-400/60 text-orange-300 font-orbitron font-bold text-[11px] transition whitespace-nowrap">
+                                    <i class="fa-solid fa-pen-to-square mr-1"></i> Edit
+                                </button>
+                                <button type="button" onclick="markPendingItemAsSent(${rep.id}, ${itemIdx})" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400 text-cyber-lime font-orbitron font-bold text-[11px] transition whitespace-nowrap">
+                                    <i class="fa-solid fa-check mr-1"></i> Lunas
+                                </button>
+                            </div>
+                        </td>
+                    </tr>`);
+                });
+            });
+
+            const statPending = document.getElementById('statPendingSummary');
+            if (statPending) statPending.textContent = `${totalSisaKoli} Koli / ${Math.round(totalSisaKg * 10) / 10} Kg`;
+
+            const tbody = document.getElementById('pendingTableBody');
+            if (tbody) {
+                tbody.innerHTML = rowsHTML.length > 0
+                    ? rowsHTML.join('')
+                    : `<tr><td colspan="8" class="p-6 text-center font-mono text-xs text-cyber-lime">NIHIL! Seluruh muatan telah terangkut dan terkirim 100%.</td></tr>`;
+            }
+        }
+
+        let editingTarget = { reportId: null, itemIdx: null, totalQty: 0 };
+
+        function openEditLoadingModal(reportId, itemIndex) {
+            const rep = cloudReports.find(r => r.id === reportId);
+            if (!rep || !rep.items || !rep.items[itemIndex]) return;
+
+            const item = rep.items[itemIndex];
+            const totalQty = parseInt(item.jumlahSatuan, 10) || 0;
+            const terangkut = Math.min(totalQty, Math.max(0, parseInt(item.terangkut, 10) || 0));
+            const tidakTerangkut = Math.max(0, totalQty - terangkut);
+
+            editingTarget = { reportId, itemIdx: itemIndex, totalQty };
+
+            document.getElementById('editModalSubtitle').textContent = `#${rep.code} • ${formatTanggalIndo(rep.tglKirim)} • ${rep.nomorArmada}`;
+            document.getElementById('editModalItemName').textContent = item.namaBarang;
+            document.getElementById('editModalItemTujuan').textContent = `Satuan Penerima: ${item.tujuan || rep.ruteKe}`;
+            document.getElementById('editModalTotalQty').textContent = `${totalQty} Koli`;
+            document.getElementById('editModalUnitWeight').textContent = item.beratSatuan || 0;
+
+            const inpTerk = document.getElementById('editInpTerangkut');
+            const inpTdk = document.getElementById('editInpTidakTerangkut');
+            inpTerk.max = totalQty;
+            inpTdk.max = totalQty;
+            inpTerk.value = terangkut;
+            inpTdk.value = tidakTerangkut;
+            document.getElementById('editInpKeterangan').value = rep.keterangan || '';
+
+            document.getElementById('editLoadingStatusModal').classList.remove('hidden');
+        }
+
+        function closeEditLoadingModal() {
+            document.getElementById('editLoadingStatusModal').classList.add('hidden');
+            editingTarget = { reportId: null, itemIdx: null, totalQty: 0 };
+        }
+
+        function syncEditLoadingInputs(changedField) {
+            const maxQty = editingTarget.totalQty;
+            const inpTerk = document.getElementById('editInpTerangkut');
+            const inpTdk = document.getElementById('editInpTidakTerangkut');
+
+            if (changedField === 'terangkut') {
+                let val = Math.max(0, parseInt(inpTerk.value, 10) || 0);
+                if (val > maxQty) {
+                    val = maxQty;
+                    inpTerk.value = val;
+                }
+                inpTdk.value = maxQty - val;
+            } else {
+                let val = Math.max(0, parseInt(inpTdk.value, 10) || 0);
+                if (val > maxQty) {
+                    val = maxQty;
+                    inpTdk.value = val;
+                }
+                inpTerk.value = maxQty - val;
+            }
+        }
+
+        async function saveEditedLoadingStatus() {
+            const { reportId, itemIdx, totalQty } = editingTarget;
+            if (!isCloudReady || !currentUser || reportId === null || itemIdx === null) return;
+
+            const rep = cloudReports.find(r => r.id === reportId);
+            if (!rep || !rep.items[itemIdx]) return;
+
+            const newTerangkut = Math.min(totalQty, Math.max(0, parseInt(document.getElementById('editInpTerangkut').value, 10) || 0));
+            const newTidakTerangkut = Math.max(0, totalQty - newTerangkut);
+            const newKeterangan = document.getElementById('editInpKeterangan').value.trim();
+
+            const updatedItems = rep.items.map((it, idx) => {
+                if (idx === itemIdx) {
+                    return {
+                        ...it,
+                        terangkut: newTerangkut,
+                        tidakTerangkut: newTidakTerangkut
+                    };
+                }
+                return it;
+            });
+
+            try {
+                const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'logistics_reports', String(reportId));
+                await setDoc(docRef, {
+                    ...rep,
+                    keterangan: newKeterangan,
+                    items: updatedItems
+                });
+                closeEditLoadingModal();
+                showToast('Perubahan status terangkut/sisa berhasil disimpan ke Cloud!', 'lime');
+            } catch (err) {
+                console.error('Gagal menyimpan edit:', err);
+                showToast('Gagal menyimpan perubahan ke Cloud.', 'danger');
+            }
+        }
+
+        let recapGroupingMode = 'SATUAN';
+
+        function setRecapGroupingMode(mode) {
+            recapGroupingMode = mode;
+            const btnSatuan = document.getElementById('btnGroupBySatuan');
+            const btnLanud = document.getElementById('btnGroupByLanud');
+            const thTitle = document.getElementById('thRecapEntityTitle');
+
+            if (mode === 'SATUAN') {
+                btnSatuan.className = 'px-3.5 py-2 rounded-xl korpasgat-jingga-gradient text-white font-orbitron font-bold text-xs shadow';
+                btnLanud.className = 'px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 hover:text-white font-orbitron font-bold text-xs';
+                if (thTitle) thTitle.textContent = 'Satuan Penerima Korpasgat';
+            } else {
+                btnLanud.className = 'px-3.5 py-2 rounded-xl korpasgat-jingga-gradient text-white font-orbitron font-bold text-xs shadow';
+                btnSatuan.className = 'px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 hover:text-white font-orbitron font-bold text-xs';
+                if (thTitle) thTitle.textContent = 'Lanud / Bandara / Hub Tujuan';
+            }
+            renderUnitAndDestRecapTab();
+        }
+
+        function renderUnitAndDestRecapTab() {
+            const tbody = document.getElementById('recapUnitTableBody');
+            if (!tbody) return;
+
+            const reports = getAllReports();
+            const modaFilter = document.getElementById('filterUnitModa')?.value || 'ALL';
+            const search = (document.getElementById('filterUnitSearch')?.value || '').toLowerCase().trim();
+
+            const groupMap = {};
+
+            reports.forEach(rep => {
+                if (modaFilter !== 'ALL' && rep.moda !== modaFilter) return;
+
+                (rep.items || []).forEach(it => {
+                    const keyName = recapGroupingMode === 'SATUAN'
+                        ? (it.tujuan || rep.ruteKe || 'TIDAK DITENTUKAN').trim()
+                        : (rep.ruteKe || 'TIDAK DITENTUKAN').trim();
+
+                    const matchText = `${keyName} ${it.namaBarang} ${rep.ruteKe} ${it.tujuan}`.toLowerCase();
+                    if (search && !matchText.includes(search)) return;
+
+                    const jml = parseInt(it.jumlahSatuan, 10) || 0;
+                    const brt = parseFloat(it.beratSatuan) || 0;
+                    const terk = Math.min(jml, Math.max(0, parseInt(it.terangkut, 10) || 0));
+                    const sisa = Math.max(0, jml - terk);
+
+                    if (!groupMap[keyName]) {
+                        groupMap[keyName] = {
+                            name: keyName,
+                            totalKoli: 0,
+                            totalKg: 0,
+                            sentKoli: 0,
+                            sentKg: 0,
+                            pendingKoli: 0,
+                            pendingKg: 0,
+                            barangSet: new Set()
+                        };
+                    }
+
+                    groupMap[keyName].totalKoli += jml;
+                    groupMap[keyName].totalKg += jml * brt;
+                    groupMap[keyName].sentKoli += terk;
+                    groupMap[keyName].sentKg += terk * brt;
+                    groupMap[keyName].pendingKoli += sisa;
+                    groupMap[keyName].pendingKg += sisa * brt;
+                    if (it.namaBarang) groupMap[keyName].barangSet.add(it.namaBarang);
+                });
+            });
+
+            const entries = Object.values(groupMap).sort((a, b) => b.totalKoli - a.totalKoli);
+
+            if (entries.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center font-mono text-xs text-slate-500">Belum ada data rekap untuk kategori ini.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = entries.map((row, idx) => {
+                const pct = row.totalKoli > 0 ? Math.round((row.sentKoli / row.totalKoli) * 100) : 0;
+                const barangList = Array.from(row.barangSet).slice(0, 3).join(', ') + (row.barangSet.size > 3 ? ` (+${row.barangSet.size - 3} lainnya)` : '');
+                const fmtKg = (v) => Math.round(v * 10) / 10;
+
+                return `
+                <tr class="hover:bg-slate-900/70 transition">
+                    <td class="p-3.5 font-mono text-xs text-slate-400">${idx + 1}</td>
+                    <td class="p-3.5">
+                        <div class="font-bold text-white text-xs sm:text-sm">${row.name}</div>
+                        <div class="text-[10px] font-mono text-orange-300">${row.barangSet.size} Jenis Muatan</div>
+                    </td>
+                    <td class="p-3.5 text-xs text-slate-300 max-w-xs truncate" title="${Array.from(row.barangSet).join(', ')}">${barangList || '-'}</td>
+                    <td class="p-3.5 text-right font-mono">
+                        <div class="font-bold text-white">${row.totalKoli} Koli</div>
+                        <div class="text-[11px] text-slate-400">${fmtKg(row.totalKg)} Kg</div>
+                    </td>
+                    <td class="p-3.5 text-right font-mono">
+                        <div class="font-bold text-cyber-lime">${row.sentKoli} Koli</div>
+                        <div class="text-[11px] text-emerald-300/80">${fmtKg(row.sentKg)} Kg</div>
+                    </td>
+                    <td class="p-3.5 text-right font-mono">
+                        <div class="font-bold ${row.pendingKoli > 0 ? 'text-cyber-danger' : 'text-slate-500'}">${row.pendingKoli} Koli</div>
+                        <div class="text-[11px] ${row.pendingKoli > 0 ? 'text-rose-300/80' : 'text-slate-600'}">${fmtKg(row.pendingKg)} Kg</div>
+                    </td>
+                    <td class="p-3.5 text-center">
+                        <div class="w-24 mx-auto bg-slate-800 rounded-full h-2 overflow-hidden mb-1">
+                            <div class="h-full ${pct === 100 ? 'bg-cyber-lime' : 'korpasgat-jingga-gradient'}" style="width: ${pct}%"></div>
+                        </div>
+                        <span class="font-mono text-[10px] font-bold ${pct === 100 ? 'text-cyber-lime' : 'text-orange-300'}">${pct}%</span>
+                    </td>
+                </tr>`;
+            }).join('');
+        }
+
+        function exportRecapUnitCSV() {
+            const reports = getAllReports();
+            const groupMap = {};
+            reports.forEach(rep => {
+                (rep.items || []).forEach(it => {
+                    const keyName = recapGroupingMode === 'SATUAN'
+                        ? (it.tujuan || rep.ruteKe || 'TIDAK DITENTUKAN').trim()
+                        : (rep.ruteKe || 'TIDAK DITENTUKAN').trim();
+                    const jml = parseInt(it.jumlahSatuan, 10) || 0;
+                    const brt = parseFloat(it.beratSatuan) || 0;
+                    const terk = Math.min(jml, Math.max(0, parseInt(it.terangkut, 10) || 0));
+                    const sisa = Math.max(0, jml - terk);
+
+                    if (!groupMap[keyName]) {
+                        groupMap[keyName] = { totalKoli: 0, totalKg: 0, sentKoli: 0, sentKg: 0, pendingKoli: 0, pendingKg: 0 };
+                    }
+                    groupMap[keyName].totalKoli += jml;
+                    groupMap[keyName].totalKg += jml * brt;
+                    groupMap[keyName].sentKoli += terk;
+                    groupMap[keyName].sentKg += terk * brt;
+                    groupMap[keyName].pendingKoli += sisa;
+                    groupMap[keyName].pendingKg += sisa * brt;
+                });
+            });
+
+            const headerLabel = recapGroupingMode === 'SATUAN' ? 'Satuan_Penerima' : 'Lanud_Hub_Tujuan';
+            const lines = [`${headerLabel},Total_Manifest_Koli,Total_Manifest_Kg,Terkirim_Koli,Terkirim_Kg,Belum_Terkirim_Koli,Belum_Terkirim_Kg`];
+            Object.entries(groupMap).forEach(([name, st]) => {
+                const fmt = (v) => Math.round(v * 10) / 10;
+                lines.push([`"${name}"`, st.totalKoli, fmt(st.totalKg), st.sentKoli, fmt(st.sentKg), st.pendingKoli, fmt(st.pendingKg)].join(','));
+            });
+
+            const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `REKAP-PER-${recapGroupingMode}-KORPASGAT_${new Date().toISOString().slice(0, 10)}.csv`;
+            a.click();
+            showToast(`File CSV Rekap per ${recapGroupingMode} berhasil diunduh!`, 'lime');
+        }
+
+        async function markPendingItemAsSent(reportId, itemIndex) {
+            if (!isCloudReady || !currentUser) return;
+            const rep = cloudReports.find(r => r.id === reportId);
+            if (!rep || !rep.items[itemIndex]) return;
+
+            const updatedItems = rep.items.map((it, idx) => {
+                if (idx === itemIndex) {
+                    return {
+                        ...it,
+                        terangkut: it.jumlahSatuan,
+                        tidakTerangkut: 0
+                    };
+                }
+                return it;
+            });
+
+            try {
+                const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'logistics_reports', String(reportId));
+                await setDoc(docRef, { ...rep, items: updatedItems });
+                showToast('Status item diperbarui menjadi TERKIRIM 100% di Cloud!', 'lime');
+            } catch (err) {
+                console.error('Gagal memperbarui status:', err);
+                showToast('Gagal memperbarui status item.', 'danger');
+            }
+        }
+
+        async function deleteReportById(reportId) {
+            if (!isCloudReady || !currentUser) return;
+            try {
+                const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'logistics_reports', String(reportId));
+                await deleteDoc(docRef);
+                showToast('Laporan dihapus dari database online.', 'amber');
+            } catch (err) {
+                console.error('Gagal menghapus laporan:', err);
+                showToast('Gagal menghapus laporan.', 'danger');
+            }
+        }
+
+        function exportSentCSV() {
+            const reports = getAllReports();
+            const lines = ['Tanggal,Kode,Moda,Armada_Flight,Asal,Tujuan_Satuan,Nama_Barang,Terangkut_Koli,Berat_Satuan_Kg,Total_Berat_Kg'];
+            reports.forEach(rep => {
+                (rep.items || []).forEach(it => {
+                    if ((it.terangkut || 0) > 0) {
+                        lines.push([
+                            rep.tglKirim, rep.code, rep.moda, `"${rep.nomorArmada}"`, `"${rep.ruteDari}"`,
+                            `"${it.tujuan || rep.ruteKe}"`, `"${it.namaBarang}"`, it.terangkut, it.beratSatuan,
+                            Math.round(it.terangkut * it.beratSatuan * 10) / 10
+                        ].join(','));
+                    }
+                });
+            });
+            const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `REKAP-TERKIRIM-KORPASGAT_${new Date().toISOString().slice(0, 10)}.csv`;
+            a.click();
+            showToast('File CSV Rekap Terkirim berhasil diunduh!', 'lime');
+        }
+
+        async function resetToSampleData() {
+            if (!isCloudReady || !currentUser) return;
+            const today = new Date().toISOString().slice(0, 10);
+            const samples = [
+                {
+                    id: Date.now() + 1,
+                    code: 'CRG-8101',
+                    moda: 'UDARA',
+                    tglKirim: today,
+                    nomorArmada: 'C-130J-30 SUPER HERCULES (A-1339)',
+                    ruteDari: 'LANUD HALIM PERDANAKUSUMA (HLP - Jakarta)',
+                    ruteKe: 'LANUD MANUHUA (BIK - Biak)',
+                    keterangan: 'Dukungan bekal alpalsus Yonko 468 & Denmatra 3 Kopasgat.',
+                    items: [
+                        { namaBarang: 'IPP Set Hitam & Helm Taktis', tujuan: 'Yonko 468 Kopasgat (Manuhua, Biak)', jumlahSatuan: 40, beratSatuan: 14, terangkut: 35, tidakTerangkut: 5 },
+                        { namaBarang: 'Parasut MC1-1C & Perlengkapan Terjun', tujuan: 'Denmatra 3 Kopasgat (Biak / Papua)', jumlahSatuan: 15, beratSatuan: 22, terangkut: 15, tidakTerangkut: 0 }
+                    ]
+                },
+                {
+                    id: Date.now() + 2,
+                    code: 'CRG-8102',
+                    moda: 'DARAT',
+                    tglKirim: today,
+                    nomorArmada: 'TRUK REO / M35 CARGO KORPASGAT',
+                    ruteDari: 'GUPUS BEKANG / LOGISTIK KORPASGAT (SULAIMAN)',
+                    ruteKe: 'LANUD HALIM PERDANAKUSUMA (HLP - Jakarta)',
+                    keterangan: 'Pergeseran logistik PHH Set via konvoi darat.',
+                    items: [
+                        { namaBarang: 'PHH Set & Tameng Dalmas', tujuan: 'Yonko 461 Kopasgat (Halim, Jakarta)', jumlahSatuan: 30, beratSatuan: 12, terangkut: 30, tidakTerangkut: 0 }
+                    ]
+                }
+            ];
+
+            for (const s of samples) {
+                await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'logistics_reports', String(s.id)), s);
+            }
+            showToast('Data contoh Gupus Korpasgat berhasil dimuat ke Cloud!', 'cyan');
+        }
+
+        function exportDatabaseJSON() {
+            const data = { satuanList, reports: getAllReports() };
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `BACKUP-LOGISTIC-GUPUS-KORPASGAT_${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            showToast('Backup database JSON berhasil diunduh.', 'cyan');
+        }
+
+        function importDatabaseJSON(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = async (e) => {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (Array.isArray(parsed.satuanList)) {
+                        satuanList = parsed.satuanList;
+                        await saveSatuanListToCloud();
+                    }
+                    if (Array.isArray(parsed.reports) && isCloudReady) {
+                        for (const r of parsed.reports) {
+                            await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'logistics_reports', String(r.id)), r);
+                        }
+                    }
+                    renderCargoItems();
+                    showToast('Data backup berhasil di-restore ke Cloud Online!', 'lime');
+                } catch (err) {
+                    showToast('File JSON tidak valid.', 'danger');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function openSatuanManagerModal() {
+            document.getElementById('satuanManagerModal').classList.remove('hidden');
+            renderSatuanModalList();
+        }
+
+        function closeSatuanManagerModal() {
+            document.getElementById('satuanManagerModal').classList.add('hidden');
+        }
+
+        async function saveSatuanListToCloud() {
+            if (!isCloudReady || !currentUser) return;
+            try {
+                const satuanDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'korpasgat_config', 'satuan_master');
+                await setDoc(satuanDocRef, { units: satuanList, updatedAt: Date.now() });
+            } catch (err) {
+                console.error('Gagal menyimpan daftar satuan ke Cloud:', err);
+            }
+        }
+
+        function renderSatuanModalList() {
+            const container = document.getElementById('satuanModalListContainer');
+            if (!container) return;
+            const q = (document.getElementById('searchModalSatuan')?.value || '').toLowerCase().trim();
+            const filtered = satuanList
+                .map((s, idx) => ({ ...s, idx }))
+                .filter(s => s.nama.toLowerCase().includes(q) || s.wilayah.toLowerCase().includes(q));
+
+            container.innerHTML = filtered.map(s => `
+                <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-xs">
+                    <div>
+                        <span class="text-[10px] font-mono text-orange-400 block">${s.wilayah}</span>
+                        <span class="font-semibold text-white">${s.nama}</span>
+                    </div>
+                    <button type="button" onclick="deleteSatuanFromList(${s.idx})" class="text-slate-500 hover:text-rose-400 p-1">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        async function addNewSatuanToList() {
+            const wilayah = document.getElementById('newSatuanWilayah').value;
+            const nama = document.getElementById('newSatuanNama').value.trim();
+            if (!nama) {
+                showToast('Masukkan nama satuan baru terlebih dahulu.', 'danger');
+                return;
+            }
+            satuanList.unshift({ wilayah, nama });
+            document.getElementById('newSatuanNama').value = '';
+            await saveSatuanListToCloud();
+            renderSatuanModalList();
+            renderCargoItems();
+            showToast(`Satuan "${nama}" ditambahkan ke daftar online!`, 'lime');
+        }
+
+        async function deleteSatuanFromList(idx) {
+            satuanList.splice(idx, 1);
+            await saveSatuanListToCloud();
+            renderSatuanModalList();
+            renderCargoItems();
+        }
+
+        async function resetDefaultSatuanList() {
+            satuanList = [...DEFAULT_KORPASGAT_UNITS];
+            await saveSatuanListToCloud();
+            renderSatuanModalList();
+            renderCargoItems();
+            showToast('Daftar satuan dikembalikan ke standar Korpasgat.', 'cyan');
+        }
+
+        function syncSatuanFromRemote() {
+            renderSatuanModalList();
+            renderCargoItems();
+            showToast('Daftar satuan tersinkronisasi dengan database Cloud.', 'lime');
+        }
+
+        async function downloadReportPNG() {
+            const captureEl = document.getElementById('reportCaptureArea');
+            const btn = document.getElementById('btnDownloadPNG');
+            if (!captureEl || !btn) return;
+            const origHTML = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Rendering...';
+            btn.disabled = true;
+
+            try {
+                const canvas = await html2canvas(captureEl, {
+                    backgroundColor: '#05070e',
+                    scale: 2,
+                    useCORS: true
+                });
+                const link = document.createElement('a');
+                const code = document.getElementById('prevReportId').textContent.replace('#', '');
+                link.download = `GUPUS-KORPASGAT-${code}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+                showToast('Kartu laporan PNG berhasil diunduh!', 'lime');
+            } catch (err) {
+                console.error(err);
+                showToast('Gagal mengunduh gambar PNG.', 'danger');
+            } finally {
+                btn.innerHTML = origHTML;
+                btn.disabled = false;
+            }
+        }
+
+        function copyWhatsAppText() {
+            const tgl = formatTanggalIndo(document.getElementById('tglKirim').value);
+            const nomor = document.getElementById('nomorArmada').value.toUpperCase();
+            const dari = document.getElementById('ruteDari').value.toUpperCase();
+            const ke = document.getElementById('ruteKe').value.toUpperCase();
+            const ket = document.getElementById('keterangan').value.trim();
+
+            let totalBerat = 0;
+            let totalTerk = 0;
+            let totalTdk = 0;
+
+            const itemLines = cargoItems.map((it, idx) => {
+                const subW = Math.round(it.jumlahSatuan * it.beratSatuan * 10) / 10;
+                totalBerat += subW;
+                totalTerk += it.terangkut;
+                totalTdk += it.tidakTerangkut;
+                return `${idx + 1}. *${it.namaBarang || '-'}*\n   • Tujuan: ${it.tujuan || ke}\n   • Jumlah: ${it.jumlahSatuan} Koli (${subW} Kg)\n   • Status: ✅ ${it.terangkut} Terangkut | ❌ ${it.tidakTerangkut} Sisa`;
+            }).join('\n');
+
+            const msg = `*LAPORAN LIVE LOGISTIC GUPUS KORPASGAT*\n` +
+                `━━━━━━━━━━━━━━━━━━━━\n` +
+                `📅 *Tanggal:* ${tgl}\n` +
+                `🚁 *Moda / Armada:* ${currentModa} (${nomor})\n` +
+                `📍 *Rute:* ${dari} ➔ ${ke}\n` +
+                `━━━━━━━━━━━━━━━━━━━━\n` +
+                `📦 *RINCIAN MUATAN:*\n${itemLines}\n` +
+                `━━━━━━━━━━━━━━━━━━━━\n` +
+                `⚖️ *Total Berat:* ${Math.round(totalBerat * 10) / 10} Kg\n` +
+                `✅ *Total Terangkut:* ${totalTerk} Koli\n` +
+                `⚠️ *Belum Terkirim:* ${totalTdk} Koli\n` +
+                `📝 *Keterangan:* ${ket || '-'}`;
+
+            const ta = document.createElement('textarea');
+            ta.value = msg;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+
+            showToast('Format laporan WhatsApp disalin ke clipboard!', 'lime');
+        }
+
+        function resetForm() {
+            document.getElementById('tglKirim').value = new Date().toISOString().slice(0, 10);
+            document.getElementById('keterangan').value = '';
+            initDefaultCargoItems();
+            showToast('Form input di-reset.', 'cyan');
+        }
+
+        function showToast(message, type = 'cyan') {
+            const container = document.getElementById('toastContainer');
+            if (!container) return;
+            const colors = {
+                cyan: 'border-orange-400 bg-slate-950/95 text-orange-300',
+                lime: 'border-emerald-400 bg-slate-950/95 text-cyber-lime',
+                amber: 'border-amber-400 bg-slate-950/95 text-amber-300',
+                danger: 'border-rose-500 bg-slate-950/95 text-cyber-danger'
+            };
+            const toast = document.createElement('div');
+            toast.className = `pointer-events-auto px-4 py-2.5 rounded-xl border ${colors[type] || colors.cyan} shadow-xl font-mono text-xs flex items-center gap-2 transition-all duration-300`;
+            toast.innerHTML = `<i class="fa-solid fa-circle-info"></i> <span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const tglInput = document.getElementById('tglKirim');
+            if (tglInput && !tglInput.value) {
+                tglInput.value = new Date().toISOString().slice(0, 10);
+            }
+            document.getElementById('prevReportId').textContent = `#CRG-${Math.floor(1000 + Math.random() * 9000)}`;
+            initDefaultCargoItems();
+            updateLivePreview();
+            initCloudDatabase();
+        });
+
+        window.switchMainTab = switchMainTab;
+        window.setTransportMode = setTransportMode;
+        window.showArmadaComboDropdown = showArmadaComboDropdown;
+        window.filterArmadaComboList = filterArmadaComboList;
+        window.selectArmadaCombo = selectArmadaCombo;
+        window.showLanudComboDropdown = showLanudComboDropdown;
+        window.filterLanudComboList = filterLanudComboList;
+        window.selectLanudCombo = selectLanudCombo;
+        window.addCargoItem = addCargoItem;
+        window.removeCargoItem = removeCargoItem;
+        window.updateCargoItemField = updateCargoItemField;
+        window.showSatuanComboDropdown = showSatuanComboDropdown;
+        window.filterSatuanComboList = filterSatuanComboList;
+        window.selectSatuanCombo = selectSatuanCombo;
+        window.openSatuanManagerModal = openSatuanManagerModal;
+        window.closeSatuanManagerModal = closeSatuanManagerModal;
+        window.renderSatuanModalList = renderSatuanModalList;
+        window.addNewSatuanToList = addNewSatuanToList;
+        window.deleteSatuanFromList = deleteSatuanFromList;
+        window.resetDefaultSatuanList = resetDefaultSatuanList;
+        window.syncSatuanFromRemote = syncSatuanFromRemote;
+        window.updateLivePreview = updateLivePreview;
+        window.saveReportToDatabase = saveReportToDatabase;
+        window.closeDuplicateConfirmModal = closeDuplicateConfirmModal;
+        window.confirmSaveDuplicateReport = confirmSaveDuplicateReport;
+        window.downloadReportPNG = downloadReportPNG;
+        window.copyWhatsAppText = copyWhatsAppText;
+        window.renderSentRecapTab = renderSentRecapTab;
+        window.renderPendingRecapTab = renderPendingRecapTab;
+        window.renderUnitAndDestRecapTab = renderUnitAndDestRecapTab;
+        window.setRecapGroupingMode = setRecapGroupingMode;
+        window.exportRecapUnitCSV = exportRecapUnitCSV;
+        window.openEditLoadingModal = openEditLoadingModal;
+        window.closeEditLoadingModal = closeEditLoadingModal;
+        window.syncEditLoadingInputs = syncEditLoadingInputs;
+        window.saveEditedLoadingStatus = saveEditedLoadingStatus;
+        window.markPendingItemAsSent = markPendingItemAsSent;
+        window.deleteReportById = deleteReportById;
+        window.exportSentCSV = exportSentCSV;
+        window.resetToSampleData = resetToSampleData;
+        window.exportDatabaseJSON = exportDatabaseJSON;
+        window.importDatabaseJSON = importDatabaseJSON;
+        window.resetForm = resetForm;
+    </script>
+</body>
+</html>
