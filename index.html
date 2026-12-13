@@ -3,6 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ff6a00">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Logistic Korpasgat">
     <title>LOGISTIC GUPUS KORPASGAT — Live Dispatch & Rekap</title>
 
     <!-- Tailwind CSS -->
@@ -174,11 +178,11 @@
                             </span>
                         </div>
                         <p class="text-[11px] text-orange-200/80 font-mono tracking-wide">KOMANDO PASUKAN GERAK CEPAT • REAL-TIME DISPATCH</p>
-                    </div>
-                </div>
-
-                <!-- Quick Backup on Mobile -->
+                <!-- Quick Backup & Install on Mobile -->
                 <div class="flex xl:hidden items-center gap-1.5">
+                    <button type="button" onclick="triggerInstallApp()" title="Instal Aplikasi di HP" class="px-2.5 py-1.5 rounded-lg korpasgat-jingga-gradient border border-orange-300/60 text-white text-[11px] font-orbitron font-bold shadow-[0_0_12px_rgba(255,106,0,0.45)] flex items-center gap-1.5">
+                        <i class="fa-solid fa-mobile-screen-button"></i> Instal App
+                    </button>
                     <button type="button" onclick="exportDatabaseJSON()" title="Backup JSON" class="p-2 rounded-lg bg-slate-900 border border-orange-500/40 text-orange-300 text-xs">
                         <i class="fa-solid fa-database"></i>
                     </button>
@@ -212,6 +216,9 @@
 
             <!-- Desktop Utility Actions -->
             <div class="hidden xl:flex items-center gap-2">
+                <button type="button" onclick="triggerInstallApp()" title="Instal Aplikasi di HP / Perangkat" class="px-3 py-1.5 rounded-lg korpasgat-jingga-gradient hover:brightness-110 border border-orange-300/60 text-white text-xs font-orbitron font-bold shadow-[0_0_14px_rgba(255,106,0,0.4)] transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-mobile-screen-button"></i> Instal App
+                </button>
                 <button type="button" onclick="exportDatabaseJSON()" title="Ekspor Backup JSON" class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-orange-500/40 text-orange-300 text-xs font-mono transition flex items-center gap-1.5">
                     <i class="fa-solid fa-file-export"></i> Backup
                 </button>
@@ -779,6 +786,58 @@
                 </div>
 
                 <div id="satuanModalListContainer" class="space-y-1.5 max-h-72 overflow-y-auto pr-1"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL PANDUAN INSTALASI APLIKASI DI HP (ANDROID & IPHONE)             -->
+    <!-- ===================================================================== -->
+    <div id="installAppGuideModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-cyber-card border-2 border-orange-500 rounded-2xl max-w-md w-full p-5 shadow-[0_0_40px_rgba(255,106,0,0.4)] space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl korpasgat-jingga-gradient flex items-center justify-center text-white shadow">
+                        <i class="fa-solid fa-mobile-screen-button text-base"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-orbitron font-black text-sm sm:text-base text-orange-400">INSTAL DI LAYAR UTAMA HP</h3>
+                        <p class="text-[11px] font-mono text-slate-400">Akses Cepat Layaknya Aplikasi Native</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeInstallAppModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-rose-600 text-slate-300 hover:text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="space-y-3 text-xs text-slate-200">
+                <div class="p-3 rounded-xl bg-slate-950/90 border border-orange-500/30 space-y-1.5">
+                    <div class="font-orbitron font-bold text-orange-300 flex items-center gap-1.5">
+                        <i class="fa-brands fa-android text-emerald-400"></i> ANDROID (GOOGLE CHROME)
+                    </div>
+                    <ol class="list-decimal list-inside space-y-1 text-slate-300 leading-relaxed">
+                        <li>Ketuk ikon <strong class="text-white">Titik Tiga (⋮)</strong> di pojok kanan atas browser Chrome.</li>
+                        <li>Pilih menu <strong class="text-orange-300">"Instal aplikasi"</strong> atau <strong class="text-orange-300">"Tambahkan ke layar utama"</strong>.</li>
+                        <li>Ketuk <strong class="text-white">Instal</strong> — ikon <span class="text-orange-300 font-semibold">Logistic Korpasgat</span> akan muncul di layar utama HP Anda.</li>
+                    </ol>
+                </div>
+
+                <div class="p-3 rounded-xl bg-slate-950/90 border border-cyan-500/30 space-y-1.5">
+                    <div class="font-orbitron font-bold text-cyan-300 flex items-center gap-1.5">
+                        <i class="fa-brands fa-apple text-white"></i> IPHONE / IPAD (SAFARI)
+                    </div>
+                    <ol class="list-decimal list-inside space-y-1 text-slate-300 leading-relaxed">
+                        <li>Ketuk ikon <strong class="text-white">Bagikan / Share (<i class="fa-solid fa-arrow-up-from-bracket text-cyan-300"></i>)</strong> di bagian bawah layar Safari.</li>
+                        <li>Gulir ke bawah dan pilih <strong class="text-cyan-300">"Tambah ke Layar Utama"</strong> (Add to Home Screen).</li>
+                        <li>Ketuk <strong class="text-white">Tambah (Add)</strong> di pojok kanan atas.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="flex justify-end pt-1">
+                <button type="button" onclick="closeInstallAppModal()" class="px-4 py-2 rounded-xl korpasgat-jingga-gradient text-white font-orbitron font-bold text-xs shadow">
+                    Mengerti
+                </button>
             </div>
         </div>
     </div>
@@ -2392,7 +2451,70 @@
             }, 3200);
         }
 
+        let deferredInstallPrompt = null;
+
+        function setupDynamicPWAManifest() {
+            try {
+                const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ff5500"/><stop offset="100%" stop-color="#ffaa00"/></linearGradient></defs><rect width="512" height="512" rx="110" fill="url(#g)"/><path d="M416 144L96 272l112 40 160-120-128 144v80l56-56 72 24z" fill="#ffffff"/></svg>`;
+                const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+
+                const appleIcon = document.createElement('link');
+                appleIcon.rel = 'apple-touch-icon';
+                appleIcon.href = iconUrl;
+                document.head.appendChild(appleIcon);
+
+                const manifestObj = {
+                    name: 'LOGISTIC GUPUS KORPASGAT',
+                    short_name: 'Logistic Korpasgat',
+                    description: 'Laporan Live Kargo & Logistik Gupus Korpasgat',
+                    start_url: window.location.href,
+                    display: 'standalone',
+                    background_color: '#07090f',
+                    theme_color: '#ff6a00',
+                    icons: [
+                        { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+                        { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+                    ]
+                };
+                const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+                const manifestLink = document.createElement('link');
+                manifestLink.rel = 'manifest';
+                manifestLink.href = URL.createObjectURL(blob);
+                document.head.appendChild(manifestLink);
+            } catch (e) {
+                console.warn('Manifest PWA dinamis dilewati:', e);
+            }
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+        });
+
+        window.addEventListener('appinstalled', () => {
+            deferredInstallPrompt = null;
+            showToast('Aplikasi Logistic Gupus Korpasgat berhasil diinstal di perangkat!', 'lime');
+        });
+
+        async function triggerInstallApp() {
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                const { outcome } = await deferredInstallPrompt.userChoice;
+                if (outcome === 'accepted') {
+                    showToast('Memasang aplikasi ke layar utama...', 'lime');
+                }
+                deferredInstallPrompt = null;
+            } else {
+                document.getElementById('installAppGuideModal')?.classList.remove('hidden');
+            }
+        }
+
+        function closeInstallAppModal() {
+            document.getElementById('installAppGuideModal')?.classList.add('hidden');
+        }
+
         window.addEventListener('DOMContentLoaded', () => {
+            setupDynamicPWAManifest();
             const tglInput = document.getElementById('tglKirim');
             if (tglInput && !tglInput.value) {
                 tglInput.value = new Date().toISOString().slice(0, 10);
@@ -2403,6 +2525,8 @@
             initCloudDatabase();
         });
 
+        window.triggerInstallApp = triggerInstallApp;
+        window.closeInstallAppModal = closeInstallAppModal;
         window.switchMainTab = switchMainTab;
         window.setTransportMode = setTransportMode;
         window.showArmadaComboDropdown = showArmadaComboDropdown;
