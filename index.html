@@ -187,6 +187,9 @@
 
                 <!-- Quick Backup & Install on Mobile -->
                 <div class="flex xl:hidden items-center gap-1 shrink-0">
+                    <button type="button" onclick="openCloudConfigModal()" title="Pengaturan Server Online" class="p-1.5 rounded-lg bg-slate-900 border border-cyan-500/50 text-cyan-300 text-xs">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                    </button>
                     <button type="button" onclick="triggerInstallApp()" title="Instal Aplikasi di HP" class="px-2 py-1.5 rounded-lg korpasgat-jingga-gradient border border-orange-300/60 text-white text-[10px] font-orbitron font-bold shadow-[0_0_12px_rgba(255,106,0,0.45)] flex items-center gap-1">
                         <i class="fa-solid fa-mobile-screen-button"></i> Instal
                     </button>
@@ -223,6 +226,9 @@
 
             <!-- Desktop Utility Actions -->
             <div class="hidden xl:flex items-center gap-2">
+                <button type="button" onclick="openCloudConfigModal()" title="Pengaturan Server Online (Google Sheet / Cloud)" class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-cyan-500/50 text-cyan-300 text-xs font-mono transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-cloud-arrow-up"></i> Server Online
+                </button>
                 <button type="button" onclick="triggerInstallApp()" title="Instal Aplikasi di HP / Perangkat" class="px-3 py-1.5 rounded-lg korpasgat-jingga-gradient hover:brightness-110 border border-orange-300/60 text-white text-xs font-orbitron font-bold shadow-[0_0_14px_rgba(255,106,0,0.4)] transition flex items-center gap-1.5">
                     <i class="fa-solid fa-mobile-screen-button"></i> Instal App
                 </button>
@@ -860,7 +866,140 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- JAVASCRIPT APPLICATION LOGIC + CLOUD FIRESTORE REAL-TIME              -->
+    <!-- MODAL KONFIGURASI SERVER ONLINE (GOOGLE APPS SCRIPT / GITHUB PAGES)    -->
+    <!-- ===================================================================== -->
+    <div id="cloudConfigModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-cyber-card border-2 border-cyan-500 rounded-2xl max-w-xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-[0_0_40px_rgba(0,243,255,0.35)]">
+            <div class="p-4 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
+                <div>
+                    <h3 class="font-orbitron font-black text-sm sm:text-base text-cyan-300 flex items-center gap-2">
+                        <i class="fa-solid fa-cloud-arrow-up"></i> KONEKSI SERVER ONLINE MULTI-USER
+                    </h3>
+                    <p class="text-[11px] font-mono text-slate-400">Untuk GitHub Pages & Penggunaan Banyak HP Bersamaan</p>
+                </div>
+                <button type="button" onclick="closeCloudConfigModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-rose-600 text-slate-300 hover:text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-4 space-y-4 overflow-y-auto flex-1 text-xs">
+                <div class="p-3 rounded-xl bg-cyan-950/30 border border-cyan-500/40 text-slate-200 leading-relaxed">
+                    Karena aplikasi dijalankan di <strong class="text-cyan-300">GitHub Pages</strong>, tempelkan <strong class="text-orange-300">URL Web App Google Apps Script</strong> di bawah ini agar seluruh anggota tim dapat menyimpan, mengedit, dan melihat rekap laporan secara online real-time.
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-mono uppercase text-orange-300 font-bold mb-1">URL Web App Google Apps Script *</label>
+                    <div class="flex gap-2">
+                        <input type="url" id="inpGasWebAppUrl" placeholder="https://script.google.com/macros/s/...../exec" class="cyber-input flex-1 rounded-xl px-3 py-2 text-xs font-mono">
+                        <button type="button" onclick="saveGasWebAppUrl()" class="px-4 py-2 rounded-xl korpasgat-jingga-gradient text-white font-orbitron font-bold text-xs shrink-0">
+                            Simpan URL
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-950 p-3 rounded-xl border border-slate-800">
+                    <div>
+                        <span class="text-[10px] font-mono text-slate-400 block">STATUS KONEKSI SAAT INI:</span>
+                        <span id="modalCloudConnDetail" class="font-mono font-bold text-amber-400">Mode Offline Lokal (Siap Dihubungkan)</span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <a href="https://docs.google.com/spreadsheets/d/1m1lX2e93bqiIHuPMum5ySH3zyxiiIb0kjZt6YvNgDtc/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-400 text-cyber-lime font-orbitron font-bold text-[11px] hover:bg-emerald-500/30 transition flex items-center gap-1">
+                            <i class="fa-solid fa-table"></i> Buka Spreadsheet
+                        </a>
+                        <button type="button" onclick="pushAllLocalToGasCloud()" class="px-3 py-1.5 rounded-lg korpasgat-jingga-gradient text-white font-orbitron font-bold text-[11px] shadow hover:brightness-110 transition">
+                            <i class="fa-solid fa-cloud-arrow-up mr-1"></i> Kirim Semua ke Sheet
+                        </button>
+                        <button type="button" onclick="pullFromGasCloud(true)" class="px-3 py-1.5 rounded-lg bg-cyan-500/20 border border-cyan-400 text-cyan-300 font-orbitron font-bold text-[11px]">
+                            <i class="fa-solid fa-rotate mr-1"></i> Tarik Data Online
+                        </button>
+                    </div>
+                </div>
+
+                <div class="p-3 rounded-xl bg-amber-950/35 border border-amber-500/40 text-[11px] text-amber-200 space-y-1">
+                    <div class="font-bold text-amber-300"><i class="fa-solid fa-circle-info mr-1"></i> LANGKAH WAJIB AGAR DATA MUNCUL DI SHEET1:</div>
+                    <ol class="list-decimal list-inside space-y-0.5 text-slate-300">
+                        <li>Buka tab <strong>Project tak berjudul - Editor Project</strong> (Apps Script) di browser Anda.</li>
+                        <li>Hapus kode lama, tempel kode di bawah ini, lalu tekan <strong>Simpan (Ctrl+S)</strong>.</li>
+                        <li>Klik <strong>Terapkan (Deploy) &gt; Kelola deployment &gt; Edit (ikon pensil) &gt; Versi baru &gt; Terapkan</strong> (Akses: <em>Siapa saja / Anyone</em>).</li>
+                    </ol>
+                </div>
+
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="font-orbitron font-bold text-orange-300 text-[11px]">KODE GOOGLE APPS SCRIPT (MENULIS KE SHEET1):</span>
+                        <button type="button" onclick="copyGasAppsScriptCode()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-cyan-300 font-mono text-[10px]">
+                            <i class="fa-solid fa-copy mr-1"></i> Salin Kode Script
+                        </button>
+                    </div>
+                    <pre id="gasScriptCodeBlock" class="p-3 rounded-xl bg-slate-950 border border-slate-800 text-[10px] font-mono text-emerald-300 overflow-x-auto max-h-44 leading-relaxed">var SPREADSHEET_ID = "1m1lX2e93bqiIHuPMum5ySH3zyxiiIb0kjZt6YvNgDtc";
+
+function getTargetSheet() {
+  var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  var sheet = ss.getSheetByName("Sheet1") || ss.getSheets()[0];
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(["ID", "KODE", "TGL_KIRIM", "MODA_ARMADA", "RUTE_DARI", "RUTE_KE", "RINCIAN_BARANG_SATUAN", "KETERANGAN", "JSON_PAYLOAD", "UPDATED_AT"]);
+  }
+  return sheet;
+}
+
+function doGet(e) {
+  var sheet = getTargetSheet();
+  var rows = sheet.getDataRange().getValues();
+  var reports = [];
+  for (var i = 1; i &lt; rows.length; i++) {
+    if (rows[i][8]) {
+      try { reports.push(JSON.parse(rows[i][8])); } catch (err) {}
+    }
+  }
+  return ContentService.createTextOutput(JSON.stringify({ status: "OK", reports: reports }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  var raw = (e &amp;&amp; e.postData &amp;&amp; e.postData.contents) ? e.postData.contents : "{}";
+  var data = JSON.parse(raw);
+  var sheet = getTargetSheet();
+  var rows = sheet.getDataRange().getValues();
+  var targetId = String(data.id || "");
+  if (data.action === "delete") {
+    for (var i = rows.length - 1; i &gt;= 1; i--) {
+      if (String(rows[i][0]) === targetId) sheet.deleteRow(i + 1);
+    }
+    return ContentService.createTextOutput(JSON.stringify({ status: "DELETED" })).setMimeType(ContentService.MimeType.JSON);
+  }
+  var rep = data.report || {};
+  var payloadStr = JSON.stringify(rep);
+  var ringkasan = (rep.items || []).map(function(it) {
+    return it.namaBarang + " -&gt; " + (it.tujuan || rep.ruteKe) + " (" + it.terangkut + "/" + it.jumlahSatuan + " Koli)";
+  }).join("; ");
+  var rowValues = [
+    targetId,
+    rep.code || "",
+    rep.tglKirim || "",
+    (rep.moda || "") + " - " + (rep.nomorArmada || ""),
+    rep.ruteDari || "",
+    rep.ruteKe || "",
+    ringkasan,
+    rep.keterangan || "",
+    payloadStr,
+    new Date().toLocaleString("id-ID")
+  ];
+  for (var j = 1; j &lt; rows.length; j++) {
+    if (String(rows[j][0]) === targetId) {
+      sheet.getRange(j + 1, 1, 1, rowValues.length).setValues([rowValues]);
+      return ContentService.createTextOutput(JSON.stringify({ status: "UPDATED" })).setMimeType(ContentService.MimeType.JSON);
+    }
+  }
+  sheet.appendRow(rowValues);
+  return ContentService.createTextOutput(JSON.stringify({ status: "APPENDED" })).setMimeType(ContentService.MimeType.JSON);
+}</pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT APPLICATION LOGIC + HYBRID CLOUD (FIREBASE / GAS / LOCAL)  -->
     <!-- ===================================================================== -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
@@ -1004,76 +1143,255 @@
         ];
 
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'logistic-gupus-korpasgat-v1';
+        const STORAGE_KEY_REPORTS = 'gupus_korpasgat_reports_cache_v1';
+        const STORAGE_KEY_SATUAN = 'gupus_korpasgat_satuan_cache_v1';
+        const STORAGE_KEY_GAS_URL = 'gupus_korpasgat_gas_webapp_url_v2';
+        const DEFAULT_GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbwiEFu8eVmVAB7w2N92ONNmDv9y6CrirxIrEFsFDJegV3PQ3ub4eM8tn3rut_KuqbCA/exec';
+
         let db = null;
         let auth = null;
         let currentUser = null;
-        let isCloudReady = false;
+        let storageMode = 'GAS'; // 'FIREBASE' | 'GAS' | 'LOCAL'
+        let gasWebAppUrl = localStorage.getItem(STORAGE_KEY_GAS_URL) || DEFAULT_GAS_WEBAPP_URL;
         let cloudReports = [];
         let satuanList = [...DEFAULT_KORPASGAT_UNITS];
         let currentModa = 'UDARA';
         let cargoItems = [];
         let isSavingReport = false;
 
-        async function initCloudDatabase() {
+        function loadLocalCachedData() {
             try {
-                if (typeof __firebase_config === 'undefined') {
-                    console.warn('Konfigurasi Cloud tidak ditemukan.');
-                    return;
-                }
-                const firebaseConfig = JSON.parse(__firebase_config);
-                const app = initializeApp(firebaseConfig);
-                auth = getAuth(app);
-                db = getFirestore(app);
+                const cachedRep = JSON.parse(localStorage.getItem(STORAGE_KEY_REPORTS) || '[]');
+                if (Array.isArray(cachedRep)) cloudReports = cachedRep;
+                const cachedSat = JSON.parse(localStorage.getItem(STORAGE_KEY_SATUAN) || 'null');
+                if (Array.isArray(cachedSat) && cachedSat.length > 0) satuanList = cachedSat;
+            } catch (e) {
+                console.warn('Cache lokal kosong:', e);
+            }
+            updateTabBadges();
+            renderSentRecapTab();
+            renderPendingRecapTab();
+            renderUnitAndDestRecapTab();
+        }
 
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(auth);
-                }
+        function persistLocalCache() {
+            try {
+                localStorage.setItem(STORAGE_KEY_REPORTS, JSON.stringify(cloudReports));
+                localStorage.setItem(STORAGE_KEY_SATUAN, JSON.stringify(satuanList));
+            } catch (e) {}
+        }
 
-                currentUser = auth.currentUser;
-                isCloudReady = true;
-
-                const badge = document.getElementById('cloudStatusBadge');
+        function updateConnectionBadge(mode) {
+            storageMode = mode;
+            const badge = document.getElementById('cloudStatusBadge');
+            const detail = document.getElementById('modalCloudConnDetail');
+            if (mode === 'FIREBASE') {
                 if (badge) {
-                    badge.className = 'px-2 py-0.5 text-[10px] font-mono font-bold bg-emerald-500/20 text-cyber-lime border border-emerald-500/50 rounded flex items-center gap-1.5';
+                    badge.className = 'px-1.5 py-0.5 text-[9px] sm:text-[10px] font-mono font-bold bg-emerald-500/20 text-cyber-lime border border-emerald-500/50 rounded flex items-center gap-1 shrink-0';
                     badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-cyber-lime live-dot"></span> CLOUD ONLINE';
                 }
+                if (detail) detail.textContent = 'Terhubung ke Cloud Real-Time';
+            } else if (mode === 'GAS') {
+                if (badge) {
+                    badge.className = 'px-1.5 py-0.5 text-[9px] sm:text-[10px] font-mono font-bold bg-emerald-500/20 text-cyber-lime border border-emerald-500/50 rounded flex items-center gap-1 shrink-0';
+                    badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-cyber-lime live-dot"></span> SHEET ONLINE';
+                }
+                if (detail) detail.textContent = 'Terhubung ke Google Spreadsheet Online (Multi-User)';
+            } else {
+                if (badge) {
+                    badge.className = 'px-1.5 py-0.5 text-[9px] sm:text-[10px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/50 rounded flex items-center gap-1 shrink-0 cursor-pointer';
+                    badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> LOKAL (KLIK SYNC)';
+                    badge.onclick = () => openCloudConfigModal();
+                }
+                if (detail) detail.textContent = 'Tersimpan di HP/Browser ini (Klik Server Online untuk Multi-User)';
+            }
+        }
 
-                const satuanDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'korpasgat_config', 'satuan_master');
-                onSnapshot(satuanDocRef, (snap) => {
-                    if (snap.exists() && Array.isArray(snap.data().units) && snap.data().units.length > 0) {
-                        satuanList = snap.data().units;
+        async function initCloudDatabase() {
+            loadLocalCachedData();
+
+            // Prioritas Utama: Google Apps Script Web App (Logistik Gupus Korpasgat Spreadsheet)
+            if (gasWebAppUrl) {
+                updateConnectionBadge('GAS');
+                await pullFromGasCloud(false);
+                setInterval(() => pullFromGasCloud(false), 15000);
+                return;
+            }
+
+            try {
+                if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                    const firebaseConfig = JSON.parse(__firebase_config);
+                    const app = initializeApp(firebaseConfig);
+                    auth = getAuth(app);
+                    db = getFirestore(app);
+
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
                     } else {
-                        satuanList = [...DEFAULT_KORPASGAT_UNITS];
+                        await signInAnonymously(auth);
                     }
-                    renderCargoItems();
-                    renderSatuanModalList();
-                }, (err) => {
-                    console.error('Error listener satuan:', err);
-                });
 
-                const reportsColRef = collection(db, 'artifacts', appId, 'public', 'data', 'logistics_reports');
-                onSnapshot(reportsColRef, (snapshot) => {
-                    const loaded = [];
-                    snapshot.forEach((docSnap) => {
-                        loaded.push(docSnap.data());
+                    currentUser = auth.currentUser;
+                    updateConnectionBadge('FIREBASE');
+
+                    const satuanDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'korpasgat_config', 'satuan_master');
+                    onSnapshot(satuanDocRef, (snap) => {
+                        if (snap.exists() && Array.isArray(snap.data().units) && snap.data().units.length > 0) {
+                            satuanList = snap.data().units;
+                            persistLocalCache();
+                        }
+                        renderCargoItems();
+                        renderSatuanModalList();
                     });
-                    loaded.sort((a, b) => (b.id || 0) - (a.id || 0));
-                    cloudReports = loaded;
 
+                    const reportsColRef = collection(db, 'artifacts', appId, 'public', 'data', 'logistics_reports');
+                    onSnapshot(reportsColRef, (snapshot) => {
+                        const loaded = [];
+                        snapshot.forEach((docSnap) => loaded.push(docSnap.data()));
+                        loaded.sort((a, b) => (b.id || 0) - (a.id || 0));
+                        cloudReports = loaded;
+                        persistLocalCache();
+                        updateTabBadges();
+                        renderSentRecapTab();
+                        renderPendingRecapTab();
+                        renderUnitAndDestRecapTab();
+                    });
+                    return;
+                }
+            } catch (e) {
+                console.warn('Fallback ke mode GitHub Pages / Google Apps Script:', e);
+            }
+
+            if (gasWebAppUrl) {
+                updateConnectionBadge('GAS');
+                await pullFromGasCloud(false);
+                setInterval(() => pullFromGasCloud(false), 15000);
+            } else {
+                updateConnectionBadge('LOCAL');
+            }
+        }
+
+        async function pullFromGasCloud(showNotif = false) {
+            if (!gasWebAppUrl) return;
+            try {
+                const res = await fetch(gasWebAppUrl);
+                const json = await res.json();
+                if (json && json.status === 'OK' && Array.isArray(json.reports)) {
+                    json.reports.sort((a, b) => (b.id || 0) - (a.id || 0));
+                    cloudReports = json.reports;
+                    persistLocalCache();
                     updateTabBadges();
                     renderSentRecapTab();
                     renderPendingRecapTab();
                     renderUnitAndDestRecapTab();
-                }, (err) => {
-                    console.error('Error listener laporan:', err);
-                    showToast('Gagal menyinkronkan laporan online.', 'danger');
-                });
-            } catch (e) {
-                console.error('Gagal menginisialisasi Cloud Firestore:', e);
-                showToast('Gagal terhubung ke Cloud Online.', 'danger');
+                    if (showNotif) showToast(`Berhasil menarik ${cloudReports.length} laporan online!`, 'lime');
+                }
+            } catch (err) {
+                console.error('Gagal tarik data dari Google Apps Script:', err);
+                if (showNotif) showToast('Gagal menarik data dari URL Apps Script. Periksa izin deployment (Anyone).', 'danger');
             }
+        }
+
+        async function pushReportToStorage(reportObj, actionType = 'upsert') {
+            if (storageMode === 'FIREBASE' && db && currentUser) {
+                const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'logistics_reports', String(reportObj.id));
+                if (actionType === 'delete') {
+                    await deleteDoc(docRef);
+                } else {
+                    await setDoc(docRef, reportObj);
+                }
+                return;
+            }
+
+            if (actionType === 'delete') {
+                cloudReports = cloudReports.filter(r => r.id !== reportObj.id);
+            } else {
+                const idx = cloudReports.findIndex(r => r.id === reportObj.id);
+                if (idx >= 0) cloudReports[idx] = reportObj;
+                else cloudReports.unshift(reportObj);
+            }
+            persistLocalCache();
+            updateTabBadges();
+            renderSentRecapTab();
+            renderPendingRecapTab();
+            renderUnitAndDestRecapTab();
+
+            if (storageMode === 'GAS' && gasWebAppUrl) {
+                await fetch(gasWebAppUrl, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        action: actionType,
+                        id: reportObj.id,
+                        report: reportObj
+                    })
+                });
+            }
+        }
+
+        async function pushAllLocalToGasCloud() {
+            if (!gasWebAppUrl) {
+                showToast('URL Web App Apps Script belum diisi.', 'danger');
+                return;
+            }
+            if (cloudReports.length === 0) {
+                showToast('Belum ada data laporan di aplikasi untuk dikirim.', 'amber');
+                return;
+            }
+            showToast(`Mengirim ${cloudReports.length} laporan ke Google Sheet...`, 'cyan');
+            for (const rep of cloudReports) {
+                await fetch(gasWebAppUrl, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        action: 'upsert',
+                        id: rep.id,
+                        report: rep
+                    })
+                });
+            }
+            showToast(`Selesai! ${cloudReports.length} laporan dikirim ke Sheet1.`, 'lime');
+        }
+
+        function openCloudConfigModal() {
+            const inp = document.getElementById('inpGasWebAppUrl');
+            if (inp) inp.value = gasWebAppUrl;
+            updateConnectionBadge(storageMode);
+            document.getElementById('cloudConfigModal')?.classList.remove('hidden');
+        }
+
+        function closeCloudConfigModal() {
+            document.getElementById('cloudConfigModal')?.classList.add('hidden');
+        }
+
+        async function saveGasWebAppUrl() {
+            const urlVal = (document.getElementById('inpGasWebAppUrl')?.value || '').trim();
+            if (!urlVal) {
+                gasWebAppUrl = DEFAULT_GAS_WEBAPP_URL;
+                localStorage.removeItem(STORAGE_KEY_GAS_URL);
+                updateConnectionBadge('GAS');
+                showToast('Dikembalikan ke URL Server Online default Korpasgat.', 'amber');
+                await pullFromGasCloud(true);
+                return;
+            }
+            gasWebAppUrl = urlVal;
+            localStorage.setItem(STORAGE_KEY_GAS_URL, urlVal);
+            updateConnectionBadge('GAS');
+            showToast('URL Server Online disimpan! Menyinkronkan data...', 'lime');
+            await pullFromGasCloud(true);
+        }
+
+        function copyGasAppsScriptCode() {
+            const codeText = document.getElementById('gasScriptCodeBlock')?.innerText || '';
+            const ta = document.createElement('textarea');
+            ta.value = codeText;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast('Kode Google Apps Script berhasil disalin!', 'lime');
         }
 
         function getAllReports() {
@@ -1706,11 +2024,6 @@
                 return;
             }
 
-            if (!isCloudReady || !currentUser) {
-                showToast('Koneksi Cloud sedang disiapkan, coba sesaat lagi.', 'danger');
-                return;
-            }
-
             const newReport = buildCurrentReportPayload();
 
             if (!forceSave && isDuplicateReportExists(newReport)) {
@@ -1723,18 +2036,20 @@
             const origBtnHTML = saveBtn ? saveBtn.innerHTML : '';
             if (saveBtn) {
                 saveBtn.disabled = true;
-                saveBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> MENYIMPAN KE CLOUD...';
+                saveBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> MENYIMPAN LAPORAN...';
             }
 
             try {
-                const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'logistics_reports', String(newReport.id));
-                await setDoc(docRef, newReport);
+                await pushReportToStorage(newReport, 'upsert');
 
                 document.getElementById('prevReportId').textContent = `#CRG-${Math.floor(1000 + Math.random() * 9000)}`;
-                showToast('Laporan tersimpan online & tersinkronisasi untuk semua tim!', 'lime');
+                const msg = storageMode === 'LOCAL'
+                    ? 'Laporan tersimpan! (Hubungkan Server Online di menu atas agar sinkron antar-HP)'
+                    : 'Laporan tersimpan online & tersinkronisasi untuk semua tim!';
+                showToast(msg, 'lime');
             } catch (err) {
-                console.error('Gagal menyimpan laporan ke Cloud:', err);
-                showToast('Gagal menyimpan laporan ke Cloud Online.', 'danger');
+                console.error('Gagal menyimpan laporan:', err);
+                showToast('Gagal menyimpan laporan.', 'danger');
             } finally {
                 isSavingReport = false;
                 if (saveBtn) {
@@ -2039,7 +2354,7 @@
 
         async function saveEditedLoadingStatus() {
             const { reportId, itemIdx, totalQty } = editingTarget;
-            if (!isCloudReady || !currentUser || reportId === null || itemIdx === null) return;
+            if (reportId === null || itemIdx === null) return;
 
             const rep = cloudReports.find(r => r.id === reportId);
             if (!rep || !rep.items[itemIdx]) return;
@@ -2060,17 +2375,16 @@
             });
 
             try {
-                const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'logistics_reports', String(reportId));
-                await setDoc(docRef, {
+                await pushReportToStorage({
                     ...rep,
                     keterangan: newKeterangan,
                     items: updatedItems
-                });
+                }, 'upsert');
                 closeEditLoadingModal();
-                showToast('Perubahan status terangkut/sisa berhasil disimpan ke Cloud!', 'lime');
+                showToast('Perubahan status terangkut/sisa berhasil disimpan!', 'lime');
             } catch (err) {
                 console.error('Gagal menyimpan edit:', err);
-                showToast('Gagal menyimpan perubahan ke Cloud.', 'danger');
+                showToast('Gagal menyimpan perubahan.', 'danger');
             }
         }
 
@@ -2227,7 +2541,6 @@
         }
 
         async function markPendingItemAsSent(reportId, itemIndex) {
-            if (!isCloudReady || !currentUser) return;
             const rep = cloudReports.find(r => r.id === reportId);
             if (!rep || !rep.items[itemIndex]) return;
 
@@ -2243,9 +2556,8 @@
             });
 
             try {
-                const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'logistics_reports', String(reportId));
-                await setDoc(docRef, { ...rep, items: updatedItems });
-                showToast('Status item diperbarui menjadi TERKIRIM 100% di Cloud!', 'lime');
+                await pushReportToStorage({ ...rep, items: updatedItems }, 'upsert');
+                showToast('Status item diperbarui menjadi TERKIRIM 100%!', 'lime');
             } catch (err) {
                 console.error('Gagal memperbarui status:', err);
                 showToast('Gagal memperbarui status item.', 'danger');
@@ -2253,11 +2565,11 @@
         }
 
         async function deleteReportById(reportId) {
-            if (!isCloudReady || !currentUser) return;
+            const rep = cloudReports.find(r => r.id === reportId);
+            if (!rep) return;
             try {
-                const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'logistics_reports', String(reportId));
-                await deleteDoc(docRef);
-                showToast('Laporan dihapus dari database online.', 'amber');
+                await pushReportToStorage(rep, 'delete');
+                showToast('Laporan dihapus.', 'amber');
             } catch (err) {
                 console.error('Gagal menghapus laporan:', err);
                 showToast('Gagal menghapus laporan.', 'danger');
@@ -2288,7 +2600,6 @@
         }
 
         async function resetToSampleData() {
-            if (!isCloudReady || !currentUser) return;
             const today = new Date().toISOString().slice(0, 10);
             const samples = [
                 {
@@ -2321,9 +2632,9 @@
             ];
 
             for (const s of samples) {
-                await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'logistics_reports', String(s.id)), s);
+                await pushReportToStorage(s, 'upsert');
             }
-            showToast('Data contoh Gupus Korpasgat berhasil dimuat ke Cloud!', 'cyan');
+            showToast('Data contoh Gupus Korpasgat berhasil dimuat!', 'cyan');
         }
 
         function exportDatabaseJSON() {
@@ -2348,13 +2659,13 @@
                         satuanList = parsed.satuanList;
                         await saveSatuanListToCloud();
                     }
-                    if (Array.isArray(parsed.reports) && isCloudReady) {
+                    if (Array.isArray(parsed.reports)) {
                         for (const r of parsed.reports) {
-                            await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'logistics_reports', String(r.id)), r);
+                            await pushReportToStorage(r, 'upsert');
                         }
                     }
                     renderCargoItems();
-                    showToast('Data backup berhasil di-restore ke Cloud Online!', 'lime');
+                    showToast('Data backup berhasil di-restore!', 'lime');
                 } catch (err) {
                     showToast('File JSON tidak valid.', 'danger');
                 }
@@ -2372,12 +2683,14 @@
         }
 
         async function saveSatuanListToCloud() {
-            if (!isCloudReady || !currentUser) return;
-            try {
-                const satuanDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'korpasgat_config', 'satuan_master');
-                await setDoc(satuanDocRef, { units: satuanList, updatedAt: Date.now() });
-            } catch (err) {
-                console.error('Gagal menyimpan daftar satuan ke Cloud:', err);
+            persistLocalCache();
+            if (storageMode === 'FIREBASE' && db && currentUser) {
+                try {
+                    const satuanDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'korpasgat_config', 'satuan_master');
+                    await setDoc(satuanDocRef, { units: satuanList, updatedAt: Date.now() });
+                } catch (err) {
+                    console.error('Gagal menyimpan daftar satuan ke Cloud:', err);
+                }
             }
         }
 
@@ -2604,11 +2917,17 @@
                 tglInput.value = new Date().toISOString().slice(0, 10);
             }
             document.getElementById('prevReportId').textContent = `#CRG-${Math.floor(1000 + Math.random() * 9000)}`;
+            tglInput?.addEventListener('change', updateLivePreview);
             initDefaultCargoItems();
-            updateLivePreview();
             initCloudDatabase();
         });
 
+        window.openCloudConfigModal = openCloudConfigModal;
+        window.closeCloudConfigModal = closeCloudConfigModal;
+        window.saveGasWebAppUrl = saveGasWebAppUrl;
+        window.pullFromGasCloud = pullFromGasCloud;
+        window.pushAllLocalToGasCloud = pushAllLocalToGasCloud;
+        window.copyGasAppsScriptCode = copyGasAppsScriptCode;
         window.triggerInstallApp = triggerInstallApp;
         window.closeInstallAppModal = closeInstallAppModal;
         window.switchMainTab = switchMainTab;
