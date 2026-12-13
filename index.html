@@ -12,10 +12,10 @@
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Google Fonts: Orbitron, Rajdhani, Share Tech Mono -->
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono (Sangat Jelas & Mudah Dibaca di HP) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -29,9 +29,10 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        orbitron: ['Orbitron', 'sans-serif'],
-                        rajdhani: ['Rajdhani', 'sans-serif'],
-                        mono: ['"Share Tech Mono"', 'monospace'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+                        orbitron: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                        rajdhani: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
                     },
                     colors: {
                         cyber: {
@@ -53,9 +54,27 @@
     </script>
 
     <style>
-        html, body {
+        html {
+            font-size: 16px;
             max-width: 100vw;
             overflow-x: hidden;
+        }
+        @media (max-width: 640px) {
+            html {
+                font-size: 16.5px;
+            }
+            .text-\[9px\], .text-\[10px\] {
+                font-size: 0.75rem !important;
+                line-height: 1.35 !important;
+            }
+            .text-\[11px\], .text-xs {
+                font-size: 0.875rem !important;
+                line-height: 1.45 !important;
+            }
+            .text-sm {
+                font-size: 0.975rem !important;
+                line-height: 1.45 !important;
+            }
         }
         body {
             background-color: #07090f;
@@ -66,8 +85,9 @@
                 linear-gradient(rgba(255, 106, 0, 0.03) 1px, transparent 1px),
                 linear-gradient(90deg, rgba(0, 243, 255, 0.03) 1px, transparent 1px);
             background-size: 100% 100%, 100% 100%, 100% 100%, 30px 30px, 30px 30px;
-            color: #e2e8f0;
-            font-family: 'Rajdhani', sans-serif;
+            color: #f1f5f9;
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            letter-spacing: 0.01em;
             overflow-x: hidden;
         }
 
@@ -609,14 +629,11 @@
                         <i class="fa-solid fa-layer-group mr-1"></i> RINGKASAN PER SATUAN TUJUAN
                     </h3>
                     <div class="flex items-center gap-2">
-                        <button type="button" onclick="sendWhatsAppSentRecap()" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-400 text-cyber-lime font-mono text-xs flex items-center gap-1">
+                        <button type="button" onclick="sendWhatsAppSentRecap()" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-400 text-cyber-lime font-mono text-xs flex items-center gap-1.5">
                             <i class="fa-brands fa-whatsapp"></i> Kirim WA
                         </button>
-                        <button type="button" onclick="exportSentCSV()" class="px-2.5 py-1.5 rounded-lg bg-cyan-500/20 border border-cyan-400 text-cyan-300 font-mono text-xs">
-                            <i class="fa-solid fa-file-csv mr-1"></i> CSV
-                        </button>
-                        <button type="button" onclick="resetToSampleData()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 font-mono text-xs">
-                            <i class="fa-solid fa-rotate mr-1"></i> Contoh
+                        <button type="button" onclick="exportSentCSV()" class="px-3 py-1.5 rounded-lg bg-cyan-500/20 border border-cyan-400 text-cyan-300 font-mono text-xs flex items-center gap-1">
+                            <i class="fa-solid fa-file-csv"></i> CSV
                         </button>
                     </div>
                 </div>
