@@ -244,488 +244,467 @@
     </header>
 
     <!-- ===================================================================== -->
-    <!-- TAB 1: INPUT LAPORAN & PREVIEW LIVE                                   -->
+    <!-- MAIN WORKSPACE (4 TABS: INPUT, TERKIRIM, BELUM TERKIRIM, REKAP SATUAN)-->
     <!-- ===================================================================== -->
-    <main id="view-input" class="flex-1 max-w-7xl w-full mx-auto px-2.5 sm:px-4 py-3 sm:py-6 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
-        
-        <!-- LEFT COLUMN: INPUT FORM & MULTI-ITEM BARANG -->
-        <div class="lg:col-span-7 space-y-4 sm:space-y-6 min-w-0">
-            
-            <!-- Section 1: Moda Transportasi & Info Rute -->
-            <section class="bg-cyber-card/90 backdrop-blur-md rounded-2xl p-3.5 sm:p-5 neon-border-cyan">
-                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-orange-500/25 pb-2.5 sm:pb-3 mb-3 sm:mb-4">
-                    <h2 class="font-orbitron font-bold text-xs sm:text-lg text-orange-400 flex items-center gap-1.5 sm:gap-2">
-                        <i class="fa-solid fa-route"></i> 01. MODA & RUTE PENGIRIMAN
-                    </h2>
-                    <button type="button" onclick="resetForm()" class="text-[11px] sm:text-xs font-mono text-slate-400 hover:text-orange-400 flex items-center gap-1">
-                        <i class="fa-solid fa-rotate-right"></i> Reset
-                    </button>
-                </div>
+    <main class="flex-1 max-w-7xl w-full mx-auto px-2.5 sm:px-4 py-3 sm:py-5">
 
-                <!-- Pilihan Moda: Udara atau Darat -->
-                <div class="mb-3 sm:mb-4">
-                    <label class="block text-[10px] sm:text-xs font-mono uppercase text-orange-300 mb-1.5">Pilih Jalur Pengiriman *</label>
-                    <div class="grid grid-cols-2 gap-2 sm:gap-3">
-                        <button type="button" id="btnModaUdara" onclick="setTransportMode('UDARA')" class="py-2 sm:py-3 px-2 sm:px-4 rounded-xl bg-orange-500/20 border-2 border-orange-400 text-white font-orbitron font-bold text-[11px] sm:text-sm flex items-center justify-center gap-1.5 sm:gap-2 shadow-[0_0_15px_rgba(255,106,0,0.3)] transition">
-                            <i class="fa-solid fa-plane-up text-orange-400"></i> JALUR UDARA
-                        </button>
-                        <button type="button" id="btnModaDarat" onclick="setTransportMode('DARAT')" class="py-2 sm:py-3 px-2 sm:px-4 rounded-xl bg-slate-900/70 border border-slate-700 text-slate-400 hover:text-white font-orbitron font-bold text-[11px] sm:text-sm flex items-center justify-center gap-1.5 sm:gap-2 transition">
-                            <i class="fa-solid fa-truck-fast text-amber-400"></i> JALUR DARAT
-                        </button>
-                    </div>
-                </div>
+        <!-- ================================================================= -->
+        <!-- TAB 1: INPUT LAPORAN LIVE & PREVIEW KARTU DISPATCH                -->
+        <!-- ================================================================= -->
+        <section id="view-input" class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mb-3 sm:mb-4">
-                    <!-- Tanggal Kirim -->
-                    <div>
-                        <label class="block text-[10px] sm:text-xs font-mono uppercase text-orange-300 mb-1">Tanggal Kirim *</label>
-                        <input type="date" id="tglKirim" class="cyber-input w-full rounded-xl px-3 py-2 text-xs sm:text-sm font-mono">
-                    </div>
-
-                    <!-- Nomor Penerbangan / Pesawat TNI AU / Armada -->
-                    <div class="combo-wrapper relative">
-                        <label id="lblNomorArmada" class="block text-[10px] sm:text-xs font-mono uppercase text-orange-300 mb-1">Pesawat TNI AU / No. Flight *</label>
-                        <div class="relative">
-                            <span id="iconNomorArmada" class="absolute left-3 top-2.5 text-orange-400"><i class="fa-solid fa-plane text-xs"></i></span>
-                            <input type="text"
-                                id="nomorArmada"
-                                autocomplete="off"
-                                onfocus="showArmadaComboDropdown()"
-                                oninput="filterArmadaComboList(this.value, false); updateLivePreview();"
-                                placeholder="Pilih Pesawat TNI AU atau ketik..."
-                                value="C-130 HERCULES (A-1335)"
-                                class="cyber-input w-full rounded-xl pl-8 pr-8 py-2 text-xs sm:text-sm font-mono font-bold uppercase">
-                            <button type="button" id="btnToggleArmadaList" onclick="showArmadaComboDropdown()" class="absolute right-2.5 top-2.5 text-orange-400 hover:text-white">
-                                <i class="fa-solid fa-chevron-down text-xs"></i>
-                            </button>
-                        </div>
-                        <div id="armada-combo-list" class="combo-dropdown-list hidden absolute left-0 right-0 z-30 mt-1 max-h-56 overflow-y-auto rounded-xl bg-slate-900 border border-orange-400/60 shadow-[0_10px_30px_rgba(0,0,0,0.9)]"></div>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mb-3 sm:mb-4">
-                    <!-- Rute Dari (Origin) -->
-                    <div class="combo-wrapper relative">
-                        <label id="lblRuteDari" class="block text-[10px] sm:text-xs font-mono uppercase text-orange-300 mb-1">Lanud / Bandara Asal (Dari) *</label>
-                        <div class="relative">
-                            <span class="absolute left-3 top-2.5 text-orange-400"><i class="fa-solid fa-location-dot text-xs"></i></span>
-                            <input type="text"
-                                id="ruteDari"
-                                autocomplete="off"
-                                onfocus="showLanudComboDropdown('Dari')"
-                                oninput="filterLanudComboList('Dari', this.value, false); updateLivePreview();"
-                                placeholder="Pilih Lanud TNI AU atau ketik..."
-                                value="LANUD HUSEIN SASTRANEGARA (BDO - Bandung)"
-                                class="cyber-input w-full rounded-xl pl-8 pr-8 py-2 text-xs sm:text-sm font-semibold uppercase">
-                            <button type="button" id="btnToggleLanudDari" onclick="showLanudComboDropdown('Dari')" class="absolute right-2.5 top-2.5 text-orange-400 hover:text-white">
-                                <i class="fa-solid fa-chevron-down text-xs"></i>
-                            </button>
-                        </div>
-                        <div id="lanud-combo-Dari" class="combo-dropdown-list hidden absolute left-0 right-0 z-30 mt-1 max-h-56 overflow-y-auto rounded-xl bg-slate-900 border border-orange-400/60 shadow-[0_10px_30px_rgba(0,0,0,0.9)]"></div>
-                    </div>
-
-                    <!-- Rute Ke (Destination) -->
-                    <div class="combo-wrapper relative">
-                        <label id="lblRuteKe" class="block text-[10px] sm:text-xs font-mono uppercase text-orange-300 mb-1">Lanud / Bandara Tujuan (Ke) *</label>
-                        <div class="relative">
-                            <span class="absolute left-3 top-2.5 text-cyan-400"><i class="fa-solid fa-flag-checkered text-xs"></i></span>
-                            <input type="text"
-                                id="ruteKe"
-                                autocomplete="off"
-                                onfocus="showLanudComboDropdown('Ke')"
-                                oninput="filterLanudComboList('Ke', this.value, false); updateLivePreview();"
-                                placeholder="Pilih Lanud TNI AU atau ketik..."
-                                value="LANUD ABDULRACHMAN SALEH (MLG - Malang)"
-                                class="cyber-input w-full rounded-xl pl-8 pr-8 py-2 text-xs sm:text-sm font-semibold uppercase">
-                            <button type="button" id="btnToggleLanudKe" onclick="showLanudComboDropdown('Ke')" class="absolute right-2.5 top-2.5 text-cyan-400 hover:text-white">
-                                <i class="fa-solid fa-chevron-down text-xs"></i>
-                            </button>
-                        </div>
-                        <div id="lanud-combo-Ke" class="combo-dropdown-list hidden absolute left-0 right-0 z-30 mt-1 max-h-56 overflow-y-auto rounded-xl bg-slate-900 border border-cyan-400/60 shadow-[0_10px_30px_rgba(0,0,0,0.9)]"></div>
-                    </div>
-                </div>
-
-                <!-- Keterangan Umum -->
-                <div>
-                    <label class="block text-[10px] sm:text-xs font-mono uppercase text-orange-300 mb-1">Keterangan / Catatan Pengiriman</label>
-                    <textarea id="keterangan" rows="2" oninput="updateLivePreview()" placeholder="Catatan kondisi fisik kargo/alpalsus, segel armada..." class="cyber-input w-full rounded-xl px-3 py-2 text-xs sm:text-sm">Kargo alpalsus diproses sesuai manifest keberangkatan. Kondisi kemasan & segel terverifikasi aman.</textarea>
-                </div>
-            </section>
-
-            <!-- Section 2: Daftar Item Barang & Konfirmasi Loading -->
-            <section class="bg-cyber-card/90 backdrop-blur-md rounded-2xl p-3.5 sm:p-5 neon-border-magenta">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-fuchsia-500/25 pb-2.5 sm:pb-3 mb-3 sm:mb-4">
-                    <div>
-                        <h2 class="font-orbitron font-bold text-xs sm:text-lg text-cyber-magenta neon-text-magenta flex items-center gap-1.5 sm:gap-2">
-                            <i class="fa-solid fa-boxes-stacked"></i> 02. DAFTAR BARANG & TUJUAN
+            <!-- KOLOM KIRI: FORM INPUT MANIFEST -->
+            <div class="lg:col-span-7 space-y-4">
+                <!-- 01. MODA & RUTE PENGIRIMAN -->
+                <div class="bg-cyber-card/90 neon-border-cyan rounded-2xl p-3.5 sm:p-5 space-y-4">
+                    <div class="flex items-center justify-between border-b border-orange-500/30 pb-2.5">
+                        <h2 class="font-orbitron font-black text-xs sm:text-base text-orange-400 tracking-wide flex items-center gap-2">
+                            <i class="fa-solid fa-route"></i> 01. MODA & RUTE PENGIRIMAN
                         </h2>
-                        <p class="text-[10px] sm:text-[11px] font-mono text-slate-400">Pilih Satuan Penerima & jumlah terangkut vs tertinggal</p>
+                        <button type="button" onclick="resetForm()" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 text-[11px] font-mono transition">
+                            <i class="fa-solid fa-rotate-left mr-1"></i> Reset
+                        </button>
                     </div>
-                    <div class="grid grid-cols-2 sm:flex items-center gap-1.5 sm:gap-2">
-                        <button type="button" onclick="openSatuanManagerModal()" class="px-2.5 py-1.5 rounded-xl bg-orange-500/15 hover:bg-orange-500/30 border border-orange-400/60 text-orange-300 font-orbitron font-bold text-[10px] sm:text-[11px] transition flex items-center justify-center gap-1">
-                            <i class="fa-solid fa-shield-halved"></i> + Satuan
-                        </button>
-                        <button type="button" onclick="addCargoItem()" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-fuchsia-500/20 hover:bg-fuchsia-500/35 border border-fuchsia-400 text-cyber-magenta font-orbitron font-bold text-[10px] sm:text-xs transition flex items-center justify-center gap-1">
-                            <i class="fa-solid fa-plus"></i> + Barang
-                        </button>
+
+                    <!-- Pilih Jalur Udara / Darat -->
+                    <div>
+                        <label class="block text-[11px] font-mono uppercase text-orange-300 mb-1.5">Pilih Jalur Pengiriman *</label>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <button type="button" id="btnModaUdara" onclick="setTransportMode('UDARA')" class="py-3 px-4 rounded-xl bg-orange-500/20 border-2 border-orange-400 text-white font-orbitron font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(255,106,0,0.3)] transition">
+                                <i class="fa-solid fa-plane-departure"></i> JALUR UDARA
+                            </button>
+                            <button type="button" id="btnModaDarat" onclick="setTransportMode('DARAT')" class="py-3 px-4 rounded-xl bg-slate-900/70 border border-slate-700 text-slate-400 hover:text-white font-orbitron font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+                                <i class="fa-solid fa-truck-fast"></i> JALUR DARAT
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tanggal Kirim & Pesawat TNI AU -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-[11px] font-mono uppercase text-orange-300 mb-1">Tanggal Kirim *</label>
+                            <input type="date" id="tglKirim" oninput="updateLivePreview()" class="cyber-input w-full rounded-xl px-3 py-2.5 text-xs sm:text-sm font-mono font-bold">
+                        </div>
+
+                        <div class="combo-wrapper relative">
+                            <label id="lblNomorArmada" class="block text-[11px] font-mono uppercase text-orange-300 mb-1">Pesawat TNI AU / No. Flight *</label>
+                            <div class="relative">
+                                <input type="text" id="nomorArmada" value="C-130 HERCULES (A-1335)" autocomplete="off"
+                                    onfocus="showArmadaComboDropdown()"
+                                    oninput="filterArmadaComboList(this.value, false); updateLivePreview();"
+                                    placeholder="Pilih Pesawat TNI AU atau ketik..."
+                                    class="cyber-input w-full rounded-xl pl-3 pr-9 py-2.5 text-xs sm:text-sm font-mono font-bold uppercase">
+                                <button type="button" id="iconNomorArmada" onclick="showArmadaComboDropdown()" class="absolute right-3 top-2.5 text-orange-400 hover:text-white">
+                                    <i class="fa-solid fa-plane text-xs"></i>
+                                </button>
+                            </div>
+                            <div id="armada-combo-list" class="combo-dropdown-list hidden absolute left-0 right-0 z-30 mt-1 max-h-56 overflow-y-auto rounded-xl bg-slate-900 border border-orange-400/60 shadow-[0_10px_30px_rgba(0,0,0,0.9)]"></div>
+                        </div>
+                    </div>
+
+                    <!-- Lanud / Bandara Asal & Tujuan -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="combo-wrapper relative">
+                            <label id="lblRuteDari" class="block text-[11px] font-mono uppercase text-orange-300 mb-1">Lanud / Bandara Asal (Dari) *</label>
+                            <div class="relative">
+                                <input type="text" id="ruteDari" value="LANUD HUSEIN SASTRANEGARA (BDO - Bandung)" autocomplete="off"
+                                    onfocus="showLanudComboDropdown('Dari')"
+                                    oninput="filterLanudComboList('Dari', this.value, false); updateLivePreview();"
+                                    placeholder="Klik untuk pilih Lanud TNI AU atau ketik..."
+                                    class="cyber-input w-full rounded-xl pl-3 pr-8 py-2.5 text-xs sm:text-sm font-semibold uppercase">
+                                <button type="button" onclick="showLanudComboDropdown('Dari')" class="absolute right-2.5 top-2.5 text-orange-400 hover:text-white">
+                                    <i class="fa-solid fa-chevron-down text-xs"></i>
+                                </button>
+                            </div>
+                            <div id="lanud-combo-Dari" class="combo-dropdown-list hidden absolute left-0 right-0 z-30 mt-1 max-h-56 overflow-y-auto rounded-xl bg-slate-900 border border-orange-400/60 shadow-[0_10px_30px_rgba(0,0,0,0.9)]"></div>
+                        </div>
+
+                        <div class="combo-wrapper relative">
+                            <label id="lblRuteKe" class="block text-[11px] font-mono uppercase text-cyan-300 mb-1">Lanud / Bandara Tujuan (Ke) *</label>
+                            <div class="relative">
+                                <input type="text" id="ruteKe" value="LANUD ABDULRACHMAN SALEH (MLG - Malang)" autocomplete="off"
+                                    onfocus="showLanudComboDropdown('Ke')"
+                                    oninput="filterLanudComboList('Ke', this.value, false); updateLivePreview();"
+                                    placeholder="Klik untuk pilih Lanud TNI AU atau ketik..."
+                                    class="cyber-input w-full rounded-xl pl-3 pr-8 py-2.5 text-xs sm:text-sm font-semibold uppercase">
+                                <button type="button" onclick="showLanudComboDropdown('Ke')" class="absolute right-2.5 top-2.5 text-cyan-400 hover:text-white">
+                                    <i class="fa-solid fa-chevron-down text-xs"></i>
+                                </button>
+                            </div>
+                            <div id="lanud-combo-Ke" class="combo-dropdown-list hidden absolute left-0 right-0 z-30 mt-1 max-h-56 overflow-y-auto rounded-xl bg-slate-900 border border-cyan-400/60 shadow-[0_10px_30px_rgba(0,0,0,0.9)]"></div>
+                        </div>
+                    </div>
+
+                    <!-- Keterangan -->
+                    <div>
+                        <label class="block text-[11px] font-mono uppercase text-orange-300 mb-1">Keterangan / Catatan Pengiriman</label>
+                        <textarea id="keterangan" rows="2" oninput="updateLivePreview()" placeholder="Catatan muatan, kondisi segel, atau disposisi pengiriman..." class="cyber-input w-full rounded-xl px-3 py-2 text-xs sm:text-sm">Kargo alpalsus diproses sesuai manifest keberangkatan. Kondisi kemasan & segel terverifikasi aman.</textarea>
                     </div>
                 </div>
 
-                <!-- Container Item Barang -->
-                <div id="cargoItemsContainer" class="space-y-3 sm:space-y-4"></div>
-
-                <!-- Ringkasan Kalkulasi Total Semua Barang -->
-                <div class="mt-3 sm:mt-4 grid grid-cols-3 gap-1.5 sm:gap-2.5 p-2.5 sm:p-3.5 rounded-xl bg-slate-950/90 border border-slate-800 text-center sm:text-left">
-                    <div>
-                        <span class="block text-[9px] sm:text-[10px] font-mono text-slate-400 uppercase">BERAT TOTAL</span>
-                        <span id="calcTotalBerat" class="font-orbitron font-black text-xs sm:text-lg text-white">0 Kg</span>
+                <!-- 02. DAFTAR BARANG & TUJUAN SATUAN PENERIMA -->
+                <div class="bg-cyber-card/90 neon-border-magenta rounded-2xl p-3.5 sm:p-5 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-fuchsia-500/30 pb-2.5">
+                        <div>
+                            <h2 class="font-orbitron font-black text-xs sm:text-base text-cyber-magenta tracking-wide flex items-center gap-2">
+                                <i class="fa-solid fa-boxes-stacked"></i> 02. DAFTAR BARANG & TUJUAN
+                            </h2>
+                            <p class="text-[11px] font-mono text-slate-400">Pilih Satuan Penerima & jumlah terangkut vs tertinggal</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="openSatuanManagerModal()" class="px-2.5 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/50 text-amber-300 font-orbitron font-bold text-[11px] transition">
+                                <i class="fa-solid fa-shield-halved mr-1"></i> + Satuan
+                            </button>
+                            <button type="button" onclick="addCargoItem()" class="px-3 py-1.5 rounded-xl bg-fuchsia-600/30 hover:bg-fuchsia-600/50 border border-fuchsia-400 text-white font-orbitron font-bold text-[11px] shadow-[0_0_12px_rgba(255,0,234,0.3)] transition">
+                                <i class="fa-solid fa-plus mr-1"></i> + Barang
+                            </button>
+                        </div>
                     </div>
-                    <div>
-                        <span class="block text-[9px] sm:text-[10px] font-mono text-emerald-400 uppercase">TERANGKUT</span>
-                        <span id="calcTotalTerangkut" class="font-orbitron font-black text-xs sm:text-lg text-cyber-lime">0 Koli</span>
-                    </div>
-                    <div>
-                        <span class="block text-[9px] sm:text-[10px] font-mono text-rose-400 uppercase">SISA / BELUM</span>
-                        <span id="calcTotalTidakTerangkut" class="font-orbitron font-black text-xs sm:text-lg text-cyber-danger">0 Koli</span>
-                    </div>
-                </div>
-            </section>
-        </div>
 
-        <!-- RIGHT COLUMN: LIVE REPORT PREVIEW CARD & EXPORT ACTIONS -->
-        <div class="lg:col-span-5 space-y-3 sm:space-y-4 lg:sticky lg:top-20 min-w-0">
-            
-            <!-- Action Bar Export & Simpan Rekap -->
-            <div class="bg-cyber-card/95 backdrop-blur-md rounded-2xl p-3 sm:p-3.5 border border-orange-500/40 space-y-2 shadow-lg">
-                <button type="button" id="btnSaveReport" onclick="saveReportToDatabase(false)" class="w-full py-2.5 sm:py-3 px-3 sm:px-4 rounded-xl bg-gradient-to-r from-orange-600 via-amber-500 to-emerald-500 hover:brightness-110 text-slate-950 font-orbitron font-black text-xs sm:text-sm tracking-wide shadow-[0_0_22px_rgba(255,106,0,0.45)] transition flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-floppy-disk text-sm sm:text-base"></i> SIMPAN LAPORAN KE REKAP
-                </button>
+                    <div id="cargoItemsContainer" class="space-y-3"></div>
 
-                <div class="grid grid-cols-2 gap-2">
-                    <button type="button" onclick="downloadReportPNG()" id="btnDownloadPNG" class="py-2 px-2.5 rounded-xl bg-orange-500/20 hover:bg-orange-500/30 border border-orange-400/60 text-orange-300 font-orbitron font-bold text-[11px] sm:text-xs transition flex items-center justify-center gap-1.5">
-                        <i class="fa-solid fa-download"></i> Unduh PNG
-                    </button>
-                    
-                    <button type="button" onclick="copyWhatsAppText()" class="py-2 px-2.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/60 text-cyan-300 font-orbitron font-bold text-[11px] sm:text-xs transition flex items-center justify-center gap-1.5">
-                        <i class="fa-brands fa-whatsapp text-sm"></i> Salin WA
-                    </button>
+                    <!-- Ringkasan Kalkulasi -->
+                    <div class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-800 text-center font-mono">
+                        <div class="p-2 rounded-xl bg-slate-950/90 border border-slate-800">
+                            <span class="text-[10px] text-slate-400 block">TOTAL BERAT</span>
+                            <span id="calcTotalBerat" class="text-xs sm:text-sm font-bold text-white">0 Kg</span>
+                        </div>
+                        <div class="p-2 rounded-xl bg-emerald-950/30 border border-emerald-500/40">
+                            <span class="text-[10px] text-emerald-400 block">TERANGKUT</span>
+                            <span id="calcTotalTerangkut" class="text-xs sm:text-sm font-bold text-cyber-lime">0 Koli</span>
+                        </div>
+                        <div class="p-2 rounded-xl bg-rose-950/30 border border-rose-500/40">
+                            <span class="text-[10px] text-rose-400 block">TIDAK TERANGKUT</span>
+                            <span id="calcTotalTidakTerangkut" class="text-xs sm:text-sm font-bold text-cyber-danger">0 Koli</span>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <!-- LIVE REPORT PREVIEW CARD -->
-            <div id="reportCaptureArea" class="rounded-2xl overflow-hidden text-white">
-                <div class="h-1.5 sm:h-2 w-full bg-gradient-to-r from-orange-600 via-amber-400 to-cyan-400"></div>
+            <!-- KOLOM KANAN: TOMBOL SIMPAN & PREVIEW KARTU LAPORAN LIVE -->
+            <div class="lg:col-span-5 space-y-3.5 lg:sticky lg:top-20">
+                <!-- Action Buttons -->
+                <div class="bg-cyber-card/90 border border-orange-500/40 rounded-2xl p-3.5 space-y-2.5">
+                    <button type="button" id="btnSaveReport" onclick="saveReportToDatabase()" class="w-full py-3 px-4 rounded-xl korpasgat-jingga-gradient hover:brightness-110 text-white font-orbitron font-black text-xs sm:text-sm tracking-wider shadow-[0_0_20px_rgba(255,106,0,0.45)] transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-floppy-disk"></i> SIMPAN LAPORAN KE REKAP
+                    </button>
 
-                <div class="p-3.5 sm:p-5 space-y-3">
-                    <!-- Header Kartu Laporan -->
-                    <div class="flex items-start justify-between gap-2 border-b border-orange-500/30 pb-2.5">
-                        <div class="min-w-0">
-                            <div class="flex items-center gap-1.5 mb-1 flex-wrap">
-                                <span id="prevModaBadge" class="px-1.5 py-0.5 text-[9px] sm:text-[10px] font-orbitron font-bold bg-orange-500/20 text-orange-300 border border-orange-400/50 rounded tracking-wider flex items-center gap-1">
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" id="btnDownloadPNG" onclick="downloadReportPNG()" class="py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-orange-400/50 text-orange-300 font-orbitron font-bold text-xs transition flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-download"></i> Unduh PNG
+                        </button>
+                        <button type="button" onclick="copyWhatsAppText()" class="py-2.5 px-3 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/60 text-cyber-lime font-orbitron font-bold text-xs transition flex items-center justify-center gap-1.5">
+                            <i class="fa-brands fa-whatsapp text-sm"></i> Salin WA
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Live Dispatch Report Card (Target Capture PNG) -->
+                <div id="reportCaptureArea" class="rounded-2xl p-4 sm:p-5 space-y-4 overflow-hidden">
+                    <div class="h-1.5 w-full korpasgat-jingga-gradient rounded-full -mt-1 mb-2"></div>
+
+                    <!-- Card Header -->
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <div class="flex items-center gap-2 mb-1">
+                                <span id="prevModaBadge" class="px-2 py-0.5 text-[10px] font-orbitron font-bold bg-orange-500/20 text-orange-300 border border-orange-400/50 rounded tracking-widest flex items-center gap-1">
                                     <i class="fa-solid fa-plane"></i> JALUR UDARA
                                 </span>
-                                <span id="prevReportId" class="text-[9px] sm:text-[10px] font-mono text-slate-400">#CRG-2026</span>
+                                <span id="prevReportId" class="font-mono text-xs text-slate-400 font-bold">#CRG-2026</span>
                             </div>
-                            <h3 class="font-orbitron font-black text-sm sm:text-lg tracking-wide text-white neon-text-jingga uppercase">
-                                GUPUS KORPASGAT REPORT
-                            </h3>
-                            <div id="prevNomorArmada" class="text-[10px] sm:text-[11px] font-mono text-amber-300 font-bold mt-0.5 break-words">
-                                C-130 HERCULES (A-1335)
-                            </div>
+                            <h3 class="font-orbitron font-black text-base sm:text-lg text-white tracking-wider">GUPUS KORPASGAT REPORT</h3>
+                            <p id="prevNomorArmada" class="font-mono text-xs text-orange-300 font-bold mt-0.5 break-words">C-130 HERCULES (A-1335)</p>
                         </div>
+
                         <div class="text-right shrink-0">
-                            <div class="text-[9px] font-mono text-slate-400 uppercase">TGL KIRIM</div>
-                            <div id="prevTanggal" class="font-mono font-bold text-xs sm:text-sm text-orange-300">
-                                13 DES 2026
-                            </div>
+                            <span class="block text-[9px] font-mono text-slate-400">TGL KIRIM</span>
+                            <span id="prevTanggal" class="font-orbitron font-bold text-xs sm:text-sm text-white">13 DES 2026</span>
                         </div>
                     </div>
 
-                    <!-- Rute Pengiriman Box -->
-                    <div class="bg-slate-900/90 border border-orange-500/25 rounded-xl p-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
-                        <div class="flex-1 min-w-0">
-                            <div class="text-[8px] sm:text-[9px] font-mono text-slate-400 uppercase mb-0.5">DARI (ASAL)</div>
-                            <div id="prevDari" class="font-orbitron font-bold text-[10px] sm:text-[11px] text-white leading-snug break-words whitespace-normal">LANUD HUSEIN SASTRANEGARA (BDO - BANDUNG)</div>
+                    <!-- Route Box (Anti-terpotong / wrap penuh) -->
+                    <div class="p-3 rounded-xl bg-slate-950/90 border border-orange-500/30 grid grid-cols-11 gap-2 items-center">
+                        <div class="col-span-5 min-w-0">
+                            <span class="block text-[9px] font-mono text-slate-400 mb-0.5">DARI (ASAL)</span>
+                            <div id="prevDari" class="font-orbitron font-bold text-[10px] sm:text-xs text-white break-words leading-snug">LANUD HUSEIN SASTRANEGARA (BDO - BANDUNG)</div>
                         </div>
-                        <div class="flex flex-row sm:flex-col items-center justify-center gap-1.5 px-1 shrink-0 py-0.5 sm:py-0">
-                            <div class="flex-1 sm:hidden h-[1px] bg-gradient-to-r from-orange-400/60 to-transparent"></div>
-                            <i id="prevRouteIcon" class="fa-solid fa-plane text-orange-400 text-xs sm:text-sm"></i>
-                            <div class="hidden sm:block w-10 h-[1px] bg-gradient-to-r from-orange-400 to-cyan-400 mt-1"></div>
-                            <div class="flex-1 sm:hidden h-[1px] bg-gradient-to-l from-cyan-400/60 to-transparent"></div>
+                        <div class="col-span-1 flex flex-col items-center justify-center">
+                            <i id="prevRouteIcon" class="fa-solid fa-plane text-orange-400 text-sm"></i>
+                            <div class="w-full h-0.5 bg-gradient-to-r from-orange-500 to-cyan-400 mt-1 rounded"></div>
                         </div>
-                        <div class="flex-1 min-w-0 sm:text-right">
-                            <div class="text-[8px] sm:text-[9px] font-mono text-slate-400 uppercase mb-0.5">KE (TUJUAN)</div>
-                            <div id="prevKe" class="font-orbitron font-bold text-[10px] sm:text-[11px] text-white leading-snug break-words whitespace-normal">LANUD ABDULRACHMAN SALEH (MLG - MALANG)</div>
+                        <div class="col-span-5 min-w-0 text-right">
+                            <span class="block text-[9px] font-mono text-slate-400 mb-0.5">KE (TUJUAN)</span>
+                            <div id="prevKe" class="font-orbitron font-bold text-[10px] sm:text-xs text-white break-words leading-snug">LANUD ABDULRACHMAN SALEH (MLG - MALANG)</div>
                         </div>
                     </div>
 
-                    <!-- Daftar Rincian Barang Preview -->
-                    <div class="bg-slate-900/75 border border-slate-800 rounded-xl p-2.5 sm:p-3 space-y-2">
-                        <div class="flex items-center justify-between border-b border-slate-800 pb-1">
-                            <span class="text-[9px] sm:text-[10px] font-mono text-slate-400 uppercase">RINCIAN BARANG & SATUAN</span>
-                            <span id="prevItemCount" class="text-[9px] sm:text-[10px] font-mono text-orange-300">1 Item</span>
+                    <!-- Items Manifest -->
+                    <div class="p-3 rounded-xl bg-slate-950/90 border border-slate-800 space-y-2">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-1.5">
+                            <span class="text-[10px] font-mono text-slate-400">RINCIAN BARANG & SATUAN</span>
+                            <span id="prevItemCount" class="text-[10px] font-mono font-bold text-orange-300">1 Item</span>
                         </div>
                         <div id="prevItemsList" class="space-y-2 text-xs"></div>
                     </div>
 
-                    <!-- Status Loading Keseluruhan -->
-                    <div class="grid grid-cols-3 gap-1.5 sm:gap-2">
-                        <div class="bg-slate-900/90 border border-slate-700/70 rounded-xl p-1.5 sm:p-2 text-center">
-                            <div class="text-[8px] sm:text-[9px] font-mono text-slate-400 uppercase">TOTAL BERAT</div>
-                            <div id="prevBeratTotal" class="font-orbitron font-black text-[11px] sm:text-sm text-white mt-0.5">0 Kg</div>
+                    <!-- Totals Grid -->
+                    <div class="grid grid-cols-3 gap-2">
+                        <div class="bg-slate-900/70 border border-slate-700/70 rounded-xl p-2 text-center">
+                            <span class="block text-[9px] font-mono text-slate-400">TOTAL BERAT</span>
+                            <div id="prevBeratTotal" class="font-orbitron font-black text-xs sm:text-sm text-white mt-0.5">0 Kg</div>
                         </div>
-                        <div class="bg-emerald-950/40 border border-emerald-500/40 rounded-xl p-1.5 sm:p-2 text-center">
-                            <div class="text-[8px] sm:text-[9px] font-mono text-emerald-300 uppercase">TERANGKUT</div>
-                            <div id="prevTerangkut" class="font-orbitron font-black text-[11px] sm:text-sm text-cyber-lime mt-0.5">0 Koli</div>
+                        <div class="bg-emerald-950/40 border border-emerald-500/40 rounded-xl p-2 text-center">
+                            <span class="block text-[9px] font-mono text-emerald-400">TERANGKUT</span>
+                            <div id="prevTerangkut" class="font-orbitron font-black text-xs sm:text-sm text-cyber-lime mt-0.5">0 Koli</div>
                         </div>
-                        <div id="prevOffloadBox" class="bg-rose-950/40 border border-rose-500/40 rounded-xl p-1.5 sm:p-2 text-center">
-                            <div class="text-[8px] sm:text-[9px] font-mono text-rose-300 uppercase">TIDAK TERANGKUT</div>
-                            <div id="prevTidakTerangkut" class="font-orbitron font-black text-[11px] sm:text-sm text-cyber-danger mt-0.5">0 Koli</div>
+                        <div id="prevOffloadBox" class="bg-rose-950/40 border border-rose-500/40 rounded-xl p-2 text-center">
+                            <span class="block text-[9px] font-mono text-rose-400">TIDAK TERANGKUT</span>
+                            <div id="prevTidakTerangkut" class="font-orbitron font-black text-xs sm:text-sm text-cyber-danger mt-0.5">0 Koli</div>
                         </div>
                     </div>
 
-                    <!-- Keterangan Box -->
-                    <div class="bg-slate-950/90 border-l-2 border-orange-500 rounded-r-xl p-2">
-                        <div class="text-[8px] sm:text-[9px] font-mono text-orange-400 uppercase mb-0.5">KETERANGAN / CATATAN:</div>
-                        <p id="prevKeterangan" class="text-[11px] sm:text-xs text-slate-300 leading-snug break-words">-</p>
+                    <!-- Notes -->
+                    <div class="p-3 rounded-xl bg-slate-950/90 border-l-2 border-orange-500">
+                        <span class="block text-[9px] font-mono text-orange-400 mb-0.5">KETERANGAN / CATATAN:</span>
+                        <p id="prevKeterangan" class="text-xs text-slate-200 leading-relaxed break-words">-</p>
                     </div>
 
-                    <!-- Footer Kartu -->
-                    <div class="flex items-center justify-between pt-0.5 text-[8px] sm:text-[9px] font-mono text-slate-500">
+                    <!-- Card Footer -->
+                    <div class="flex items-center justify-between text-[10px] font-mono text-slate-500 pt-1 border-t border-slate-800/80">
                         <span>GUPUS KORPASGAT DISPATCH</span>
-                        <span id="prevTimestamp">GENERATED LIVE</span>
+                        <span id="prevTimestamp" class="text-orange-400/80">LIVE</span>
                     </div>
                 </div>
             </div>
+        </section>
 
-        </div>
+        <!-- ================================================================= -->
+        <!-- TAB 2: REKAP BARANG TERKIRIM & TUJUAN                             -->
+        <!-- ================================================================= -->
+        <section id="view-sent" class="hidden space-y-4">
+            <div class="grid grid-cols-3 gap-2.5 sm:gap-4">
+                <div class="p-3 sm:p-4 rounded-2xl bg-cyber-card border border-emerald-500/40">
+                    <span class="text-[10px] sm:text-xs font-mono text-emerald-400 block">TERKIRIM</span>
+                    <div id="statSentKoli" class="font-orbitron font-black text-base sm:text-2xl text-cyber-lime mt-1">0 Koli</div>
+                </div>
+                <div class="p-3 sm:p-4 rounded-2xl bg-cyber-card border border-orange-500/40">
+                    <span class="text-[10px] sm:text-xs font-mono text-orange-300 block">TONASE</span>
+                    <div id="statSentWeight" class="font-orbitron font-black text-base sm:text-2xl text-white mt-1">0 Kg</div>
+                </div>
+                <div class="p-3 sm:p-4 rounded-2xl bg-cyber-card border border-fuchsia-500/40">
+                    <span class="text-[10px] sm:text-xs font-mono text-fuchsia-300 block">SATUAN</span>
+                    <div id="statSentDestinations" class="font-orbitron font-black text-base sm:text-2xl text-cyber-magenta mt-1">0 Satuan</div>
+                </div>
+            </div>
+
+            <!-- Ringkasan Kartu Per Satuan Tujuan -->
+            <div class="bg-cyber-card border border-slate-800 rounded-2xl p-3.5 sm:p-4 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="font-orbitron font-bold text-xs sm:text-sm text-orange-400 flex items-center gap-2">
+                        <i class="fa-solid fa-shield-halved"></i> RINGKASAN PER SATUAN TUJUAN
+                    </h3>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="exportSentCSV()" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-400 text-cyber-lime font-orbitron font-bold text-[11px]">
+                            <i class="fa-solid fa-file-csv mr-1"></i> CSV
+                        </button>
+                        <button type="button" onclick="resetToSampleData()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 font-mono text-[11px]">
+                            <i class="fa-solid fa-flask mr-1"></i> Contoh
+                        </button>
+                    </div>
+                </div>
+                <div id="sentDestinationCards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
+            </div>
+
+            <!-- Log Manifest Barang Terkirim -->
+            <div class="bg-cyber-card border border-slate-800 rounded-2xl overflow-hidden">
+                <div class="p-3.5 sm:p-4 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                    <h3 class="font-orbitron font-bold text-xs sm:text-sm text-white">LOG MANIFEST BARANG TERKIRIM</h3>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <select id="filterSentModa" onchange="renderSentRecapTab()" class="cyber-input rounded-xl px-3 py-1.5 text-xs font-mono">
+                            <option value="ALL">Semua Moda (Udara & Darat)</option>
+                            <option value="UDARA">Jalur Udara</option>
+                            <option value="DARAT">Jalur Darat</option>
+                        </select>
+                        <input type="text" id="filterSentSearch" oninput="renderSentRecapTab()" placeholder="Cari satuan, barang, pesawat..." class="cyber-input rounded-xl px-3 py-1.5 text-xs">
+                    </div>
+                </div>
+
+                <!-- Tampilan Kartu HP (1 Layar Tanpa Horizontal Scroll) -->
+                <div id="sentMobileCardsList" class="md:hidden divide-y divide-slate-800"></div>
+
+                <!-- Tampilan Tabel Desktop -->
+                <div class="hidden md:block overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-950 text-[11px] font-mono text-slate-400 uppercase border-b border-slate-800">
+                                <th class="p-3.5">Tanggal / ID</th>
+                                <th class="p-3.5">Moda & Rute</th>
+                                <th class="p-3.5">Nama Barang</th>
+                                <th class="p-3.5">Satuan Penerima</th>
+                                <th class="p-3.5 text-right">Terangkut</th>
+                                <th class="p-3.5 text-right">Berat Terkirim</th>
+                                <th class="p-3.5 text-center">Aksi / Edit</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sentTableBody" class="divide-y divide-slate-800/80 text-xs"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- TAB 3: BARANG BELUM TERKIRIM / OFFLOAD                            -->
+        <!-- ================================================================= -->
+        <section id="view-pending" class="hidden space-y-4">
+            <div class="p-3.5 sm:p-5 rounded-2xl bg-rose-950/25 border border-rose-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h2 class="font-orbitron font-black text-sm sm:text-lg text-cyber-danger flex items-center gap-2">
+                        <i class="fa-solid fa-triangle-exclamation"></i> DAFTAR BARANG BELUM TERKIRIM / OFFLOAD
+                    </h2>
+                    <p class="text-xs text-slate-300 mt-0.5">Klik tombol <b>"Edit"</b> untuk mengubah jumlah/sub data, atau <b>"Lunas"</b> jika seluruh sisa sudah terangkut.</p>
+                </div>
+                <div class="px-3.5 py-2 rounded-xl bg-slate-950 border border-rose-500/40 font-mono text-xs shrink-0">
+                    <span class="text-slate-400">TOTAL SISA: </span>
+                    <strong id="statPendingSummary" class="text-cyber-danger">0 Koli / 0 Kg</strong>
+                </div>
+            </div>
+
+            <div class="bg-cyber-card border border-slate-800 rounded-2xl overflow-hidden">
+                <div class="p-3.5 sm:p-4 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                    <h3 class="font-orbitron font-bold text-xs sm:text-sm text-white">ANTREAN MUATAN TERTINGGAL</h3>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <select id="filterPendingModa" onchange="renderPendingRecapTab()" class="cyber-input rounded-xl px-3 py-1.5 text-xs font-mono">
+                            <option value="ALL">Semua Moda (Udara & Darat)</option>
+                            <option value="UDARA">Jalur Udara</option>
+                            <option value="DARAT">Jalur Darat</option>
+                        </select>
+                        <input type="text" id="filterPendingSearch" oninput="renderPendingRecapTab()" placeholder="Cari satuan, barang, pesawat..." class="cyber-input rounded-xl px-3 py-1.5 text-xs">
+                    </div>
+                </div>
+
+                <!-- Tampilan Kartu HP -->
+                <div id="pendingMobileCardsList" class="md:hidden divide-y divide-slate-800"></div>
+
+                <!-- Tampilan Tabel Desktop -->
+                <div class="hidden md:block overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-950 text-[11px] font-mono text-slate-400 uppercase border-b border-slate-800">
+                                <th class="p-3.5">Tanggal / ID</th>
+                                <th class="p-3.5">Moda & Rute</th>
+                                <th class="p-3.5">Nama Barang</th>
+                                <th class="p-3.5">Satuan Penerima</th>
+                                <th class="p-3.5 text-right">Sisa Belum Terkirim</th>
+                                <th class="p-3.5 text-right">Berat Sisa</th>
+                                <th class="p-3.5">Keterangan</th>
+                                <th class="p-3.5 text-center">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pendingTableBody" class="divide-y divide-slate-800/80 text-xs"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- TAB 4: REKAPITULASI DATA PER TUJUAN & PER SATUAN (INDEPENDEN)     -->
+        <!-- ================================================================= -->
+        <section id="view-recap-unit" class="hidden space-y-4">
+            <div class="bg-cyber-card border border-orange-500/40 rounded-2xl p-3.5 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <div>
+                    <h2 class="font-orbitron font-black text-sm sm:text-lg text-orange-400 flex items-center gap-2">
+                        <i class="fa-solid fa-sitemap"></i> REKAPITULASI DATA PER TUJUAN & PER SATUAN
+                    </h2>
+                    <p class="text-xs text-slate-300 mt-0.5">Data rekapitulasi tersimpan mandiri (tidak ikut terhapus jika riwayat di Tab 2 dihapus).</p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" id="btnGroupBySatuan" onclick="setRecapGroupingMode('SATUAN')" class="px-3.5 py-2 rounded-xl korpasgat-jingga-gradient text-white font-orbitron font-bold text-xs shadow">
+                        Per Satuan Korpasgat
+                    </button>
+                    <button type="button" id="btnGroupByLanud" onclick="setRecapGroupingMode('LANUD')" class="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 hover:text-white font-orbitron font-bold text-xs">
+                        Per Lanud / Hub Tujuan
+                    </button>
+                    <button type="button" onclick="exportRecapUnitCSV()" class="px-3 py-2 rounded-xl bg-emerald-500/20 border border-emerald-400 text-cyber-lime font-orbitron font-bold text-xs">
+                        <i class="fa-solid fa-file-csv mr-1"></i> Ekspor CSV
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-cyber-card border border-slate-800 rounded-2xl overflow-hidden">
+                <div class="p-3.5 sm:p-4 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                    <span class="font-mono text-xs text-orange-300 font-bold">TABEL AKUMULASI LOGISTIK</span>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <select id="filterUnitModa" onchange="renderUnitAndDestRecapTab()" class="cyber-input rounded-xl px-3 py-1.5 text-xs font-mono">
+                            <option value="ALL">Semua Moda (Udara & Darat)</option>
+                            <option value="UDARA">Jalur Udara</option>
+                            <option value="DARAT">Jalur Darat</option>
+                        </select>
+                        <input type="text" id="filterUnitSearch" oninput="renderUnitAndDestRecapTab()" placeholder="Cari satuan atau tujuan..." class="cyber-input rounded-xl px-3 py-1.5 text-xs">
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-950 text-[11px] font-mono text-slate-400 uppercase border-b border-slate-800">
+                                <th class="p-3.5">No</th>
+                                <th id="thRecapEntityTitle" class="p-3.5">Satuan Penerima Korpasgat</th>
+                                <th class="p-3.5">Jenis Muatan</th>
+                                <th class="p-3.5 text-right">Total Manifest</th>
+                                <th class="p-3.5 text-right">Terkirim</th>
+                                <th class="p-3.5 text-right">Belum Terkirim</th>
+                                <th class="p-3.5 text-center">Progres</th>
+                                <th class="p-3.5 text-center">Hapus Rekap</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recapUnitTableBody" class="divide-y divide-slate-800/80 text-xs"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <!-- ===================================================================== -->
-    <!-- TAB 2: REKAP BARANG TERKIRIM & TUJUAN (COMPACT 1-SCREEN MOBILE FIT)   -->
-    <!-- ===================================================================== -->
-    <section id="view-sent" class="hidden flex-1 max-w-7xl w-full mx-auto px-2.5 sm:px-4 py-3 sm:py-6 space-y-4 sm:space-y-6">
-        <!-- Ringkasan Statistik Terkirim (Grid 3 kolom compact di HP) -->
-        <div class="grid grid-cols-3 gap-2 sm:gap-4">
-            <div class="bg-cyber-card/90 border border-emerald-500/40 rounded-xl sm:rounded-2xl p-2.5 sm:p-4 text-center sm:text-left">
-                <span class="block text-[9px] sm:text-xs font-mono text-emerald-400 uppercase truncate">TERKIRIM</span>
-                <div id="statSentKoli" class="font-orbitron font-black text-sm sm:text-2xl text-cyber-lime neon-text-lime mt-0.5">0 Koli</div>
-            </div>
-            <div class="bg-cyber-card/90 border border-orange-500/40 rounded-xl sm:rounded-2xl p-2.5 sm:p-4 text-center sm:text-left">
-                <span class="block text-[9px] sm:text-xs font-mono text-orange-300 uppercase truncate">TONASE</span>
-                <div id="statSentWeight" class="font-orbitron font-black text-sm sm:text-2xl text-white mt-0.5">0 Kg</div>
-            </div>
-            <div class="bg-cyber-card/90 border border-fuchsia-500/40 rounded-xl sm:rounded-2xl p-2.5 sm:p-4 text-center sm:text-left">
-                <span class="block text-[9px] sm:text-xs font-mono text-fuchsia-300 uppercase truncate">SATUAN</span>
-                <div id="statSentDestinations" class="font-orbitron font-black text-sm sm:text-2xl text-cyber-magenta mt-0.5">0 Unit</div>
-            </div>
-        </div>
-
-        <!-- Ringkasan Per Satuan Tujuan -->
-        <div class="bg-cyber-card/90 border border-slate-800 rounded-2xl p-3.5 sm:p-5">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3 sm:mb-4">
-                <h3 class="font-orbitron font-bold text-xs sm:text-base text-orange-400 flex items-center gap-1.5">
-                    <i class="fa-solid fa-map-location-dot"></i> RINGKASAN PER SATUAN TUJUAN
-                </h3>
-                <div class="flex items-center gap-1.5">
-                    <button type="button" onclick="exportSentCSV()" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-500/50 text-cyber-lime font-mono text-[11px] hover:bg-emerald-500/30">
-                        <i class="fa-solid fa-file-csv"></i> CSV
-                    </button>
-                    <button type="button" onclick="resetToSampleData()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 font-mono text-[11px] hover:text-white">
-                        <i class="fa-solid fa-rotate"></i> Contoh
-                    </button>
-                </div>
-            </div>
-            <div id="sentDestinationCards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3"></div>
-        </div>
-
-        <!-- Filter & Daftar Log Terkirim (Kartu di HP, Tabel di Desktop) -->
-        <div class="bg-cyber-card/90 border border-slate-800 rounded-2xl overflow-hidden">
-            <div class="p-3 sm:p-4 bg-slate-950/90 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                <h3 class="font-orbitron font-bold text-xs sm:text-sm text-white">LOG MANIFEST BARANG TERKIRIM</h3>
-                <div class="grid grid-cols-1 sm:flex items-center gap-2">
-                    <select id="filterSentModa" onchange="renderSentRecapTab()" class="cyber-input rounded-lg px-2.5 py-1.5 text-xs font-mono w-full sm:w-auto">
-                        <option value="ALL">Semua Moda (Udara & Darat)</option>
-                        <option value="UDARA">Jalur Udara</option>
-                        <option value="DARAT">Jalur Darat</option>
-                    </select>
-                    <input type="text" id="filterSentSearch" oninput="renderSentRecapTab()" placeholder="Cari satuan, barang, pesawat..." class="cyber-input rounded-lg px-2.5 py-1.5 text-xs w-full sm:w-56">
-                </div>
-            </div>
-
-            <!-- Mobile Card List (Tampil di HP agar 1 layar penuh tanpa horizontal scroll) -->
-            <div id="sentMobileCardsList" class="md:hidden divide-y divide-slate-800/80"></div>
-
-            <!-- Desktop Table (Tampil di layar sedang/besar) -->
-            <div class="hidden md:block overflow-x-auto">
-                <table class="w-full text-left border-collapse">
-                    <thead>
-                        <tr class="bg-slate-950 text-[11px] font-mono text-orange-300 uppercase border-b border-slate-800">
-                            <th class="p-3.5">Tanggal / ID</th>
-                            <th class="p-3.5">Moda & Rute</th>
-                            <th class="p-3.5">Nama Barang</th>
-                            <th class="p-3.5">Satuan Penerima</th>
-                            <th class="p-3.5 text-right">Terangkut</th>
-                            <th class="p-3.5 text-right">Berat Terkirim</th>
-                            <th class="p-3.5 text-center">Aksi / Edit</th>
-                        </tr>
-                    </thead>
-                    <tbody id="sentTableBody" class="divide-y divide-slate-800/70 text-xs sm:text-sm"></tbody>
-                </table>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- TAB 3: REKAP BARANG BELUM TERKIRIM / PENDING (COMPACT 1-SCREEN HP)    -->
-    <!-- ===================================================================== -->
-    <section id="view-pending" class="hidden flex-1 max-w-7xl w-full mx-auto px-2.5 sm:px-4 py-3 sm:py-6 space-y-4 sm:space-y-6">
-        <div class="bg-rose-950/30 border border-rose-500/40 rounded-2xl p-3.5 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-            <div>
-                <h2 class="font-orbitron font-black text-xs sm:text-lg text-cyber-danger neon-text-danger flex items-center gap-1.5">
-                    <i class="fa-solid fa-triangle-exclamation"></i> BARANG BELUM TERKIRIM / OFFLOAD
-                </h2>
-                <p class="text-[11px] sm:text-xs font-mono text-slate-300 mt-0.5">Ketuk "Edit" untuk ubah jumlah terangkut/sisa, atau "Lunas" untuk selesaikan.</p>
-            </div>
-            <div class="bg-slate-950/90 border border-rose-500/50 rounded-xl px-3 py-2 flex sm:block items-center justify-between sm:text-right">
-                <span class="text-[10px] font-mono text-rose-300 uppercase">SISA TERTINGGAL:</span>
-                <span id="statPendingSummary" class="font-orbitron font-black text-xs sm:text-lg text-cyber-danger">0 Koli / 0 Kg</span>
-            </div>
-        </div>
-
-        <div class="bg-cyber-card/90 border border-slate-800 rounded-2xl overflow-hidden">
-            <div class="p-3 sm:p-4 bg-slate-950/90 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                <h3 class="font-orbitron font-bold text-xs sm:text-sm text-white">ANTRIAN MUATAN BELUM TERANGKUT</h3>
-                <div class="grid grid-cols-1 sm:flex items-center gap-2">
-                    <select id="filterPendingModa" onchange="renderPendingRecapTab()" class="cyber-input rounded-lg px-2.5 py-1.5 text-xs font-mono w-full sm:w-auto">
-                        <option value="ALL">Semua Moda (Udara & Darat)</option>
-                        <option value="UDARA">Jalur Udara</option>
-                        <option value="DARAT">Jalur Darat</option>
-                    </select>
-                    <input type="text" id="filterPendingSearch" oninput="renderPendingRecapTab()" placeholder="Cari satuan, barang..." class="cyber-input rounded-lg px-2.5 py-1.5 text-xs w-full sm:w-56">
-                </div>
-            </div>
-
-            <!-- Mobile Card List (Tampil di HP agar 1 layar penuh tanpa horizontal scroll) -->
-            <div id="pendingMobileCardsList" class="md:hidden divide-y divide-slate-800/80"></div>
-
-            <!-- Desktop Table -->
-            <div class="hidden md:block overflow-x-auto">
-                <table class="w-full text-left border-collapse">
-                    <thead>
-                        <tr class="bg-slate-950 text-[11px] font-mono text-rose-300 uppercase border-b border-slate-800">
-                            <th class="p-3.5">Tanggal / ID</th>
-                            <th class="p-3.5">Moda & Rute</th>
-                            <th class="p-3.5">Nama Barang</th>
-                            <th class="p-3.5">Satuan Penerima</th>
-                            <th class="p-3.5 text-right">Sisa Koli</th>
-                            <th class="p-3.5 text-right">Sisa Berat</th>
-                            <th class="p-3.5">Keterangan</th>
-                            <th class="p-3.5 text-center">Aksi / Edit</th>
-                        </tr>
-                    </thead>
-                    <tbody id="pendingTableBody" class="divide-y divide-slate-800/70 text-xs sm:text-sm"></tbody>
-                </table>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- TAB 4: REKAP DATA PER TUJUAN & PER SATUAN                             -->
-    <!-- ===================================================================== -->
-    <section id="view-recap-unit" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 py-6 space-y-6">
-        <div class="rounded-2xl p-5 border border-orange-500/50 bg-gradient-to-r from-orange-950/60 via-slate-900/90 to-slate-950/90 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-[0_0_25px_rgba(255,106,0,0.2)]">
-            <div>
-                <h2 class="font-orbitron font-black text-base sm:text-xl text-white neon-text-jingga flex items-center gap-2">
-                    <i class="fa-solid fa-sitemap text-orange-400"></i> REKAPITULASI DATA PER TUJUAN & PER SATUAN
-                </h2>
-                <p class="text-xs font-mono text-orange-200/80 mt-1">Akumulasi volume pengiriman (Terkirim vs Belum Terkirim) berdasarkan Satuan Jajaran Korpasgat dan Lanud/Hub Tujuan.</p>
-            </div>
-            <div class="flex flex-wrap items-center gap-2">
-                <button type="button" onclick="exportRecapUnitCSV()" class="px-3.5 py-2 rounded-xl korpasgat-jingga-gradient text-white font-orbitron font-bold text-xs shadow-[0_0_15px_rgba(255,106,0,0.4)] hover:brightness-110 transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-file-excel"></i> Ekspor Rekap Satuan (CSV)
-                </button>
-            </div>
-        </div>
-
-        <div class="bg-cyber-card/90 border border-orange-500/30 rounded-2xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
-            <div class="flex items-center gap-2">
-                <button type="button" id="btnGroupBySatuan" onclick="setRecapGroupingMode('SATUAN')" class="px-3.5 py-2 rounded-xl korpasgat-jingga-gradient text-white font-orbitron font-bold text-xs shadow">
-                    <i class="fa-solid fa-shield-halved mr-1"></i> Kelompok Per Satuan Penerima
-                </button>
-                <button type="button" id="btnGroupByLanud" onclick="setRecapGroupingMode('LANUD')" class="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 hover:text-white font-orbitron font-bold text-xs">
-                    <i class="fa-solid fa-plane-arrival mr-1"></i> Kelompok Per Lanud / Hub Tujuan
-                </button>
-            </div>
-            <div class="flex flex-wrap items-center gap-2">
-                <select id="filterUnitModa" onchange="renderUnitAndDestRecapTab()" class="cyber-input rounded-xl px-3 py-2 text-xs font-mono">
-                    <option value="ALL">Semua Moda (Udara & Darat)</option>
-                    <option value="UDARA">Jalur Udara</option>
-                    <option value="DARAT">Jalur Darat</option>
-                </select>
-                <input type="text" id="filterUnitSearch" oninput="renderUnitAndDestRecapTab()" placeholder="Cari satuan / lanud / barang..." class="cyber-input rounded-xl px-3 py-2 text-xs w-60">
-            </div>
-        </div>
-
-        <div class="bg-cyber-card/90 border border-orange-500/30 rounded-2xl overflow-hidden">
-            <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse">
-                    <thead>
-                        <tr class="bg-slate-950 text-[11px] font-mono text-orange-300 uppercase border-b border-orange-500/30">
-                            <th class="p-3.5">No</th>
-                            <th id="thRecapEntityTitle" class="p-3.5">Satuan Penerima Korpasgat</th>
-                            <th class="p-3.5">Rincian Item Barang</th>
-                            <th class="p-3.5 text-right">Total Manifest</th>
-                            <th class="p-3.5 text-right text-cyber-lime">Terkirim</th>
-                            <th class="p-3.5 text-right text-cyber-danger">Belum Terkirim</th>
-                            <th class="p-3.5 text-center">Progres</th>
-                            <th class="p-3.5 text-center">Aksi</th>
-                        </tr>
-                    </thead>
-                    <tbody id="recapUnitTableBody" class="divide-y divide-slate-800/70 text-xs sm:text-sm"></tbody>
-                </table>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- MODAL KONFIRMASI HAPUS REKAPITULASI (YAKIN / TIDAK)                   -->
+    <!-- MODAL KONFIRMASI HAPUS REKAPITULASI (TAB 4 - YAKIN / TIDAK)           -->
     <!-- ===================================================================== -->
     <div id="deleteRecapConfirmModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-cyber-card border-2 border-rose-500 rounded-2xl max-w-md w-full p-5 shadow-[0_0_35px_rgba(255,42,85,0.4)] space-y-4">
-            <div class="flex items-center gap-3 text-cyber-danger">
-                <div class="w-10 h-10 rounded-xl bg-rose-500/20 border border-rose-500 flex items-center justify-center shrink-0">
+            <div class="flex items-center gap-3 text-rose-400">
+                <div class="w-10 h-10 rounded-xl bg-rose-500/20 border border-rose-400 flex items-center justify-center shrink-0">
                     <i class="fa-solid fa-trash-can text-lg"></i>
                 </div>
                 <div>
-                    <h3 class="font-orbitron font-black text-sm sm:text-base text-rose-300">KONFIRMASI HAPUS REKAP</h3>
-                    <p class="text-[11px] font-mono text-slate-400">Hapus Data Rekapitulasi Satuan / Tujuan</p>
+                    <h3 class="font-orbitron font-black text-sm sm:text-base text-rose-300">KONFIRMASI HAPUS REKAPITULASI</h3>
+                    <p class="text-[11px] font-mono text-slate-400">Hapus Akumulasi Data Per Satuan / Tujuan</p>
                 </div>
             </div>
-            <div class="text-xs sm:text-sm text-slate-200 leading-relaxed bg-slate-950/90 border border-rose-500/30 rounded-xl p-3 space-y-1">
-                <p>Apakah Anda <strong class="text-rose-300">YAKIN</strong> ingin menghapus data rekapitulasi untuk:</p>
-                <p id="delRecapTargetLabel" class="font-orbitron font-bold text-orange-300 text-xs sm:text-sm">-</p>
+            <div class="p-3 rounded-xl bg-slate-950/90 border border-rose-500/30 text-xs text-slate-200 space-y-1.5">
+                <p>Anda yakin ingin menghapus data rekapitulasi untuk:</p>
+                <div id="delRecapTargetLabel" class="font-bold text-orange-300 text-sm">-</div>
+                <p class="text-[11px] text-slate-400 pt-1">Catatan: Penghapusan ini hanya menghapus baris pada Tab 4 Rekapitulasi dan tidak menghapus log riwayat di Tab 2.</p>
             </div>
             <div class="flex items-center justify-end gap-2.5 pt-1">
                 <button type="button" onclick="closeDeleteRecapModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-orbitron font-bold text-xs">
                     Tidak (Batal)
                 </button>
-                <button type="button" onclick="confirmDeleteRecapEntry()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-rose-600 to-red-600 text-white font-orbitron font-black text-xs shadow-lg hover:brightness-110">
-                    <i class="fa-solid fa-trash mr-1"></i> Yakin, Hapus
+                <button type="button" onclick="confirmDeleteRecapEntry()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-rose-600 to-red-600 text-white font-orbitron font-black text-xs shadow-lg">
+                    Yakin, Hapus
                 </button>
             </div>
         </div>
     </div>
 
     <!-- ===================================================================== -->
-    <!-- MODAL EDIT STATUS TERANGKUT / BELUM TERKIRIM (SETELAH DISIMPAN)       -->
+    <!-- MODAL EDIT LENGKAP SEMUA SUB LAPORAN & STATUS LOADING (SETELAH SIMPAN)-->
     <!-- ===================================================================== -->
-    <div id="editLoadingStatusModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-cyber-card border-2 border-orange-500 rounded-2xl max-w-md w-full p-5 shadow-[0_0_40px_rgba(255,106,0,0.4)] space-y-4">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+    <div id="editLoadingStatusModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4">
+        <div class="bg-cyber-card border-2 border-orange-500 rounded-2xl max-w-xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-[0_0_40px_rgba(255,106,0,0.4)]">
+            <div class="p-4 bg-slate-950 border-b border-slate-800 flex items-center justify-between shrink-0">
                 <div>
-                    <h3 class="font-orbitron font-black text-base text-orange-400 flex items-center gap-2">
-                        <i class="fa-solid fa-pen-to-square"></i> EDIT STATUS LOADING BARANG
+                    <h3 class="font-orbitron font-black text-sm sm:text-base text-orange-400 flex items-center gap-2">
+                        <i class="fa-solid fa-pen-to-square"></i> EDIT LENGKAP DATA & LOADING
                     </h3>
                     <p id="editModalSubtitle" class="text-[11px] font-mono text-slate-400 mt-0.5">#CRG-0000</p>
                 </div>
@@ -734,37 +713,105 @@
                 </button>
             </div>
 
-            <div class="p-3 rounded-xl bg-slate-950/90 border border-slate-800 space-y-1 text-xs">
-                <div class="text-slate-400 font-mono text-[10px]">NAMA BARANG & SATUAN PENERIMA:</div>
-                <div id="editModalItemName" class="font-bold text-white text-sm">-</div>
-                <div id="editModalItemTujuan" class="text-orange-300 font-mono text-xs">-</div>
-                <div class="pt-1 text-slate-300 font-mono">
-                    Total Manifest: <span id="editModalTotalQty" class="font-bold text-cyan-300">0 Koli</span> (<span id="editModalUnitWeight">0</span> Kg/Koli)
+            <div class="p-4 space-y-3.5 overflow-y-auto flex-1 text-xs">
+                <!-- Sub 1: Moda, Tanggal & Armada -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <div>
+                        <label class="block text-[10px] font-mono uppercase text-orange-300 mb-1">Moda Jalur</label>
+                        <select id="editInpModa" class="cyber-input w-full rounded-xl px-2.5 py-2 text-xs font-mono font-bold">
+                            <option value="UDARA">JALUR UDARA</option>
+                            <option value="DARAT">JALUR DARAT</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-mono uppercase text-orange-300 mb-1">Tanggal Kirim</label>
+                        <input type="date" id="editInpTglKirim" class="cyber-input w-full rounded-xl px-2.5 py-2 text-xs font-mono">
+                    </div>
+                    <div class="combo-wrapper relative">
+                        <label class="block text-[10px] font-mono uppercase text-orange-300 mb-1">Pesawat / Armada</label>
+                        <input type="text" id="editInpNomorArmada" autocomplete="off"
+                            onfocus="showEditComboDropdown('armada')"
+                            oninput="filterEditComboDropdown('armada', this.value, false)"
+                            class="cyber-input w-full rounded-xl px-2.5 py-2 text-xs font-mono font-bold uppercase">
+                        <div id="edit-combo-armada" class="combo-dropdown-list hidden absolute left-0 right-0 z-40 mt-1 max-h-48 overflow-y-auto rounded-xl bg-slate-900 border border-orange-400/60 shadow-2xl"></div>
+                    </div>
                 </div>
-            </div>
 
-            <div class="grid grid-cols-2 gap-3">
+                <!-- Sub 2: Rute Asal & Tujuan -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div class="combo-wrapper relative">
+                        <label class="block text-[10px] font-mono uppercase text-orange-300 mb-1">Lanud / Lokasi Asal (Dari)</label>
+                        <input type="text" id="editInpRuteDari" autocomplete="off"
+                            onfocus="showEditComboDropdown('dari')"
+                            oninput="filterEditComboDropdown('dari', this.value, false)"
+                            class="cyber-input w-full rounded-xl px-2.5 py-2 text-xs font-semibold uppercase">
+                        <div id="edit-combo-dari" class="combo-dropdown-list hidden absolute left-0 right-0 z-40 mt-1 max-h-48 overflow-y-auto rounded-xl bg-slate-900 border border-orange-400/60 shadow-2xl"></div>
+                    </div>
+                    <div class="combo-wrapper relative">
+                        <label class="block text-[10px] font-mono uppercase text-cyan-300 mb-1">Lanud / Lokasi Tujuan (Ke)</label>
+                        <input type="text" id="editInpRuteKe" autocomplete="off"
+                            onfocus="showEditComboDropdown('ke')"
+                            oninput="filterEditComboDropdown('ke', this.value, false)"
+                            class="cyber-input w-full rounded-xl px-2.5 py-2 text-xs font-semibold uppercase">
+                        <div id="edit-combo-ke" class="combo-dropdown-list hidden absolute left-0 right-0 z-40 mt-1 max-h-48 overflow-y-auto rounded-xl bg-slate-900 border border-cyan-400/60 shadow-2xl"></div>
+                    </div>
+                </div>
+
+                <!-- Sub 3: Nama Barang & Satuan Penerima -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 border-t border-slate-800">
+                    <div>
+                        <label class="block text-[10px] font-mono uppercase text-cyber-magenta mb-1">Nama Barang / Alpal</label>
+                        <input type="text" id="editInpNamaBarang" class="cyber-input w-full rounded-xl px-2.5 py-2 text-xs font-bold">
+                    </div>
+                    <div class="combo-wrapper relative">
+                        <label class="block text-[10px] font-mono uppercase text-orange-300 mb-1">Satuan Penerima Korpasgat</label>
+                        <input type="text" id="editInpTujuanSatuan" autocomplete="off"
+                            onfocus="showEditComboDropdown('satuan')"
+                            oninput="filterEditComboDropdown('satuan', this.value, false)"
+                            class="cyber-input w-full rounded-xl px-2.5 py-2 text-xs font-semibold text-orange-200">
+                        <div id="edit-combo-satuan" class="combo-dropdown-list hidden absolute left-0 right-0 z-40 mt-1 max-h-48 overflow-y-auto rounded-xl bg-slate-900 border border-orange-400/60 shadow-2xl"></div>
+                    </div>
+                </div>
+
+                <!-- Sub 4: Kuantitas, Berat Satuan, Terangkut & Belum Terkirim -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                    <div>
+                        <label class="block text-[10px] font-mono uppercase text-slate-300 mb-1">Jumlah Satuan</label>
+                        <input type="number" id="editInpJumlahSatuan" min="1" oninput="syncEditLoadingInputs('jumlah')" class="cyber-input w-full rounded-xl px-2.5 py-2 text-sm font-mono font-bold text-white">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-mono uppercase text-cyan-300 mb-1">Berat Satuan (Kg)</label>
+                        <input type="number" id="editInpBeratSatuan" min="0" step="0.1" oninput="syncEditLoadingInputs('berat')" class="cyber-input w-full rounded-xl px-2.5 py-2 text-sm font-mono font-bold text-cyan-300">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-mono uppercase text-cyber-lime font-bold mb-1">Terangkut (Koli)</label>
+                        <input type="number" id="editInpTerangkut" min="0" oninput="syncEditLoadingInputs('terangkut')" class="cyber-input w-full rounded-xl px-2.5 py-2 text-sm font-mono font-bold text-cyber-lime border-emerald-500/50">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-mono uppercase text-cyber-danger font-bold mb-1">Belum Terkirim</label>
+                        <input type="number" id="editInpTidakTerangkut" min="0" oninput="syncEditLoadingInputs('tidakTerangkut')" class="cyber-input w-full rounded-xl px-2.5 py-2 text-sm font-mono font-bold text-cyber-danger border-rose-500/50">
+                    </div>
+                </div>
+
+                <!-- Ringkasan Kalkulasi Berat Otomatis -->
+                <div class="px-3 py-2 rounded-xl bg-slate-950/90 border border-slate-800 flex items-center justify-between text-[11px] font-mono">
+                    <span class="text-slate-400">Subtotal Berat Item: <strong id="editModalTotalWeightPreview" class="text-white">0 Kg</strong></span>
+                    <span class="text-emerald-400">Berat Terkirim: <strong id="editModalSentWeightPreview" class="text-cyber-lime">0 Kg</strong></span>
+                </div>
+
+                <!-- Sub 5: Keterangan -->
                 <div>
-                    <label class="block text-[11px] font-mono uppercase text-cyber-lime font-bold mb-1">Terangkut / Terkirim (Koli)</label>
-                    <input type="number" id="editInpTerangkut" min="0" oninput="syncEditLoadingInputs('terangkut')" class="cyber-input w-full rounded-xl px-3 py-2 text-base font-mono font-bold text-cyber-lime border-emerald-500/50">
-                </div>
-                <div>
-                    <label class="block text-[11px] font-mono uppercase text-cyber-danger font-bold mb-1">Belum Terkirim / Sisa (Koli)</label>
-                    <input type="number" id="editInpTidakTerangkut" min="0" oninput="syncEditLoadingInputs('tidakTerangkut')" class="cyber-input w-full rounded-xl px-3 py-2 text-base font-mono font-bold text-cyber-danger border-rose-500/50">
+                    <label class="block text-[10px] font-mono uppercase text-orange-300 mb-1">Keterangan / Catatan Laporan</label>
+                    <textarea id="editInpKeterangan" rows="2" class="cyber-input w-full rounded-xl px-3 py-2 text-xs"></textarea>
                 </div>
             </div>
 
-            <div>
-                <label class="block text-[11px] font-mono uppercase text-orange-300 mb-1">Update Keterangan Laporan</label>
-                <textarea id="editInpKeterangan" rows="2" class="cyber-input w-full rounded-xl px-3 py-2 text-xs"></textarea>
-            </div>
-
-            <div class="flex items-center justify-end gap-2.5 pt-2">
+            <div class="p-3.5 bg-slate-950 border-t border-slate-800 flex items-center justify-end gap-2.5 shrink-0">
                 <button type="button" onclick="closeEditLoadingModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-orbitron font-bold text-xs">
                     Batal
                 </button>
                 <button type="button" onclick="saveEditedLoadingStatus()" class="px-4 py-2 rounded-xl korpasgat-jingga-gradient text-white font-orbitron font-black text-xs shadow-[0_0_15px_rgba(255,106,0,0.45)] hover:brightness-110">
-                    <i class="fa-solid fa-check mr-1"></i> Simpan Perubahan
+                    <i class="fa-solid fa-check mr-1"></i> Simpan Semua Perubahan
                 </button>
             </div>
         </div>
@@ -2393,27 +2440,115 @@ function doPost(e) {
             if (!rep || !rep.items || !rep.items[itemIndex]) return;
 
             const item = rep.items[itemIndex];
-            const totalQty = parseInt(item.jumlahSatuan, 10) || 0;
+            const totalQty = Math.max(1, parseInt(item.jumlahSatuan, 10) || 1);
+            const unitWeight = Math.max(0, parseFloat(item.beratSatuan) || 0);
             const terangkut = Math.min(totalQty, Math.max(0, parseInt(item.terangkut, 10) || 0));
             const tidakTerangkut = Math.max(0, totalQty - terangkut);
 
             editingTarget = { reportId, itemIdx: itemIndex, totalQty };
 
-            document.getElementById('editModalSubtitle').textContent = `#${rep.code} • ${formatTanggalIndo(rep.tglKirim)} • ${rep.nomorArmada}`;
-            document.getElementById('editModalItemName').textContent = item.namaBarang;
-            document.getElementById('editModalItemTujuan').textContent = `Satuan Penerima: ${item.tujuan || rep.ruteKe}`;
-            document.getElementById('editModalTotalQty').textContent = `${totalQty} Koli`;
-            document.getElementById('editModalUnitWeight').textContent = item.beratSatuan || 0;
+            document.getElementById('editModalSubtitle').textContent = `#${rep.code} • Edit Seluruh Sub Data Laporan & Item #${itemIndex + 1}`;
+            document.getElementById('editInpModa').value = rep.moda || 'UDARA';
+            document.getElementById('editInpTglKirim').value = rep.tglKirim || '';
+            document.getElementById('editInpNomorArmada').value = rep.nomorArmada || '';
+            document.getElementById('editInpRuteDari').value = rep.ruteDari || '';
+            document.getElementById('editInpRuteKe').value = rep.ruteKe || '';
+            document.getElementById('editInpNamaBarang').value = item.namaBarang || '';
+            document.getElementById('editInpTujuanSatuan').value = item.tujuan || rep.ruteKe || '';
 
+            const inpJml = document.getElementById('editInpJumlahSatuan');
+            const inpBrt = document.getElementById('editInpBeratSatuan');
             const inpTerk = document.getElementById('editInpTerangkut');
             const inpTdk = document.getElementById('editInpTidakTerangkut');
+
+            inpJml.value = totalQty;
+            inpBrt.value = unitWeight;
             inpTerk.max = totalQty;
             inpTdk.max = totalQty;
             inpTerk.value = terangkut;
             inpTdk.value = tidakTerangkut;
             document.getElementById('editInpKeterangan').value = rep.keterangan || '';
 
+            updateEditWeightPreview();
             document.getElementById('editLoadingStatusModal').classList.remove('hidden');
+        }
+
+        function updateEditWeightPreview() {
+            const jml = Math.max(1, parseInt(document.getElementById('editInpJumlahSatuan')?.value, 10) || 1);
+            const brt = Math.max(0, parseFloat(document.getElementById('editInpBeratSatuan')?.value) || 0);
+            const terk = Math.max(0, parseInt(document.getElementById('editInpTerangkut')?.value, 10) || 0);
+            const totW = Math.round(jml * brt * 10) / 10;
+            const sentW = Math.round(terk * brt * 10) / 10;
+            const elTot = document.getElementById('editModalTotalWeightPreview');
+            const elSent = document.getElementById('editModalSentWeightPreview');
+            if (elTot) elTot.textContent = `${totW} Kg`;
+            if (elSent) elSent.textContent = `${sentW} Kg`;
+        }
+
+        function showEditComboDropdown(type) {
+            const listEl = document.getElementById(`edit-combo-${type}`);
+            if (!listEl) return;
+            document.querySelectorAll('.combo-dropdown-list').forEach(el => {
+                if (el !== listEl) el.classList.add('hidden');
+            });
+            listEl.classList.remove('hidden');
+            filterEditComboDropdown(type, '', true);
+        }
+
+        function filterEditComboDropdown(type, queryText, showAll = false) {
+            const listEl = document.getElementById(`edit-combo-${type}`);
+            if (!listEl) return;
+            listEl.classList.remove('hidden');
+            const q = showAll ? '' : (queryText || '').toLowerCase().trim();
+
+            let items = [];
+            if (type === 'armada') {
+                const modaVal = document.getElementById('editInpModa')?.value || 'UDARA';
+                const src = modaVal === 'UDARA' ? TNI_AU_AIRCRAFT_LIST : ARMADA_DARAT_LIST;
+                items = src.filter(x => x.nama.toLowerCase().includes(q) || x.kategori.toLowerCase().includes(q))
+                    .map(x => ({ group: x.kategori, nama: x.nama }));
+            } else if (type === 'dari' || type === 'ke') {
+                items = TNI_AU_LANUD_LIST.filter(x => x.nama.toLowerCase().includes(q) || x.koops.toLowerCase().includes(q))
+                    .map(x => ({ group: x.koops, nama: x.nama }));
+            } else if (type === 'satuan') {
+                items = satuanList.filter(x => x.nama.toLowerCase().includes(q) || x.wilayah.toLowerCase().includes(q))
+                    .map(x => ({ group: x.wilayah, nama: x.nama }));
+            }
+
+            if (items.length === 0) {
+                listEl.innerHTML = `<div class="px-3 py-2 text-[11px] font-mono text-slate-400">Input kustom: <span class="text-orange-300 font-bold">"${escapeHTML(queryText)}"</span></div>`;
+                return;
+            }
+
+            const grouped = {};
+            items.forEach(it => {
+                if (!grouped[it.group]) grouped[it.group] = [];
+                grouped[it.group].push(it.nama);
+            });
+
+            listEl.innerHTML = Object.entries(grouped).map(([grp, list]) => `
+                <div class="border-b border-slate-800 last:border-b-0">
+                    <div class="px-3 py-1 bg-slate-950 text-[10px] font-mono font-bold text-orange-400 sticky top-0">${grp}</div>
+                    ${list.map(nama => `
+                        <button type="button" onclick="selectEditComboValue('${type}', '${nama.replace(/'/g, "\\'")}')"
+                            class="w-full text-left px-3 py-1.5 text-xs text-slate-200 hover:bg-orange-500/20 hover:text-white transition">
+                            ${nama}
+                        </button>
+                    `).join('')}
+                </div>
+            `).join('');
+        }
+
+        function selectEditComboValue(type, val) {
+            const mapIds = {
+                armada: 'editInpNomorArmada',
+                dari: 'editInpRuteDari',
+                ke: 'editInpRuteKe',
+                satuan: 'editInpTujuanSatuan'
+            };
+            const inp = document.getElementById(mapIds[type]);
+            if (inp) inp.value = val;
+            document.getElementById(`edit-combo-${type}`)?.classList.add('hidden');
         }
 
         function closeEditLoadingModal() {
@@ -2422,18 +2557,27 @@ function doPost(e) {
         }
 
         function syncEditLoadingInputs(changedField) {
-            const maxQty = editingTarget.totalQty;
+            const inpJml = document.getElementById('editInpJumlahSatuan');
             const inpTerk = document.getElementById('editInpTerangkut');
             const inpTdk = document.getElementById('editInpTidakTerangkut');
 
-            if (changedField === 'terangkut') {
+            let maxQty = Math.max(1, parseInt(inpJml.value, 10) || 1);
+            editingTarget.totalQty = maxQty;
+            inpTerk.max = maxQty;
+            inpTdk.max = maxQty;
+
+            if (changedField === 'jumlah') {
+                let curTerk = Math.min(maxQty, Math.max(0, parseInt(inpTerk.value, 10) || 0));
+                inpTerk.value = curTerk;
+                inpTdk.value = maxQty - curTerk;
+            } else if (changedField === 'terangkut') {
                 let val = Math.max(0, parseInt(inpTerk.value, 10) || 0);
                 if (val > maxQty) {
                     val = maxQty;
                     inpTerk.value = val;
                 }
                 inpTdk.value = maxQty - val;
-            } else {
+            } else if (changedField === 'tidakTerangkut') {
                 let val = Math.max(0, parseInt(inpTdk.value, 10) || 0);
                 if (val > maxQty) {
                     val = maxQty;
@@ -2441,23 +2585,42 @@ function doPost(e) {
                 }
                 inpTerk.value = maxQty - val;
             }
+            updateEditWeightPreview();
         }
 
         async function saveEditedLoadingStatus() {
-            const { reportId, itemIdx, totalQty } = editingTarget;
+            const { reportId, itemIdx } = editingTarget;
             if (reportId === null || itemIdx === null) return;
 
             const rep = cloudReports.find(r => r.id === reportId);
             if (!rep || !rep.items[itemIdx]) return;
 
-            const newTerangkut = Math.min(totalQty, Math.max(0, parseInt(document.getElementById('editInpTerangkut').value, 10) || 0));
-            const newTidakTerangkut = Math.max(0, totalQty - newTerangkut);
+            const newModa = document.getElementById('editInpModa').value || rep.moda;
+            const newTglKirim = document.getElementById('editInpTglKirim').value || rep.tglKirim;
+            const newNomorArmada = document.getElementById('editInpNomorArmada').value.trim().toUpperCase() || rep.nomorArmada;
+            const newRuteDari = document.getElementById('editInpRuteDari').value.trim().toUpperCase() || rep.ruteDari;
+            const newRuteKe = document.getElementById('editInpRuteKe').value.trim().toUpperCase() || rep.ruteKe;
+
+            const newNamaBarang = document.getElementById('editInpNamaBarang').value.trim();
+            if (!newNamaBarang) {
+                showToast('Nama barang tidak boleh kosong!', 'danger');
+                return;
+            }
+            const newTujuanSatuan = document.getElementById('editInpTujuanSatuan').value.trim() || newRuteKe;
+            const newJumlahSatuan = Math.max(1, parseInt(document.getElementById('editInpJumlahSatuan').value, 10) || 1);
+            const newBeratSatuan = Math.max(0, parseFloat(document.getElementById('editInpBeratSatuan').value) || 0);
+            const newTerangkut = Math.min(newJumlahSatuan, Math.max(0, parseInt(document.getElementById('editInpTerangkut').value, 10) || 0));
+            const newTidakTerangkut = Math.max(0, newJumlahSatuan - newTerangkut);
             const newKeterangan = document.getElementById('editInpKeterangan').value.trim();
 
             const updatedItems = rep.items.map((it, idx) => {
                 if (idx === itemIdx) {
                     return {
                         ...it,
+                        namaBarang: newNamaBarang,
+                        tujuan: newTujuanSatuan,
+                        jumlahSatuan: newJumlahSatuan,
+                        beratSatuan: newBeratSatuan,
                         terangkut: newTerangkut,
                         tidakTerangkut: newTidakTerangkut
                     };
@@ -2468,11 +2631,16 @@ function doPost(e) {
             try {
                 await pushReportToStorage({
                     ...rep,
+                    moda: newModa,
+                    tglKirim: newTglKirim,
+                    nomorArmada: newNomorArmada,
+                    ruteDari: newRuteDari,
+                    ruteKe: newRuteKe,
                     keterangan: newKeterangan,
                     items: updatedItems
                 }, 'upsert');
                 closeEditLoadingModal();
-                showToast('Perubahan status terangkut/sisa berhasil disimpan!', 'lime');
+                showToast('Seluruh perubahan sub data & loading berhasil disimpan!', 'lime');
             } catch (err) {
                 console.error('Gagal menyimpan edit:', err);
                 showToast('Gagal menyimpan perubahan.', 'danger');
@@ -3056,7 +3224,10 @@ function doPost(e) {
             if (tglInput && !tglInput.value) {
                 tglInput.value = new Date().toISOString().slice(0, 10);
             }
-            document.getElementById('prevReportId').textContent = `#CRG-${Math.floor(1000 + Math.random() * 9000)}`;
+            const prevIdEl = document.getElementById('prevReportId');
+            if (prevIdEl) {
+                prevIdEl.textContent = `#CRG-${Math.floor(1000 + Math.random() * 9000)}`;
+            }
             tglInput?.addEventListener('change', updateLivePreview);
             initDefaultCargoItems();
             initCloudDatabase();
@@ -3109,6 +3280,9 @@ function doPost(e) {
         window.closeEditLoadingModal = closeEditLoadingModal;
         window.syncEditLoadingInputs = syncEditLoadingInputs;
         window.saveEditedLoadingStatus = saveEditedLoadingStatus;
+        window.showEditComboDropdown = showEditComboDropdown;
+        window.filterEditComboDropdown = filterEditComboDropdown;
+        window.selectEditComboValue = selectEditComboValue;
         window.markPendingItemAsSent = markPendingItemAsSent;
         window.deleteReportById = deleteReportById;
         window.exportSentCSV = exportSentCSV;
