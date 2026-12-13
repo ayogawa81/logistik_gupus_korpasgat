@@ -442,18 +442,20 @@
                     </div>
 
                     <!-- Rute Pengiriman Box -->
-                    <div class="bg-slate-900/90 border border-orange-500/25 rounded-xl p-2.5 flex items-center justify-between gap-1.5">
+                    <div class="bg-slate-900/90 border border-orange-500/25 rounded-xl p-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
                         <div class="flex-1 min-w-0">
-                            <div class="text-[8px] sm:text-[9px] font-mono text-slate-400 uppercase">DARI (ASAL)</div>
-                            <div id="prevDari" class="font-orbitron font-bold text-[10px] sm:text-xs text-white truncate">LANUD HUSEIN SASTRANEGARA</div>
+                            <div class="text-[8px] sm:text-[9px] font-mono text-slate-400 uppercase mb-0.5">DARI (ASAL)</div>
+                            <div id="prevDari" class="font-orbitron font-bold text-[10px] sm:text-[11px] text-white leading-snug break-words whitespace-normal">LANUD HUSEIN SASTRANEGARA (BDO - BANDUNG)</div>
                         </div>
-                        <div class="flex flex-col items-center px-1 shrink-0">
+                        <div class="flex flex-row sm:flex-col items-center justify-center gap-1.5 px-1 shrink-0 py-0.5 sm:py-0">
+                            <div class="flex-1 sm:hidden h-[1px] bg-gradient-to-r from-orange-400/60 to-transparent"></div>
                             <i id="prevRouteIcon" class="fa-solid fa-plane text-orange-400 text-xs sm:text-sm"></i>
-                            <div class="w-8 sm:w-12 h-[1px] bg-gradient-to-r from-orange-400 to-cyan-400 mt-1"></div>
+                            <div class="hidden sm:block w-10 h-[1px] bg-gradient-to-r from-orange-400 to-cyan-400 mt-1"></div>
+                            <div class="flex-1 sm:hidden h-[1px] bg-gradient-to-l from-cyan-400/60 to-transparent"></div>
                         </div>
-                        <div class="flex-1 min-w-0 text-right">
-                            <div class="text-[8px] sm:text-[9px] font-mono text-slate-400 uppercase">KE (TUJUAN)</div>
-                            <div id="prevKe" class="font-orbitron font-bold text-[10px] sm:text-xs text-white truncate">LANUD ABDULRACHMAN SALEH</div>
+                        <div class="flex-1 min-w-0 sm:text-right">
+                            <div class="text-[8px] sm:text-[9px] font-mono text-slate-400 uppercase mb-0.5">KE (TUJUAN)</div>
+                            <div id="prevKe" class="font-orbitron font-bold text-[10px] sm:text-[11px] text-white leading-snug break-words whitespace-normal">LANUD ABDULRACHMAN SALEH (MLG - MALANG)</div>
                         </div>
                     </div>
 
@@ -677,6 +679,7 @@
                             <th class="p-3.5 text-right text-cyber-lime">Terkirim</th>
                             <th class="p-3.5 text-right text-cyber-danger">Belum Terkirim</th>
                             <th class="p-3.5 text-center">Progres</th>
+                            <th class="p-3.5 text-center">Aksi</th>
                         </tr>
                     </thead>
                     <tbody id="recapUnitTableBody" class="divide-y divide-slate-800/70 text-xs sm:text-sm"></tbody>
@@ -684,6 +687,35 @@
             </div>
         </div>
     </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL KONFIRMASI HAPUS REKAPITULASI (YAKIN / TIDAK)                   -->
+    <!-- ===================================================================== -->
+    <div id="deleteRecapConfirmModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-cyber-card border-2 border-rose-500 rounded-2xl max-w-md w-full p-5 shadow-[0_0_35px_rgba(255,42,85,0.4)] space-y-4">
+            <div class="flex items-center gap-3 text-cyber-danger">
+                <div class="w-10 h-10 rounded-xl bg-rose-500/20 border border-rose-500 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-trash-can text-lg"></i>
+                </div>
+                <div>
+                    <h3 class="font-orbitron font-black text-sm sm:text-base text-rose-300">KONFIRMASI HAPUS REKAP</h3>
+                    <p class="text-[11px] font-mono text-slate-400">Hapus Data Rekapitulasi Satuan / Tujuan</p>
+                </div>
+            </div>
+            <div class="text-xs sm:text-sm text-slate-200 leading-relaxed bg-slate-950/90 border border-rose-500/30 rounded-xl p-3 space-y-1">
+                <p>Apakah Anda <strong class="text-rose-300">YAKIN</strong> ingin menghapus data rekapitulasi untuk:</p>
+                <p id="delRecapTargetLabel" class="font-orbitron font-bold text-orange-300 text-xs sm:text-sm">-</p>
+            </div>
+            <div class="flex items-center justify-end gap-2.5 pt-1">
+                <button type="button" onclick="closeDeleteRecapModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-orbitron font-bold text-xs">
+                    Tidak (Batal)
+                </button>
+                <button type="button" onclick="confirmDeleteRecapEntry()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-rose-600 to-red-600 text-white font-orbitron font-black text-xs shadow-lg hover:brightness-110">
+                    <i class="fa-solid fa-trash mr-1"></i> Yakin, Hapus
+                </button>
+            </div>
+        </div>
+    </div>
 
     <!-- ===================================================================== -->
     <!-- MODAL EDIT STATUS TERANGKUT / BELUM TERKIRIM (SETELAH DISIMPAN)       -->
@@ -786,11 +818,12 @@
             <div class="p-4 space-y-4 overflow-y-auto flex-1">
                 <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
                     <select id="newSatuanWilayah" class="sm:col-span-4 cyber-input rounded-xl px-3 py-2 text-xs font-mono">
-                        <option value="JABODETABEK & BANDUNG">Jabodetabek & Bandung</option>
-                        <option value="JATENG & JATIM">Jateng & Jatim</option>
-                        <option value="LUAR JAWA">Luar Jawa</option>
+                        <option value="MAKO KORPASGAT & SATLAK">Mako Korpasgat & Satlak</option>
+                        <option value="DIVISI PARAKO PASGAT">Divisi Parako Pasgat</option>
+                        <option value="DIVISI ARHANUD PASGAT">Divisi Arhanud Pasgat</option>
+                        <option value="SATBRAVO 90 PASGAT">Satbravo 90 Pasgat</option>
                     </select>
-                    <input type="text" id="newSatuanNama" placeholder="Nama Satuan Baru (cth: Yonko 470 Kopasgat)..." class="sm:col-span-5 cyber-input rounded-xl px-3 py-2 text-xs">
+                    <input type="text" id="newSatuanNama" placeholder="Nama Satuan Baru (cth: Kompi B Yon Parako 465)..." class="sm:col-span-5 cyber-input rounded-xl px-3 py-2 text-xs">
                     <button type="button" onclick="addNewSatuanToList()" class="sm:col-span-3 py-2 px-3 rounded-xl korpasgat-jingga-gradient text-white font-orbitron font-bold text-xs">
                         <i class="fa-solid fa-plus"></i> Tambah
                     </button>
@@ -1007,55 +1040,79 @@ function doPost(e) {
         import { getFirestore, doc, setDoc, deleteDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         const DEFAULT_KORPASGAT_UNITS = [
-            { wilayah: 'JABODETABEK & BANDUNG', nama: 'Mako Korpasgat (Margahayu, Bandung)' },
-            { wilayah: 'JABODETABEK & BANDUNG', nama: 'Pusdiklat Pasgat (Lanud Sulaiman, Bandung)' },
-            { wilayah: 'JABODETABEK & BANDUNG', nama: 'Wing Komando I Kopasgat (Halim, Jakarta)' },
-            { wilayah: 'JABODETABEK & BANDUNG', nama: 'Satbravo 90 Kopasgat (Rumpin, Bogor)' },
-            { wilayah: 'JABODETABEK & BANDUNG', nama: 'Yonko 461 Kopasgat (Halim, Jakarta)' },
-            { wilayah: 'JABODETABEK & BANDUNG', nama: 'Yonko 467 Kopasgat (Halim, Jakarta)' },
-            { wilayah: 'JABODETABEK & BANDUNG', nama: 'Denhanaud 471 Kopasgat (Halim, Jakarta)' },
-            { wilayah: 'JABODETABEK & BANDUNG', nama: 'Denmatra 1 Kopasgat (Halim, Jakarta)' },
-            { wilayah: 'JABODETABEK & BANDUNG', nama: 'Yonko 464 Kopasgat / Grup Bandung' },
-            { wilayah: 'JABODETABEK & BANDUNG', nama: 'Satwalkol / Denma Mako Korpasgat' },
-            { wilayah: 'JABODETABEK & BANDUNG', nama: 'Gupus Bekang / Logistik Korpasgat (Sulaiman)' },
-            { wilayah: 'JABODETABEK & BANDUNG', nama: 'Satkomlek / Satintel Korpasgat' },
-            { wilayah: 'JABODETABEK & BANDUNG', nama: 'Kipansus / Detasemen Khusus Bandung' },
-            { wilayah: 'JABODETABEK & BANDUNG', nama: 'Poskotis Kopasgat IKN / Jakarta' },
+            // MAKO KORPASGAT, SATLAK & LEMDIK
+            { wilayah: 'MAKO KORPASGAT & SATLAK', nama: 'Mako Korpasgat (Lanud Sulaiman, Bandung)' },
+            { wilayah: 'MAKO KORPASGAT & SATLAK', nama: 'Denma Mako Korpasgat (Bandung)' },
+            { wilayah: 'MAKO KORPASGAT & SATLAK', nama: 'Gupus Bekang / Logistik Korpasgat (Sulaiman)' },
+            { wilayah: 'MAKO KORPASGAT & SATLAK', nama: 'Satkomlek Korpasgat (Bandung)' },
+            { wilayah: 'MAKO KORPASGAT & SATLAK', nama: 'Satintel Korpasgat (Bandung)' },
+            { wilayah: 'MAKO KORPASGAT & SATLAK', nama: 'Satwalkol Korpasgat (Bandung)' },
+            { wilayah: 'MAKO KORPASGAT & SATLAK', nama: 'Wingdik 800/Pasgat (Lanud Sulaiman, Bandung)' },
+            { wilayah: 'MAKO KORPASGAT & SATLAK', nama: 'Satdik Purrat / Satdik Arhanud / Satdik Sus / Satdik Matra' },
 
-            { wilayah: 'JATENG & JATIM', nama: 'Wing Komando II Kopasgat (Abdulrachman Saleh, Malang)' },
-            { wilayah: 'JATENG & JATIM', nama: 'Yonko 464 Kopasgat (Malang)' },
-            { wilayah: 'JATENG & JATIM', nama: 'Denmatra 2 Kopasgat (Malang)' },
-            { wilayah: 'JATENG & JATIM', nama: 'Denhanaud 472 Kopasgat (Makassar / Jatim)' },
-            { wilayah: 'JATENG & JATIM', nama: 'Denhanaud 474 Kopasgat (Adisutjipto, Yogyakarta)' },
-            { wilayah: 'JATENG & JATIM', nama: 'Denhanaud 476 Kopasgat (Iswahjudi, Madiun)' },
-            { wilayah: 'JATENG & JATIM', nama: 'Detasemen Kopasgat Adi Soemarmo (Solo)' },
-            { wilayah: 'JATENG & JATIM', nama: 'Detasemen Kopasgat Juanda (Surabaya)' },
-            { wilayah: 'JATENG & JATIM', nama: 'Detasemen Kopasgat Semarang (Ahmad Yani)' },
-            { wilayah: 'JATENG & JATIM', nama: 'Satrad / Pos Kopasgat Ngliyep & Ploso' },
+            // SATBRAVO 90 PASGAT (BOGOR)
+            { wilayah: 'SATBRAVO 90 PASGAT', nama: 'Satbravo 90 Pasgat (Rumpin, Bogor)' },
+            { wilayah: 'SATBRAVO 90 PASGAT', nama: 'Den 901/Intel Satbravo 90 (Rumpin, Bogor)' },
+            { wilayah: 'SATBRAVO 90 PASGAT', nama: 'Den 902/Aksus Satbravo 90 (Rumpin, Bogor)' },
+            { wilayah: 'SATBRAVO 90 PASGAT', nama: 'Den 903/Bansus Satbravo 90 (Rumpin, Bogor)' },
 
-            { wilayah: 'LUAR JAWA', nama: 'Wing Komando III Kopasgat (Medan)' },
-            { wilayah: 'LUAR JAWA', nama: 'Yonko 462 Kopasgat (Roesmin Nurjadin, Pekanbaru)' },
-            { wilayah: 'LUAR JAWA', nama: 'Yonko 463 Kopasgat (Iswahjudi / BKO Luar Jawa)' },
-            { wilayah: 'LUAR JAWA', nama: 'Yonko 465 Kopasgat (Supadio, Pontianak)' },
-            { wilayah: 'LUAR JAWA', nama: 'Yonko 466 Kopasgat (Sultan Hasanuddin, Makassar)' },
-            { wilayah: 'LUAR JAWA', nama: 'Yonko 468 Kopasgat (Manuhua, Biak)' },
-            { wilayah: 'LUAR JAWA', nama: 'Yonko 469 Kopasgat (Soewondo, Medan)' },
-            { wilayah: 'LUAR JAWA', nama: 'Denmatra 3 Kopasgat (Biak / Papua)' },
-            { wilayah: 'LUAR JAWA', nama: 'Denhanaud 473 Kopasgat (Supadio, Pontianak)' },
-            { wilayah: 'LUAR JAWA', nama: 'Denhanaud 475 Kopasgat (Roesmin Nurjadin, Pekanbaru)' },
-            { wilayah: 'LUAR JAWA', nama: 'Denhanaud 477 Kopasgat (Raden Sadjad, Natuna)' },
-            { wilayah: 'LUAR JAWA', nama: 'Detasemen Kopasgat Sultan Iskandar Muda (Aceh)' },
-            { wilayah: 'LUAR JAWA', nama: 'Detasemen Kopasgat Hang Nadim (Batam)' },
-            { wilayah: 'LUAR JAWA', nama: 'Detasemen Kopasgat Raja Haji Fisabilillah (Tanjungpinang)' },
-            { wilayah: 'LUAR JAWA', nama: 'Detasemen Kopasgat Sri Mulyono Herlambang (Palembang)' },
-            { wilayah: 'LUAR JAWA', nama: 'Detasemen Kopasgat Syamsudin Noor (Banjarmasin)' },
-            { wilayah: 'LUAR JAWA', nama: 'Detasemen Kopasgat Dhomber (Balikpapan)' },
-            { wilayah: 'LUAR JAWA', nama: 'Detasemen Kopasgat Sam Ratulangi (Manado)' },
-            { wilayah: 'LUAR JAWA', nama: 'Detasemen Kopasgat El Tari (Kupang)' },
-            { wilayah: 'LUAR JAWA', nama: 'Detasemen Kopasgat Pattimura (Ambon)' },
-            { wilayah: 'LUAR JAWA', nama: 'Detasemen Kopasgat Silas Papare (Jayapura)' },
-            { wilayah: 'LUAR JAWA', nama: 'Detasemen Kopasgat Johannes Abraham Dimara (Merauke)' },
-            { wilayah: 'LUAR JAWA', nama: 'Detasemen Kopasgat Yohanis Kapiyau (Timika)' }
+            // DIVISI PARAKO PASGAT — BRIGADE PARAKO 1 (JAKARTA / BARAT)
+            { wilayah: 'DIVISI PARAKO PASGAT (BRIGADE PARAKO 1)', nama: 'Mako Divisi Parako Pasgat (Halim, Jakarta)' },
+            { wilayah: 'DIVISI PARAKO PASGAT (BRIGADE PARAKO 1)', nama: 'Mako Brigade Parako 1 Pasgat (Halim, Jakarta)' },
+            { wilayah: 'DIVISI PARAKO PASGAT (BRIGADE PARAKO 1)', nama: 'Denmatra 1 Pasgat (Halim, Jakarta)' },
+            { wilayah: 'DIVISI PARAKO PASGAT (BRIGADE PARAKO 1)', nama: 'Yon Parako 461 Pasgat (Halim, Jakarta)' },
+            { wilayah: 'DIVISI PARAKO PASGAT (BRIGADE PARAKO 1)', nama: 'Yon Parako 462 Pasgat (Roesmin Nurjadin, Pekanbaru)' },
+            { wilayah: 'DIVISI PARAKO PASGAT (BRIGADE PARAKO 1)', nama: 'Yon Parako 463 Pasgat (Soewondo, Medan)' },
+            { wilayah: 'DIVISI PARAKO PASGAT (BRIGADE PARAKO 1)', nama: 'Yon Parako 464 Pasgat (Pangeran M. Bun Yamin, Lampung)' },
+            { wilayah: 'DIVISI PARAKO PASGAT (BRIGADE PARAKO 1)', nama: 'Yon Parako 465 Pasgat (Halim, Jakarta)' },
+            { wilayah: 'DIVISI PARAKO PASGAT (BRIGADE PARAKO 1)', nama: 'Yon Parako 466 Pasgat (Supadio, Pontianak)' },
+            { wilayah: 'DIVISI PARAKO PASGAT (BRIGADE PARAKO 1)', nama: 'Kompi C Yon Parako 461 (Suryadarma, Subang)' },
+            { wilayah: 'DIVISI PARAKO PASGAT (BRIGADE PARAKO 1)', nama: 'Kompi C Yon Parako 462 (Sutan Sjahrir, Padang)' },
+            { wilayah: 'DIVISI PARAKO PASGAT (BRIGADE PARAKO 1)', nama: 'Kompi B Yon Parako 463 (Lhokseumawe)' },
+            { wilayah: 'DIVISI PARAKO PASGAT (BRIGADE PARAKO 1)', nama: 'Kompi C Yon Parako 463 (Sultan Iskandar Muda, Aceh)' },
+            { wilayah: 'DIVISI PARAKO PASGAT (BRIGADE PARAKO 1)', nama: 'Kompi B Yon Parako 464 (Jambi)' },
+            { wilayah: 'DIVISI PARAKO PASGAT (BRIGADE PARAKO 1)', nama: 'Kompi C Yon Parako 464 (Sri Mulyono Herlambang, Palembang)' },
+            { wilayah: 'DIVISI PARAKO PASGAT (BRIGADE PARAKO 1)', nama: 'Kompi B Yon Parako 465 (Husein Sastranegara, Bandung)' },
+            { wilayah: 'DIVISI PARAKO PASGAT (BRIGADE PARAKO 1)', nama: 'Kompi C Yon Parako 465 (Atang Sendjaja, Bogor)' },
+            { wilayah: 'DIVISI PARAKO PASGAT (BRIGADE PARAKO 1)', nama: 'Kompi B Yon Parako 466 (Anang Busra, Tarakan)' },
+            { wilayah: 'DIVISI PARAKO PASGAT (BRIGADE PARAKO 1)', nama: 'Kompi C Yon Parako 466 (Dhomber, Balikpapan)' },
+
+            // DIVISI PARAKO PASGAT — BRIGADE PARAKO 2 (MALANG / TENGAH)
+            { wilayah: 'DIVISI PARAKO PASGAT (BRIGADE PARAKO 2)', nama: 'Mako Brigade Parako 2 Pasgat (Abdulrachman Saleh, Malang)' },
+            { wilayah: 'DIVISI PARAKO PASGAT (BRIGADE PARAKO 2)', nama: 'Denmatra 2 Pasgat (Abdulrachman Saleh, Malang)' },
+            { wilayah: 'DIVISI PARAKO PASGAT (BRIGADE PARAKO 2)', nama: 'Yon Parako 471 Pasgat (Iswahjudi, Madiun)' },
+            { wilayah: 'DIVISI PARAKO PASGAT (BRIGADE PARAKO 2)', nama: 'Yon Parako 472 Pasgat (Abdulrachman Saleh, Malang)' },
+            { wilayah: 'DIVISI PARAKO PASGAT (BRIGADE PARAKO 2)', nama: 'Yon Parako 473 Pasgat (Sultan Hasanuddin, Makassar)' },
+            { wilayah: 'DIVISI PARAKO PASGAT (BRIGADE PARAKO 2)', nama: 'Kompi C Yon Parako 471 (Adi Soemarmo, Solo)' },
+            { wilayah: 'DIVISI PARAKO PASGAT (BRIGADE PARAKO 2)', nama: 'Kompi B Yon Parako 472 (I Gusti Ngurah Rai, Bali)' },
+            { wilayah: 'DIVISI PARAKO PASGAT (BRIGADE PARAKO 2)', nama: 'Kompi C Yon Parako 472 (El Tari, Kupang)' },
+            { wilayah: 'DIVISI PARAKO PASGAT (BRIGADE PARAKO 2)', nama: 'Kompi B Yon Parako 473 (Haluoleo, Kendari)' },
+            { wilayah: 'DIVISI PARAKO PASGAT (BRIGADE PARAKO 2)', nama: 'Kompi C Yon Parako 473 (Sam Ratulangi, Manado)' },
+
+            // DIVISI PARAKO PASGAT — BRIGADE PARAKO 3 (BIAK / TIMUR)
+            { wilayah: 'DIVISI PARAKO PASGAT (BRIGADE PARAKO 3)', nama: 'Mako Brigade Parako 3 Pasgat (Manuhua, Biak)' },
+            { wilayah: 'DIVISI PARAKO PASGAT (BRIGADE PARAKO 3)', nama: 'Denmatra 3 Pasgat (Manuhua, Biak)' },
+            { wilayah: 'DIVISI PARAKO PASGAT (BRIGADE PARAKO 3)', nama: 'Yon Parako 481 Pasgat (Silas Papare, Jayapura)' },
+            { wilayah: 'DIVISI PARAKO PASGAT (BRIGADE PARAKO 3)', nama: 'Yon Parako 482 Pasgat (Manuhua, Biak)' },
+            { wilayah: 'DIVISI PARAKO PASGAT (BRIGADE PARAKO 3)', nama: 'Kompi B Yon Parako 481 (J.A. Dimara, Merauke)' },
+            { wilayah: 'DIVISI PARAKO PASGAT (BRIGADE PARAKO 3)', nama: 'Kompi C Yon Parako 481 (Yohanis Kapiyau, Timika)' },
+            { wilayah: 'DIVISI PARAKO PASGAT (BRIGADE PARAKO 3)', nama: 'Kompi B Yon Parako 482 (Sorong)' },
+            { wilayah: 'DIVISI PARAKO PASGAT (BRIGADE PARAKO 3)', nama: 'Kompi C Yon Parako 482 (Pattimura, Ambon)' },
+
+            // DIVISI ARHANUD PASGAT (MENARHANUD 1, 2 & 3)
+            { wilayah: 'DIVISI ARHANUD PASGAT', nama: 'Mako Divisi Arhanud Pasgat (Sultan Hasanuddin, Makassar)' },
+            { wilayah: 'DIVISI ARHANUD PASGAT', nama: 'Menarhanud 1 Pasgat (Soewondo, Medan)' },
+            { wilayah: 'DIVISI ARHANUD PASGAT', nama: 'Yon Arhanud 11 Pasgat (Roesmin Nurjadin, Pekanbaru)' },
+            { wilayah: 'DIVISI ARHANUD PASGAT', nama: 'Yon Arhanud 12 Pasgat (Halim, Jakarta)' },
+            { wilayah: 'DIVISI ARHANUD PASGAT', nama: 'Yon Arhanud 14 Pasgat (Raden Sadjad, Natuna)' },
+            { wilayah: 'DIVISI ARHANUD PASGAT', nama: 'Yon Arhanud 15 Pasgat (Supadio, Pontianak)' },
+            { wilayah: 'DIVISI ARHANUD PASGAT', nama: 'Menarhanud 2 Pasgat (Sultan Hasanuddin, Makassar)' },
+            { wilayah: 'DIVISI ARHANUD PASGAT', nama: 'Yon Arhanud 21 Pasgat (Adisutjipto, Yogyakarta)' },
+            { wilayah: 'DIVISI ARHANUD PASGAT', nama: 'Yon Arhanud 22 Pasgat (Iswahjudi, Madiun)' },
+            { wilayah: 'DIVISI ARHANUD PASGAT', nama: 'Yon Arhanud 23 Pasgat (Sultan Hasanuddin, Makassar)' },
+            { wilayah: 'DIVISI ARHANUD PASGAT', nama: 'Menarhanud 3 Pasgat (Manuhua, Biak)' },
+            { wilayah: 'DIVISI ARHANUD PASGAT', nama: 'Yon Arhanud 31 Pasgat (Manuhua, Biak)' },
+            { wilayah: 'DIVISI ARHANUD PASGAT', nama: 'Yon Arhanud 32 Pasgat (El Tari, Kupang)' }
         ];
 
         const TNI_AU_LANUD_LIST = [
@@ -1144,7 +1201,8 @@ function doPost(e) {
 
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'logistic-gupus-korpasgat-v1';
         const STORAGE_KEY_REPORTS = 'gupus_korpasgat_reports_cache_v1';
-        const STORAGE_KEY_SATUAN = 'gupus_korpasgat_satuan_cache_v1';
+        const STORAGE_KEY_RECAP_LEDGER = 'gupus_korpasgat_recap_ledger_v1';
+        const STORAGE_KEY_SATUAN = 'gupus_korpasgat_satuan_validasi_v2';
         const STORAGE_KEY_GAS_URL = 'gupus_korpasgat_gas_webapp_url_v2';
         const DEFAULT_GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbwiEFu8eVmVAB7w2N92ONNmDv9y6CrirxIrEFsFDJegV3PQ3ub4eM8tn3rut_KuqbCA/exec';
 
@@ -1154,15 +1212,37 @@ function doPost(e) {
         let storageMode = 'GAS'; // 'FIREBASE' | 'GAS' | 'LOCAL'
         let gasWebAppUrl = localStorage.getItem(STORAGE_KEY_GAS_URL) || DEFAULT_GAS_WEBAPP_URL;
         let cloudReports = [];
+        let recapLedgerReports = [];
         let satuanList = [...DEFAULT_KORPASGAT_UNITS];
         let currentModa = 'UDARA';
         let cargoItems = [];
         let isSavingReport = false;
 
+        function mergeReportsIntoRecapLedger(sourceReports) {
+            if (!Array.isArray(sourceReports)) return;
+            const ledgerMap = new Map();
+            recapLedgerReports.forEach(r => {
+                if (r && r.id !== undefined) ledgerMap.set(String(r.id), r);
+            });
+            sourceReports.forEach(r => {
+                if (r && r.id !== undefined && !r._recapDeleted) {
+                    ledgerMap.set(String(r.id), JSON.parse(JSON.stringify(r)));
+                }
+            });
+            recapLedgerReports = Array.from(ledgerMap.values()).sort((a, b) => (b.id || 0) - (a.id || 0));
+        }
+
         function loadLocalCachedData() {
             try {
                 const cachedRep = JSON.parse(localStorage.getItem(STORAGE_KEY_REPORTS) || '[]');
                 if (Array.isArray(cachedRep)) cloudReports = cachedRep;
+                const cachedLedger = JSON.parse(localStorage.getItem(STORAGE_KEY_RECAP_LEDGER) || 'null');
+                if (Array.isArray(cachedLedger)) {
+                    recapLedgerReports = cachedLedger;
+                } else {
+                    recapLedgerReports = JSON.parse(JSON.stringify(cloudReports));
+                }
+                mergeReportsIntoRecapLedger(cloudReports);
                 const cachedSat = JSON.parse(localStorage.getItem(STORAGE_KEY_SATUAN) || 'null');
                 if (Array.isArray(cachedSat) && cachedSat.length > 0) satuanList = cachedSat;
             } catch (e) {
@@ -1177,6 +1257,7 @@ function doPost(e) {
         function persistLocalCache() {
             try {
                 localStorage.setItem(STORAGE_KEY_REPORTS, JSON.stringify(cloudReports));
+                localStorage.setItem(STORAGE_KEY_RECAP_LEDGER, JSON.stringify(recapLedgerReports));
                 localStorage.setItem(STORAGE_KEY_SATUAN, JSON.stringify(satuanList));
             } catch (e) {}
         }
@@ -1250,6 +1331,7 @@ function doPost(e) {
                         snapshot.forEach((docSnap) => loaded.push(docSnap.data()));
                         loaded.sort((a, b) => (b.id || 0) - (a.id || 0));
                         cloudReports = loaded;
+                        mergeReportsIntoRecapLedger(cloudReports);
                         persistLocalCache();
                         updateTabBadges();
                         renderSentRecapTab();
@@ -1279,6 +1361,7 @@ function doPost(e) {
                 if (json && json.status === 'OK' && Array.isArray(json.reports)) {
                     json.reports.sort((a, b) => (b.id || 0) - (a.id || 0));
                     cloudReports = json.reports;
+                    mergeReportsIntoRecapLedger(cloudReports);
                     persistLocalCache();
                     updateTabBadges();
                     renderSentRecapTab();
@@ -1293,6 +1376,12 @@ function doPost(e) {
         }
 
         async function pushReportToStorage(reportObj, actionType = 'upsert') {
+            if (actionType !== 'delete') {
+                const lIdx = recapLedgerReports.findIndex(r => String(r.id) === String(reportObj.id));
+                if (lIdx >= 0) recapLedgerReports[lIdx] = JSON.parse(JSON.stringify(reportObj));
+                else recapLedgerReports.unshift(JSON.parse(JSON.stringify(reportObj)));
+            }
+
             if (storageMode === 'FIREBASE' && db && currentUser) {
                 const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'logistics_reports', String(reportObj.id));
                 if (actionType === 'delete') {
@@ -1300,6 +1389,8 @@ function doPost(e) {
                 } else {
                     await setDoc(docRef, reportObj);
                 }
+                persistLocalCache();
+                renderUnitAndDestRecapTab();
                 return;
             }
 
@@ -1622,7 +1713,7 @@ function doPost(e) {
                 {
                     id: Date.now(),
                     namaBarang: 'IPP Set Hitam & Helm Taktis',
-                    tujuan: 'Yonko 464 Kopasgat (Malang)',
+                    tujuan: 'Yon Parako 472 Pasgat (Abdulrachman Saleh, Malang)',
                     jumlahSatuan: 25,
                     beratSatuan: 14.5,
                     terangkut: 20,
@@ -2412,7 +2503,7 @@ function doPost(e) {
             const tbody = document.getElementById('recapUnitTableBody');
             if (!tbody) return;
 
-            const reports = getAllReports();
+            const reports = recapLedgerReports;
             const modaFilter = document.getElementById('filterUnitModa')?.value || 'ALL';
             const search = (document.getElementById('filterUnitSearch')?.value || '').toLowerCase().trim();
 
@@ -2422,6 +2513,7 @@ function doPost(e) {
                 if (modaFilter !== 'ALL' && rep.moda !== modaFilter) return;
 
                 (rep.items || []).forEach(it => {
+                    if (it._recapDeleted) return;
                     const keyName = recapGroupingMode === 'SATUAN'
                         ? (it.tujuan || rep.ruteKe || 'TIDAK DITENTUKAN').trim()
                         : (rep.ruteKe || 'TIDAK DITENTUKAN').trim();
@@ -2460,7 +2552,7 @@ function doPost(e) {
             const entries = Object.values(groupMap).sort((a, b) => b.totalKoli - a.totalKoli);
 
             if (entries.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center font-mono text-xs text-slate-500">Belum ada data rekap untuk kategori ini.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="8" class="p-6 text-center font-mono text-xs text-slate-500">Belum ada data rekap untuk kategori ini.</td></tr>`;
                 return;
             }
 
@@ -2468,15 +2560,16 @@ function doPost(e) {
                 const pct = row.totalKoli > 0 ? Math.round((row.sentKoli / row.totalKoli) * 100) : 0;
                 const barangList = Array.from(row.barangSet).slice(0, 3).join(', ') + (row.barangSet.size > 3 ? ` (+${row.barangSet.size - 3} lainnya)` : '');
                 const fmtKg = (v) => Math.round(v * 10) / 10;
+                const safeNameAttr = row.name.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
 
                 return `
                 <tr class="hover:bg-slate-900/70 transition">
                     <td class="p-3.5 font-mono text-xs text-slate-400">${idx + 1}</td>
                     <td class="p-3.5">
-                        <div class="font-bold text-white text-xs sm:text-sm">${row.name}</div>
+                        <div class="font-bold text-white text-xs sm:text-sm">${escapeHTML(row.name)}</div>
                         <div class="text-[10px] font-mono text-orange-300">${row.barangSet.size} Jenis Muatan</div>
                     </td>
-                    <td class="p-3.5 text-xs text-slate-300 max-w-xs truncate" title="${Array.from(row.barangSet).join(', ')}">${barangList || '-'}</td>
+                    <td class="p-3.5 text-xs text-slate-300 max-w-xs truncate" title="${escapeHTML(Array.from(row.barangSet).join(', '))}">${escapeHTML(barangList) || '-'}</td>
                     <td class="p-3.5 text-right font-mono">
                         <div class="font-bold text-white">${row.totalKoli} Koli</div>
                         <div class="text-[11px] text-slate-400">${fmtKg(row.totalKg)} Kg</div>
@@ -2495,15 +2588,62 @@ function doPost(e) {
                         </div>
                         <span class="font-mono text-[10px] font-bold ${pct === 100 ? 'text-cyber-lime' : 'text-orange-300'}">${pct}%</span>
                     </td>
+                    <td class="p-3.5 text-center">
+                        <button type="button" onclick="openDeleteRecapModal('${safeNameAttr}')" title="Hapus Data Rekapitulasi Ini" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-600 border border-rose-500/50 text-rose-300 hover:text-white font-orbitron font-bold text-[11px] transition inline-flex items-center gap-1">
+                            <i class="fa-solid fa-trash"></i> Del
+                        </button>
+                    </td>
                 </tr>`;
             }).join('');
         }
 
+        let pendingDeleteRecapKey = null;
+
+        function openDeleteRecapModal(entityName) {
+            pendingDeleteRecapKey = entityName;
+            const lbl = document.getElementById('delRecapTargetLabel');
+            if (lbl) lbl.textContent = entityName;
+            document.getElementById('deleteRecapConfirmModal')?.classList.remove('hidden');
+        }
+
+        function closeDeleteRecapModal() {
+            pendingDeleteRecapKey = null;
+            document.getElementById('deleteRecapConfirmModal')?.classList.add('hidden');
+        }
+
+        function confirmDeleteRecapEntry() {
+            if (!pendingDeleteRecapKey) return;
+            const targetName = pendingDeleteRecapKey;
+            const modaFilter = document.getElementById('filterUnitModa')?.value || 'ALL';
+
+            recapLedgerReports.forEach(rep => {
+                if (modaFilter !== 'ALL' && rep.moda !== modaFilter) return;
+                (rep.items || []).forEach(it => {
+                    const keyName = recapGroupingMode === 'SATUAN'
+                        ? (it.tujuan || rep.ruteKe || 'TIDAK DITENTUKAN').trim()
+                        : (rep.ruteKe || 'TIDAK DITENTUKAN').trim();
+                    if (keyName === targetName) {
+                        it._recapDeleted = true;
+                    }
+                });
+            });
+
+            recapLedgerReports = recapLedgerReports.filter(rep =>
+                (rep.items || []).some(it => !it._recapDeleted)
+            );
+
+            persistLocalCache();
+            renderUnitAndDestRecapTab();
+            closeDeleteRecapModal();
+            showToast(`Data rekapitulasi "${targetName}" berhasil dihapus!`, 'amber');
+        }
+
         function exportRecapUnitCSV() {
-            const reports = getAllReports();
+            const reports = recapLedgerReports;
             const groupMap = {};
             reports.forEach(rep => {
                 (rep.items || []).forEach(it => {
+                    if (it._recapDeleted) return;
                     const keyName = recapGroupingMode === 'SATUAN'
                         ? (it.tujuan || rep.ruteKe || 'TIDAK DITENTUKAN').trim()
                         : (rep.ruteKe || 'TIDAK DITENTUKAN').trim();
@@ -2569,7 +2709,7 @@ function doPost(e) {
             if (!rep) return;
             try {
                 await pushReportToStorage(rep, 'delete');
-                showToast('Laporan dihapus.', 'amber');
+                showToast('Riwayat dihapus (Data di Tab 4 Rekapitulasi tetap aman tersimpan).', 'amber');
             } catch (err) {
                 console.error('Gagal menghapus laporan:', err);
                 showToast('Gagal menghapus laporan.', 'danger');
@@ -2962,6 +3102,9 @@ function doPost(e) {
         window.renderUnitAndDestRecapTab = renderUnitAndDestRecapTab;
         window.setRecapGroupingMode = setRecapGroupingMode;
         window.exportRecapUnitCSV = exportRecapUnitCSV;
+        window.openDeleteRecapModal = openDeleteRecapModal;
+        window.closeDeleteRecapModal = closeDeleteRecapModal;
+        window.confirmDeleteRecapEntry = confirmDeleteRecapEntry;
         window.openEditLoadingModal = openEditLoadingModal;
         window.closeEditLoadingModal = closeEditLoadingModal;
         window.syncEditLoadingInputs = syncEditLoadingInputs;
